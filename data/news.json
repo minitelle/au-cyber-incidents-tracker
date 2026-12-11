@@ -1,0 +1,767 @@
+{
+ "generated_at": "2026-12-11T10:52:02.488051+00:00",
+ "items": [
+  {
+   "title": "David Jones customer information system breached",
+   "url": "https://www.itnews.com.au/news/david-jones-customer-information-system-breached-631063?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+   "source": "iTnews",
+   "published": "2026-12-11T11:12:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "NAB customer says more than $110,000 wiped from accounts amid Australia\u2019s cyberattack crisis",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVHlTSl92eGRqeFNoQnVDVGs4TlVZaGRoV1pXcFpRemtCbzcyR0F5a2loTzhYYTUwVnlnNEJvV0ZHQTlrY0tFQ3VWRUVfLVZrYklsTFlzRmp6cEo0ekxrR1ZJZnZUTWdaY1pDbHhzbzdnRHVZbkVfcURyeFRxWWtoWkVmY2l0ZjNhdlFzYjQyVDdoWURCY3B6TkdrLU5lZ0lnMXIzVU9WOHlqV2xxM0h1NTVveGdxZ25MWUx3dnJNVXVNc0Np0gHKAUFVX3lxTFBfa2UzNXlXTHRYdXBrakM1MmlHdzhSZHl3dzFIaFNzZlJBeEVodURUQkQ1Rnhtdk9qSVZtZTRNLVpxc2V6QWRHZXl0ZEJraml3Q0NhQjdJVmpOamtWb2dxNnJFb2FrM2E5Y0NYVEhlR1lTTjR4VFVFUjVoOTVwdGR4LUNzM3lxVXJseW5nR0pGTlZJOVB5WWxqM25DbDlXV2JlOHJlWl9NaUwydzNLMm5lNmsyZkw0d0g5SGVqTTdNV0RwbHdYUHBxTmc?oc=5",
+   "source": "7NEWS",
+   "published": "2026-12-11T08:26:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "nab-2026-12"
+  },
+  {
+   "title": "Bunnings Warehouse the latest retailer to be hit by cyber attack",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWVl5QXdESEViang4V0JTWm1TVE5saktJQVVvZmlVdEJwa0pKd0lYQ01NT0hod09nZFphZktiZjVzVmFfXzduWnJGWFNCc01QOXh4YTJ0MnktSmQtTVBsdmVST1BfZ0pxSEU2VWVTaWtWWl9GckZ6clR3aTJjZ0c4eXpTYlNXUGlyMGo2enFsQU9OY1ZHZ01kS0w1ckEyNVYtSHc?oc=5",
+   "source": "1News",
+   "published": "2026-12-11T06:56:29+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "CI-ISAC warns of escalating cyberattacks on Australian critical infrastructure as AI tools boost breaches, ransomware threats",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQNDlUMnhUYW5qSjgyNVRqWXczNjduWnN3MjdFakNaRVc1clFZZUptbzdzaWk0ei14VWJ5c3VGTHEzWVVVUFJyak9mUlRjZlFzcWRWdEFNcUdSQXhONklpWEVXel9pMER3a2g4N0lBcXpBT0JCYjhIc19kMVlpcnEtdS01aTFGVjNWOUdua2g2UDVhaFVDYURDSE5EaWg4TFg1ZmhrUUxhME8wc2IxYWFYbThNUXdpSlFpQ2dBX2pQNERJX1ZDZXdPb1VSUktnRWo2RXJ3TnN5dFo3ZS1SY29KVERQckZXdVF1QWY2UndiejcyUlkzZWhVT3ZrZk9feHZPaG92dXNQMA?oc=5",
+   "source": "Industrial Cyber",
+   "published": "2026-12-11T06:39:34+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Australia PM to meet AI CEOs as cyberattack surge threatens economy",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVUlBME1RNnRCcVJ4LTRRWERYRHNDZDctTU9MN3JyMW00bUdGN2ZQQ1J4TUhZQmZtc2xqRGFfdFpQZmlMNWQxZUhnazhkM0lJY2g4VHdySmdLY2hSX1NkMEo5bmJ5ZmJJUE9QZWJ2VTJhSnEtc1hTNGFBUWhmR29KYTZxcmZEUzJvNWt6WkVrNVdXd0s0MWtzRmxXQWhQSmNkaVNwaWl4MG0tcFZrRDdB?oc=5",
+   "source": "Reuters",
+   "published": "2026-12-11T06:09:24+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "What to know about the hacks on Australian businesses",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZ1VIUWxWZl9RbmRwdHA3czdRQlRnTER6TUc3NXU5MXgzR0xCTkw5akhtMzY5S2lvR0NlU0lLc0h2bWplSHRGbXZuU014Zi1rV3UzcUhIbk8ydTFMa1JDVnlyS0loN0ZoOUo0OU9BQXdTYzlLSjhlaFBVRzM0RG9FNGhFTXBiSk13bUlQVzJFbF9XbjlzVHZmTGM0RFJkeVFfOGc?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-11T05:58:05+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Australians urged to update passwords as wave of cyberattacks sweep the nation",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVFVDT2k2VF85bzJENjdqQlFVQS03ZlVFQmFxc09mdjBwcWtnSTgtazFrM2Jpbk9aUnZsWmgtdWlJUUQ3VzF6MkQ3UlNxVEZ4QnA2R3dPZGlLdW9tR1V3M0hrbnJpOXZkbXBqcTBLTkM0dzQzVGEtZDkzY2Q3d1lMVEctemt1aXVUMVhqaWZFRmtFeWNRd3RzUEtBeHRHbm5WY3l5cUVDSS1zN05JMG9tTjdLLWpmNFFTMUxj0gHAAUFVX3lxTE1UWjQ5T25LSFMwMEJJbkdTQnlKU3hGdjlKVUNCMkNXQ3hYWTBWV21YUzEwMWtVYUJOS3ppY1FEYzNqR1VxYmdCemVvTlVsMG5QeEc3TUxKQlVVUmJueE1aRUtHaVZKV3ZuNlo2ZHYwTlF6N1RENzNtTGxHWjI3ak1xWmxxdmZNUGRfSXdCY24tSU1UU1RRTEFrOW5sVTdHb3hzNGtrNHBaOUtMVWNpNWRtQTJXSWtsQzk5WFpOZ1pkcw?oc=5",
+   "source": "7NEWS",
+   "published": "2026-12-11T05:55:00+00:00",
+   "data_inferred": [
+    "credentials"
+   ],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Your personal information has been stolen in a cyber-attack. Can you sue?",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYUk4eVpfV2w0WFFoSzRDRGFxcWJIOTYtYmQ5bWNxODVkSmVhMTloYkZwTU92aDFTSjg2OVc3NXBGYUt3MDVMVXhweDFFckJLNjlXRVJHMG8zdFBLdUZ3ejlFQXNsbEFIOUtFczQyZnhIcGhEOE9RUHFBOXRPTmhhYXRfck12bzRTT0pROUpmVlNMbnhJYmJfNGlja3EtTjZTdDRjVzhBQTdjeFExUW1JNnpSQ3YwV0xMYy12VXRvQQ?oc=5",
+   "source": "The Guardian",
+   "published": "2026-12-11T05:46:00+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Australian cyber-attacks: everything we know so far as Woolworths, Bunnings, NAB and attorney-general hacked",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPdnRpdW13TG5kblhOQUF3LS1YLWxRWktMbDZkZzNDeXNkWVc1enF4dGJXRHZmSmU4WU5aTjJvdU5Oa1ZhejQyOG5BQUZsQVJvVWh5NWoyaC16S1NSYTJlU0dGWVFGeEw4SDB3M1FWQnZaendRbnZHcUVDa2UtRjJxMlhQdy1YVTZjRmRKaldrOTUyVXBhUVBSVGtpU0o5d2dqOWxqT2c2NW1majVCWm1DOWdjTVM1QXN2MXpJMlMyN1M?oc=5",
+   "source": "The Guardian",
+   "published": "2026-12-11T05:34:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "woolworths-2026-12"
+  },
+  {
+   "title": "How Australia unwittingly became the \u2018perfect\u2019 victim for a targeted cyberattack tsunami",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPNzVoaU9EYklOLUdVT0t4TnFZSFFQcVFmeVlSSzBpWjZiQ1NWWTlreWdRS0o1MVFhQmZHeENOXzAtYm1RMlNWYVpIOVJfaXFscGVsaTNpUV95WE0xczJ5dE1kV0R2ek5LbnkxWUpHMWk1Qng5VVdQVlh2eUhHeDVuN0NEUVJ6UnpfdW8yQlAwOWZVQXVqZFEwMVhoWHBuMTdmc1ljTFVWWEVqNkRsYUZ3V2FKdG9Nek1NSzBrYUozSEJuak9kWUxJY2M3T3M1LWs5Z0dJ?oc=5",
+   "source": "Nine.com.au",
+   "published": "2026-12-11T05:08:25+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Attorney-general's department apologises for family law cyber attack",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZ3J3ZDgxR0NjY2FqUDZNeW5YZWZ1c3BmYWYwQ09HNEg2M29KTjdqV0lTcGFibzdPLUVoc0hZX19BempsQ2JKaXh1TzVLeXV5aUwyUHlFRXJ0MTVhU05OLUtkbkhucXMxd2hKUENtOEdvSGVVUzg0eE9nSl8yZk5TZVNUX1I2ZlUwWVBhMW84WUtpaFR0SU1xbUkyV3B4NkFqb1R1OW5yV3BtQnc?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-11T05:00:12+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Australia's cyber attacks explained: Who was hit, what was taken and what happens next",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNN0Jhb25zUDQ2cm0xdFM1a19wUmNjU3JzSEpLMTVYdm5od2dVSmVIU2dVT0Z6cUltVlM2YzUySUdIRUxvTmVOWWxiVlUzM21HVGxkM196OVhYc2tOWGMxMTR2cHhVWUlQUklZSmRFbm4xczI2S1ZmeFJNQlMtdzhIUU9udDdKUQ?oc=5",
+   "source": "SBS",
+   "published": "2026-12-11T03:41:27+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Anthony Albanese reassures Australians after high profile cyber attacks",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9HaEJqNW5tM0lGdUl6ZDZoQXpUbWdJd1FCZ3dOTHN4b3RzZFgyM01kUGpvdVpycXJ4V2FpRS1IQWU2YlVkYk1STmZJRzJQbEJFc0V0dVU2TXBtNXM?oc=5",
+   "source": "BBC",
+   "published": "2026-12-11T03:11:04+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "PM insists Australia is prepared for escalating cyber breaches as major retailers targeted",
+   "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxQUkdLUTBEcEV1WkZuTXNFZ0Znd1FEblAxbkRGbDlkcThqSFc4M0ZKYnZWZmFYUVZZNWJMSlBCbnZzU2dobHpwR0VwTU50QmVVVXNwZ2YtbDZ5c0l5M1RYQld6UXlPQlNYWHdPbF82ak9wVGlzNG9EUll0Y1ZlRE5vbmoyQkVMTkM1WXhBRGxyWmZnWlVYM2JtcnVQTDRQLVFFNV8tSlY3OEZnZ0czb0p3YzJUQVZQSE5UTFZqWGQzdmVTTERwS0ROMEo5dXlUU2JPTF9PY04tdzdubnFTMlJWQWtPOEdNemgxV000eDZHLXVqSjNUaF83M1ZneVl5aDU0Qk9RYXp3TU44R1BvMEtiSnBISGNBbUp5OFhzNzZCSWRJYXlmbV9yckFOWDJzYTlyVXBFNFNUeG9mWlIxMmg2UUl30gHHAkFVX3lxTE5OZUNFUV90dzZtSmE5LXl2amNWUkpuQ2JMaVBlZnJBUEp6V0ZIU01RcFlxdHI3V3Fod2ExVWs5dmR3REFSVlRseHdoTzZIMnk4UXBxOWYwXzZJeW1wa1U4SlpqaldJc0RQalZBZ0l2X1N3Mm4tYU8zU195V3NKSVJzZWwwc2cxR0tBNWpER3RPVTNOQk1UZDgxaEIyVVNtOE9PU2xuckRHcHRJQXg1R2hGYldtR2xOd3dXOEhPVkQxUGgwU0xfNS1pTGkxV0FwM3dzbEs1eno3QzkxVVcxQ2lRNzVjV2ZmVkFWYzVlbW5iLUFrdkVJN0FNRjU4bkc3eFFROUhGdFVyY1dkdkdEQjNNYTBTSTFxYlRJWC1KUlFFcncwdU85LTB0RWRNUHowaEFRLXVkWmhTZTd3Y2xObHhLNHBVdVN6OA?oc=5",
+   "source": "News24",
+   "published": "2026-12-11T03:00:15+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Motives behind cyber attacks are more than just data",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPR01QeHpvb3F0WXdhQUVKT2dvczkyU2RWY0tSMldmV09jdWdHX0hwNlVnbjBYZ0s3bC1wUFNEOWdaN1E2VkVfbldnVzNQVEl4eU5ZWi1vVlJfT3lHdkVPbXE4b3doX0hLSmNKNEs0YkFLS2drTnR4bS1Mc1BtdDRPUThtNE10VTVUTEdQUTdUZ2l1RDdhLXh5LUpIZXhrejB4R2dtS2EtQml5SjlYRWc?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-11T02:53:31+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "\u2018Everyone should be paranoid\u2019: National hacking crisis escalates",
+   "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQWUYtSGwtb3RmWnlNVVB1RDh3WVdzOGMyeE9XT0JqUDNTWWVZanQwV09qa3BLSWtqbFlWOVByc3pSeVdoejU3Y2dCNFE3ZW9UMXNaN1B5c21FTmR4OW02SUFQODd6ejh2T21kUlFLVDl2eFRyLVNKTTBpSFJGM0NXcDB0Z3N3STZSZlFkNlR3a09SQ0c5VGo2T3N0Z0hFWnRfa3l3X1FZVnY4RXBvQW53SWhEZW5RbVBDT24waHNYYnhWbFI4OUw3dzVMdHpZMEJRYkczYzZpWHVXeTFwWVFjQ1RRdVZqYWo1XzcxeDN1XzRtejdaSGEtdjJTWDV5V1p4X0pSd0duNk5FYTdyMTI0MWtKOWwyRkZQdTRB?oc=5",
+   "source": "The Australian",
+   "published": "2026-12-11T02:29:45+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Attorney-General\u2019s Department Confirms Cyber Breach of Family Dispute Resolution Register",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOYWdCdkhoNHBhcFJBdUxYU3MzV0NuZXk5TlNwcUxHWDdsMUowN1Q2N0pzMm9neTBOcXRZU2JEdFdZNk1jcEJjRTFkdWl3UlVHWTJxT2ZPRWxNelpLMjFYanl2QkpYbVczbXlxTXNlNVNPLW5KUjdBS1hKVnJMd0dNSUFoVlVUUldvMWZzN0M0bTdPUUJ1Nzc4emtBNlc3WVMtMm9PRG1OdnprdUtOOGRmT3hNVUp6VEJhbTFGWEdmY2tpUDZvTEo3eUN2ZGxFeWg0dFE?oc=5",
+   "source": "Australian Cyber Security Magazine",
+   "published": "2026-12-11T01:37:21+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "A-G's Dept reveals breach of practitioner register",
+   "url": "https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+   "source": "iTnews",
+   "published": "2026-12-11T01:29:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "One week, 18 businesses, millions of records: Australia\u2019s cyber breach crisis deepens",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQeUZrU2hxdnZ5NGN0TURzQWI3QVJLVkg0QXVyaGxBTEcyZTJGazhJMXYxYXZXaktKSmtJSGF2VTc0NlNWNlI4MXhvNTEzSTdmN2RLeDI4MmxkZ0ZPdEprV19KdVJITlB1RFpMUDYwRGNMZVRWVjlPOU1LQ2JqZ2JwRjlBcVdGeFRmU2JJZTBORFd5a2tuYnZvVHJzSlI0MnI5eDhxRE9LbHdGS3RfS1pKdDF1cC1mbXVfazVVbnJ5dWpndjFmaVA0Zm1jZ0pndw?oc=5",
+   "source": "SmartCompany",
+   "published": "2026-12-11T01:06:39+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Every Major Australian Cyber Attack in 2026 (And How to Check Your Data)",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA2NWQ0NmprUW5Hc0tVcUhCbmdxV2RRV0ZSMUpKM3pINWoteUctYW5hVFZzeGRwUGdjcVRMRGhBRnl2VVIxcHROd0xhV2VkQ09aXzh4QjFNT2NXZDE2eU05QU1wdVQ0X28?oc=5",
+   "source": "Man of Many",
+   "published": "2026-12-11T01:00:05+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Are Australia\u2019s recent cyberattacks connected?",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9iM1pzVm5vN1V6RnRWelhUYTQ2OTNrcU0wUmJfbG1CbWhJZ3J2Wm54cXdCcjVSd1J1RWl4VS1VeWFsYlNPMWhoSFIyMEtfT2NQNjJWeGNqNzJDWG5nS0xwVkRVcC02SVNzU2o2c3dDMlF2Zm9Jd2c?oc=5",
+   "source": "RUSSH",
+   "published": "2026-12-11T00:48:19+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Anthony Albanese reveals next move after spate of cyber attacks",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSzhaT2Z0MlBDVThZelZPQk9oMFZFSW85dXdvZEM2NXlmTi1CeDlybFFWYldvemtUd0N6QUFnQWlHanJjU2hSZ0s3aFBIZHR3LW5YemdPSUdhVURVdTh4VVFld2VCVFBqeUpRYUhITjFuSm02RlRpSEh1R0ptemUyZThnVlpaRmRfY29tRmlQVVlKRXhDbzc0RU5HR2dIYlllZWU2VEVBb1FJdEtZdEFiUGwyRHZ6YWVHNzhoVWJIb0thbHVNb25KX1dBclVRd28?oc=5",
+   "source": "SBS",
+   "published": "2026-12-11T00:36:50+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Australia's December cyber incidents: key learnings for OT/CPS operators",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVnJjVXJBTHFxYzU4VDhIX1M5cDU2ODV5T2YxdC00MVc2NmhGam8tbjVNNHNWdXNCck12U0toX2U4eUZLaFh3bTdzS3Yxc2hxNUEwWC1kT0NLQWtMYlBBMml2elBfRzRlNjlCeHpva1c2b3UxYjMzaVJFNW1nT2VsSm82a0RTY194blNCUnBTdjdmanB1X1JKX1hNYzZyX3RadDg1Tl9uUVVDdw?oc=5",
+   "source": "SecurityBrief Australia",
+   "published": "2026-12-11T00:24:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "A supermarket, Australia Post and a big four bank: Why this spate of cyberattacks is different",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPLUpvNkV0V1YtQ0kyX2U3Q29BZ3ltNGZEMVdPVWx5aHJzcFlXZlhtcWFaZE13T1VVVmhFRVVnZ3FsbDRRY3BBcUlLYW1pYWlpX3FqSjVyTU8xdGEwel9qTVdwWUFjVjZuT0duN1Foa0x4MFNKVVJ2U3BsVHhWRG5IRVRRRFRsZmk2bGZvZV9JeVZrdW41WnBTLUlSNFF5XzZLUk40bkVJLUhXREdySXRtTjVKSGZyNmY1SnlXYmpLX2xTU1R5Z3FJYk1icERJSDJBSjNWY1V4TlhveWdwWktXVg?oc=5",
+   "source": "SMH.com.au",
+   "published": "2026-12-11T00:00:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "auspost-2026-12"
+  },
+  {
+   "title": "Australian government says \u2018AI in the hands of criminal gangs\u2019 behind hack attacks on supermarkets and services",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZFQtMXVrRGtlOV92VUhyTkdxXzBBbkp4dkdZMTNNNDI0MDhfQjV6ZnRXaDBwT0x0MXJzeXZUWE40UmNGQzhpQ1JOQkFxUnlUUmtvVFRxNFkyWUNQN25FVUYxUXI2TE94WE56cTNSdFdIeDlsU083TTRQdGNQV004NThyOFlESDJ4U0pfSG1wS3BaZlpFVVY5UDREWnBsa0RJVV8yTTJhX2NmUHJNTzM2cWI1YU9VZlNIeExJZFozSkZQTWhr?oc=5",
+   "source": "The Guardian",
+   "published": "2026-12-10T23:56:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Mind Australia confirms cyber investigation underway in wake of ransomware claims",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPQXFWeTJuMG4wd2ota3hKZlMxb0JsdUNCaVgxSjNpZXRydUliaTZwb2s3bjY4bzF6VHp0dE9OSnFnN3JYMnhBcVFRVUdNdGRpRXEyTFdkaWJuZkFnbkFmRGJNeUtGQ1c5MHh3Z1VNNDZpRms4dWpJbm9fOWJDSVNGR1lQbDlVUzVPVXkxMG1MUlRXY1h3OERBRnk5MG9uZURRRGZnUThyV3JJMXF6NUJ6Qmw3a01oS0JjTVlQc0NSMA?oc=5",
+   "source": "Cyber Daily",
+   "published": "2026-12-10T23:44:48+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Bunnings latest big-name victim in Australia\u2019s growing cyber attack crisis",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdFdWSFo3VlpYRkYtSVc5TUdRaEtqSGM3NjJtQTZDWnpKUWpzSWVYSGlhY1A5NlNOeVBPYV9qTnYzNTg2MXNfdmg5X0tLX3B3UVhLYnU5WmIzZngtaVJIVFVMNmFvc3FDTFdPOThteWdacWNjRW5pTFdQcUNKM2xtMWhQRGs4VTc1N25GWnVPdGNXbFYydzhMVHNVekpGZndZMlowV1hVSTdvNE5lVWZNb2NGeEg5bUdlNkYzaW9qdjJ0MTA?oc=5",
+   "source": "SmartCompany",
+   "published": "2026-12-10T21:09:32+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Sensitive court documents accessed in 'sophisticated' phishing attack",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdE1Ta0lCclpmMmdLWGVIanQwaHplODdyQ3NVTDJVTTVVNC1rTFBJWVRTSi1KdUhycEw4ZXFxM3dIZTRCNWNGbjdYZmdEWFdYZDZ5TkplcktaSXdudUV1OWFTS1FiSWRBbUpPQ2JKQUNiX1FrSVJTcFE5WmRSVTJmYWUydERhOGdPSUY0RE13WXA?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-10T20:03:26+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Bunnings, Queensland government department latest hit by cyber attacks",
+   "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxOd3BWUU9QRU1OYk1yZ2VtcU9yOFMzZlNBYnFPYTYzdU1ETjJwTExiTVJuWFd6M2pkRzlPU1k0OFFqdUNfOUxpUXE2MWo1OVBfb1paRDY4bjduUmR1bjdaY3NBTUFDWHgwR0diRlNEQ3JOS1AxOGlFdDdhYUlETF84YWhVczNXeUV0OUtQLXpfMEZOS1VwQTZ3bzJLUEFCR2hqTEtpNmJyQk5CM3hZa2U5MXBWZ3BQdUYwN3ZIZUxBMG56ZEFoY1JlTUdpTWpIUXZaczdmMlljdk1DVnRIdHlCSGFUVXBrTUFuWXlYSHJrb1lDZ2FUSElxUnoxU3kxSVdDcVZXTjFxQWIwRUE3Z3ROa0JxTzBCV0V6VlY1ZUg1djhYakc0M1VYQXBRRl9jOHpQMVNfYVdkaWxfdFl6WmfSAcMCQVVfeXFMTUE3WjUtNk9Bb1B2eEMxeFpXQjRqYUl0WDItY0VfQ2JGN2FfV3pHTm5vZVZGQkRtWUg0a1NMWjhIRURzeXlqODNoTXVSamN5M0FFYzFJVHZwNnNpWXZObHJ2clJMbjFsNEpKWmp2SFp4WmZObXktb0RmSGY3czl2MEFlRThXa2FaZmRqR1d1OG1DbXFLeEhucTNvOTY4MEtwVW5JaS0yeGZaTjZOSmxTX3c3dHU2ZjVva1FTY2w1SzVuUW15am1EQy02VmZUdnY2VVlvVE1lRjF3XzY3QjhGOV9DVzJhZDJXYWFhdjNFRWhFVnhodHY4dE1wUUZHSDA0Vl9HNW5hOHhhdDZXNDhibGdzQ2E4M215aXYyS0lVRFRTb0p4dGZwMFE3bVV3alRfNXZ2b1VrVm9RZkZmQlJZYTBaS0E?oc=5",
+   "source": "News24",
+   "published": "2026-12-10T19:32:12+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Bunnings latest Australian company to face data breach",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVFByT29tQVU4VVdvR2dTaW1aZjl2V2xkU2xoZVZROGdQNkhCYTRpMlhUeEZNSHNqQ3l0eHhwQVBYT3JrbVpnVEtUQmNLWFNaUzVpRlVqVF9pb3hIczhWNWt3UV9kQnFjczc5bkxpbms1LXQ0SWFaeG9oRUJTS3p6dWJzVkJXa1N5eXc?oc=5",
+   "source": "Lawyerly",
+   "published": "2026-12-10T19:10:50+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Bunnings hit by cyberattack in latest online blow to Aussie business",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNbnlXQWVEVTNETXdJN29tVk12Vnl1ZHEwZTBpVlg3aWo1NG1iT0h4YnFJYkVZVUJfSFNtanQxUnFQZkpSUjk4OWJVRGY1eUVCaTMyM0xqcTRHNUJheVZnNDF1NGdkMDF4cXEwaXZlTFhGVmljS0xXZkVFaEY3dXBjRGxyVjRYMkZjWFphSDJMQnIwTFAwaXdBc1ROX2dHUVlLOXhRZng3MmZEMkFLZERpZXk4Y2FBMlBYc1JCNU0wYWZuaVZRdDgwRTZlTmlwVTBLQ3ZEdW9KM0xzQQ?oc=5",
+   "source": "Nine.com.au",
+   "published": "2026-12-10T19:05:07+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "See your identity pieced together from stolen data",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOM19hTXBVVTcydEF6S3ZqYm1FdTBmYTRNaEYzT3J5ZFRqWTF3YUZoeXA5Z3ZQQXRJWWJnR1BCTS1QZnY4QTk4SEFFZGxMeGs1MzU5aXRnbkN4Nm1BSTdyOU9HTGNZRlNIT3RsODNiRVM5LVR1ZE9iajBnakJmaFZsS002WktDeVRQN0poZzREdGtBdw?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-10T18:30:45+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Australians fear personal data is no longer safe after wave of major cyberattacks",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQ2Q4bDYzZi1Idl9TOXUyVERBYUJzN0RyUGU5RXBPNVR5M24wSHc1NGNBempZUVlYdmwxemlVUXFocEtzWXktS1lfUHZLcXFwbGVzNzRSd0Q0S3p4RFV5SExTU3YwMzJSd2JEMG53aTFDeGF1NWdwMHNwYUNxc1RLSmI4czBGX2lwZEFXSVAwXzRsV3I2Mnp0Uk9qa2dWNmZVMy1VSTh4QnNXWFJtT0JPcEk0UFN2M29hZnhUMktpSzFQMXlJc2RKNi0tRQ?oc=5",
+   "source": "Reuters",
+   "published": "2026-12-10T18:17:14+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Bunnings Confirms Data Breach as Australian Cyberattacks Rise",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56U2hjTFdaZWQxOWpSWGxyU1VtVk1yZ2xOLWp6OW9IZEpURGd3OURMVjlBQ3ZlQU1ZbmkwSDViWVlJVm5DRUR4YzNNeGJaWTh3ZElscU5iTFR6dUNnVGhxZDU4M2tRZFU?oc=5",
+   "source": "cwibc.co.id",
+   "published": "2026-12-10T15:52:20+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "70,000 records accessed: Now Bunnings victim of cyber breach",
+   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQSURQLUp4dHFsdUlCN09JdFhmUlF2aEVLQmRiTDlLV1FQcVZkY3dtamVCQl8tSndDZ0RFSGh2ZVNOa2I1TXVuYjFwUlppV0E4bGlYRjFReVptc0RlcE5OQ01mUnEwU3R3WjczYzE3UjZwVzg2My1LYmFpMlFMZmFLcUpaMTN1Z0hhNUpNRWZnZXBXVF92emlWdmxsTHNWWlpGTmpNdHZXVnRtUjVjYmpZOE1xMEVqX1JjN0NPMndtTm40SHVOTTNjLU50RDBZZFMyN3otTXZXeEFzakJ4LTlVVTlXWEdFbFRpLUt0NjVGOExoNXBTVUExeHd1UHE1VWtqcUpnbkJGcUd6TE0?oc=5",
+   "source": "The Weekly Times",
+   "published": "2026-12-10T15:06:44+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Major Australian grocery chain takes down online platforms following cyber incident",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUU1NeEdXZXM4bVI1UndxNGVfRXlfdmc4OS0yQ2dPU2trSGNZR3A1Z0NlU21XTkVMclZzdkJpcUk3Nk8yek9DNWJnZ3JMeFBXN0lCNzhjMy1BSXVsb1hEeXBMd2tNSW5VTWYyTVVyNGZ3MjdPYmxCTWwxWTRjYkZFVHV2MnlaUzZvUFE?oc=5",
+   "source": "The Record from Recorded Future News",
+   "published": "2026-12-10T14:25:45+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "How do I protect myself from the Australian cyber attacks? Six steps to take this week",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbEhQc2VlUW8yam1oZ0RxYmxDaWI3S1ZrWVlyR29xM053RjM5d2c2TUpQUzlkTnlBcUt3QnNUU3g0X2M0dEJLb0NRazVwS1llSlhkTmNtY1d1cGF0VWhlekV1NHBfOUhMOERRNHJPWE5KM2RYMlJmZmxqczNLdzlVd3RvVnNoMWw2RURGVHN0d2tDMzF0ZTdUWkpPTHprOVhtNi1zTThKNTdWb0stLWhMOG5wLS1Kd0NyVmc?oc=5",
+   "source": "Nacionale",
+   "published": "2026-12-10T12:44:38+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Woolworths and Australia Post hack fallout: How to protect your data now",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOaXhJRU9vbENNLS14clIwbnhsczdBUkdJRzN3Y3V5NmZma3lBb3Q3eTRaemVLWnZrUWZxeEFvRUpyVkdjMjQteVBQM21aejNlRDVhcnRVc3VLX004UHA5M1BnaC1rZDhWak96MklTUXNvdUVhUWFDX0l4OC11dlcyMUJRcW1JZC12WWVDeEpvaw?oc=5",
+   "source": "Canstar",
+   "published": "2026-12-10T11:55:27+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "woolworths-2026-12"
+  },
+  {
+   "title": "Woolworths, Australia Post and NAB Hit by Cyberattacks in One Week",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdlg5QkdYdDNvWmVyYkF5bnRKQzM5V1ZQcUxGc0ctLXNQNXc5NFQ1M2ZlOG1uVTFjeXVBMXVSSE82bjk5eVpTbDZyME1UZWdqM2J6cGVhX1hlMEdKVXloVUFyeXZpZ1N1cnZuOFByaHBVMExqS040YmMyaTJ1YThac1N1d2dEUFdp?oc=5",
+   "source": "The Eastern Herald",
+   "published": "2026-12-10T11:48:54+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "woolworths-2026-12"
+  },
+  {
+   "title": "Ransom demand after Monash IVF attack amid NAB and Woolworths hacks",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQd0ZZcU9MclJUaHFsa1Nhb3hHRkdTcUstT08zNlQyb1JuZlFJRVF3a1dYYW5nZUFOS0FnbEluNjdVZEJva2lGWmtsSjlMdmowZHptaG5BN20zVGhoSGY0cHZEbUFicWdtcURaQ3h6U2ZrTFA0Z094a0tSc0gzbFprZ1RMMmdpNTFPbDRfTFdZNEtWVE40RXpTdkF1aHhmSEJQZ2VGaERkUnMtU0xLYWNKbUlISVpTTlFtQTZNUVpzN05Ndw?oc=5",
+   "source": "Daily Mail",
+   "published": "2026-12-10T11:40:38+00:00",
+   "data_inferred": [
+    "health"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "woolworths-2026-12"
+  },
+  {
+   "title": "Bunnings data breach impacts 70,000 customers and suppliers",
+   "url": "https://www.itnews.com.au/news/bunnings-data-breach-impacts-70000-customers-and-suppliers-631034?utm_source=feed&utm_medium=rss&utm_campaign=iTnews+",
+   "source": "iTnews",
+   "published": "2026-12-10T10:28:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Bunnings cyber attack: Personal details of about 70,000 customers and suppliers exposed",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOTkxzRkxLX1VPWmpfZWN4MkN3UThFWmY5UndqakpfRi0zTzVBY0lDSkNFajhZUGhNQzdFWlhmVlMwOUFya3VEdmpYUnZJa3RlOEJHUkpxWTVLNWxqRG5UanBjcXFHZkxUQktRR0pUS0hWWUNydFBXekxJRkFFb1FQNW5aRjJVNjU0Q0lLaUlFVW1iVEhxVTh1dUpIZUVuNFlRMm1fT1BXd0dFdjNYMTZYdDRVa0ExZ3V1XzZlcEN0UTdIVlFlaXRoMlVjWklaUzhQMG11Q29n0gHbAUFVX3lxTE10c25MWlM1OElCeDdYcGVJQXVIdlBOaEU2b2FIVUoyMVJ3dXplaFU2YjB2VTZraHJqcDR2RUQ1Zm11VFFNdVZYUUJhd3F0c1RTTU16cU5BYUkyb3hCRHJGTnZoNWYwZUZLMlFkbk9nME5YWm9YdEt2S3hEaU11RTJ6QzFMTnBpbVJyaC1hQ0hYQWt4TU1RYkQ4Mk4tWWJMR05IN3BCcXNYdmRRWTlfTldlRTJOdGdfOUV3RmwtQkVVY2tON0tnVmt6eHdPcG1OWkVMMVJ5dkpYem8zWQ?oc=5",
+   "source": "The West Australian",
+   "published": "2026-12-10T10:08:00+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Was my Bunnings data stolen? About 70,000 customer and supplier records accessed in cyber attack",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQjR2UF93OVcxVExlc3h0cTdKak95QjN2T1c4WV85bDJURWZVcnRRY2ZPdmJBWG1JR1ByTHBnaXh3Mndyb0JKZlJCaTFWdkpHZ3p6a01iZWh2OEdfeUM1dlJkeTJ2V1F3XzNyV3pVU01YZE11cHBOdnZJWXVMcXlsR2hBUjJVd0ljY0tCajRqVHBrYjVTTmh2SkV5TFNaUXdGZDFDUHlEMUZVQ1hMWE9sdEx1TQ?oc=5",
+   "source": "Nacionale",
+   "published": "2026-12-10T09:45:28+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Bunnings hit: 70k records exposed in nationwide hacking spree",
+   "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxObGcwMklZU0g3ZVJPS0FtNHlSOHlhQUZtM1lPaDQwR01zYU1tWm51TmUtOXRBeHI4cEptY3pxTW5xN3g4RmcxeTVBallVMGxtU01HOGdTNmVJa25EWTJZTGdmNHUyWlpvRlc3MThKWlhaM3o2MmVRMjhwT1NZdjRqT3hkaEhpaHBmNHJLbUU2cGcycEdxTVd4QkZadFJpU2poUFdXWFltWWczUHMtcFB5NXFmWmU0UFlqQkQxOHJkVm11TlpSMmtLRHcwQzkzTHRyVTRWTXBjRGlFVTh1NHBJVGlpaG9KTVNXdVViS3V1dENRbndBb2xPODk2S3FvQktVRHU5b21WemxvNWlVZFFkMnEwVQ?oc=5",
+   "source": "The Courier Mail",
+   "published": "2026-12-10T09:02:10+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Bunnings reveals cyber attack to ASX in latest Aussie company targeted: 'Remain alert'",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOd0dFMGxRaTZCSjdzNmFrWTV0cldSSDJCZWNCOWtYbDNqVlFQQ0x1OE11bnYxZDBQd3RKS20tbUtwNDJCWEJzdG1wRkxhdGJ2ZGZRX1YxU3hFV01tQmNtV1hCb0lXSVhmNjltblpBQXJ3T3JubGViSFNhWXZHcnhVdGJ2eVFEd3RUYzltNUptckVCZlMyVDNjX0cyUGVCc0daVnpEcUJhd3J6VUpOcVJrZk8wVGY0bDVpTWhPT2F0SzByTEtrNUR2ZVFyckc?oc=5",
+   "source": "Yahoo Finance Australia",
+   "published": "2026-12-10T08:46:02+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Bunnings hit by cyber attack, with 70,000 customer and supplier details accessed",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOa3NDcjV4a1NYeGFjRkdNbEZLQ0Ewd0RUc1pYdUdyZ0JOMFJ5UG9PNDhRNnUyWTVra3UxbmdMcmRYYnFlNWNoekstWU51MHJJX2Q5SVBkUXFtZU5YSHMwMEQxU29oSXE3dXZmaExwWVBuTFVoTXpkTzgwNW84SnlFamotMVk5YlFFaFRqY0xwN2FZTlZHTFg4RjlfWUp1SXQ0dlZEZ3dhcnF5TVZLUDBKVmJGV2ZOZU43SzJLb0N1MzFMVnM?oc=5",
+   "source": "SBS",
+   "published": "2026-12-10T08:38:39+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Which Australian companies have been hacked? Bunnings is the latest in a week of cyber attacks",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTUNtU2pjaXFwNnVScVp0NHhIZF9SNVFFbU1YRFpDOTZ0SnBJLUk3ZWVvOEY4V3hEVElhWlFSM2g3WndfemxaNzlpTHAwQlhqVnhjR3RPRTBzZHExZGZRYTUza0NlWmZwNFZWRzV5YVdaVnVIbWNLcjhsd1FMTDVVTTlna2NZV0tsaTBVUU1XeFg3YnF5a2hXeWdrZEEtYWkzSFl5aHlES2t3cURxZTE0ZUlDckVXX0ppalotc0R3?oc=5",
+   "source": "Nacionale",
+   "published": "2026-12-10T08:35:27+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Australians share unease about digital reliance amid cyber attacks",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMXlsdDB3ODFoWlN3STJ3RTVPYWFpR1VtNjN5ai1rLVJYOWM4Q0VTdVJxcEJDOUYxeGUzSUwxOTd3c3ptQXptX0htNnRhbGFFeVpaTU5mT1ZfZVRFc1hHRi1MSFZNQlhRQjFPOGJkeThCYV9OTnpVTnJuS09lVWdRcGxLSWZyaHlSUG51aVQ4bW1EUWZRX3YzZ1hicndRMDJQMllTNzlxYmJSS0dLQm1V?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-10T08:01:34+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Bunnings data breach exposes customer and supplier details",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNkVwYmE0WmFyclVqNGZzd083NllmUEhTZHJnaXVoR1l0ZmJjaFl1bkJwaG44bm9NOHZvX3pXY3lPQ0NySWV4Uy1ibndzQ2RyWTVDeXhVOXVLMVpteUw4UzIyMjMxWTBkZXlUUGxKMDcwNXpMeWhpLW04bnBJN1ZKTDFRc1hKT05C?oc=5",
+   "source": "Ticker News",
+   "published": "2026-12-10T07:43:55+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "bunnings-2026-12"
+  },
+  {
+   "title": "Cyber attacks set to plague Australian businesses into 2027",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUDdpa1l3cnEwVHlZWjdIdEVNSVYzbUpVejVlMUpzN2tqY2E0VUQ0aF93VUhGU0VPLWVkdzUxQ3FKRDR5T2c0WFM2NkotcVFuVzNSODFKYWxDYmZsX1gxT0hxMWxrS2lOdGNsR3BFZ1F5M1RsN2VBMlNja2YtYWVNdy1taExOZTdld0pFSS01aGhhN0p4S1d5bEI3cGlTUG0tNTNucG5GMVVzZw?oc=5",
+   "source": "The Nightly",
+   "published": "2026-12-10T06:48:47+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "NAB apologises after cyber incident hits online banking",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPTmpZR2dHdlBxVzVYOHZHcThSc1lsWFBkMWNiX0VKWG9rd3ZLcWM4NGdKVmpDVTdQY1NWcGZ1TUlLcGhITEVLdWgxeTJITnFoNXlSTGJTTWpyTVlYMkpWaU5XUUFlanYxbE9pNnZXQ3NtMDBZbm1BU0hqVWZDejF5X0RTZmpVZw?oc=5",
+   "source": "https://aapnews.aap.com.au/",
+   "published": "2026-12-10T06:47:48+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "nab-2026-12"
+  },
+  {
+   "title": "Monash IVF faces extortion threat after patient data breach in Australia",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWjR2U2N2TVZ3MzVOUFpDY085V2ZVQ2pOYXgzLTdlNENvOXdrQ3JBVUI2dlZZVzdJaWtzUEZEMWZFbUsyQlJXMUVjdU9CZjNuek5uUUF5Yno2eUZRSFkwSVNPWWd3WUlYV3h0VndIblV3Rl9WaUpDY0t4WVNzS09EclNWdEpnYjlQSFNoeGxHUQ?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-10T06:25:37+00:00",
+   "data_inferred": [
+    "health"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "monash-ivf-2026-12"
+  },
+  {
+   "title": "Australia Post cyber attack reveals shocking government dysfunction",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWGtSZV9MUDZEeVdBRTBUTkJPTXFISkNnM0VUajRsUThwTENnSTlCei1TVHEzQUU3WHh6OXZ5LVNpVWZLY29ibTYzZW4tdVp5UGpEZ25yTk90dmQ2VTNzNzlXLXVob2cxV1RvQnRUeXhLOG9sWjF1cGZEUHNNUEZsSjM4ZlhUVVllRFhRRThIcWJUMnVDY1N5M0x3akwzbDg?oc=5",
+   "source": "Senator the Hon Sarah Henderson",
+   "published": "2026-12-10T06:20:06+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "auspost-2026-12"
+  },
+  {
+   "title": "After this week\u2019s cyberattacks, how safe is your money?",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOdFd4aVN1QXRXenpsUW9iLXRFVGNPdjBMcW14ZVNrQXA1czFaSG80ejVjUmdMZF91c0NGZmtFQmtSYm0yVGI2WFVQT1ZqaGxqS0ZaMG9QQUdKelFuNXROakhfY0x5TTZyVkVDSk5kUExuV3B5aDB5NFZzMlhEa1M3Q0puX1Q3Mm9mbUpDWkp0d2U5OExsVzQzVXd3Sm1UOENoWkRfVTJhMjFpeDZCcHlr?oc=5",
+   "source": "SMH.com.au",
+   "published": "2026-12-10T06:19:55+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Hackers demand Monash IVF pay ransom by Sunday or patient data will be released",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNd1BoSlFlT3dQV0x1YS1BeERwaTMyaWhlaU5ObC1EclhFSVo5MmxSQ1ktMHBxWjEtSEk3WURWNW5zNUdzNm90QU05dDJqU3JteF9QVFZ5Vm1Qb3ZuVm1iYjFXVjFna3Bfc1JyLVFxTXBKUGl4SFdaWGltWHFDR3lXUkpqSUxjTmJncDZmSW9zTDdhU2s?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-10T06:13:31+00:00",
+   "data_inferred": [
+    "health"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "monash-ivf-2026-12"
+  },
+  {
+   "title": "Fresh advice released for Australians impacted by cyberattacks",
+   "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPZ0Z2WDdsb25UTmVYQ010U1puVno3ZzRrWmJIZkk0MXYyNE5zekxJVFlmdGxicnIybTM1VV9RUmVtbklZSk9pNjA2S3hKYXZ4WEd5dGNDU05JX2h4Q1d6X3FiQUhBQVo1eDd5UU1RUjE1OTRNMVdzSlJaMVBQNnNLQWFGaXp2c1NOQS1mNTk4blBjZkMtZTFoWnhlYk5GOG5NZzZyY1A0Rmhacm84LWV2M1lwdlZaMmh0MGozMGZELVBEWXlDWGVFcXVkc2YwLUI4NWdBMWFiVW5xYkZrdTliM0N5Y0cxUlM1Y25ETUFUYmloM1R5UVRMdmpjYURsZ1dmOXBqZUdNVklvUUMtTkpDTWJXY3ZQa3NqRjcwYUdOdzZhbzVGeW1jT29R0gGvAkFVX3lxTE4zU1NsWGRSWjRlUGtia2ZlMjlqRHU1eWQycEozb2hEbVBKbjhPZFpZblNTUTNkblJuekY3Qk00TkN2azNTeEVudVhmWnFIQndzVlU0VG1SY2d3MWZENTF2OTdUSVJLUGtzb3lTS01tNmZMU1diQTFSbUhHU1REUjA3a2RidUc2WE54d3BWTUZvR3lidmVWTzB3OHBibjlJbWdkS1A4eXloLXpWWGZaU2lfR1VJTjdzWHBhNFR5VHRXNzVEdlYwTEVUYjRhUjhSbHJKWTREaWpiRHFlOFg2ZWJWbDduZ1gwYmRQZFNnNWNXMUdNRzV1cEVXanVKOEtFTktzbjFHd3I3d1l6WjM3SzU5dTF2Nk1sWXNrcXUwT20wQWRjMHhpbW5KRlhjSG9Fdw?oc=5",
+   "source": "News24",
+   "published": "2026-12-10T05:52:28+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "4WD Supacentre takes down website, issues apology after customer data stolen in hack",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSVRZcm5zSmxZRFhsUUIyaGpvVEtZTmZOYlFfSmdiQkxqRjR0SXJaMmdyd3NiTmg5RG1ld1J2dVJDb0t3RHprMmR1TV9qNENpSkRxUktvLUhieDRyMjJTWlZHM1VxczdzZlU5MUM4QkpXWFZRTG1pOEY2QmpjVURuVmxpd1kybzlrQnlieDJOZjAxS3JPS1IyX1dPYWgyYnNjOWxxNTVqR0ZtTGVoMllmOTFfZnBCUkpBQllSNXhadE1kQUNJMVBlZjhjZXE1Qk4t0gHWAUFVX3lxTE1xcFN1aFNGMlJNMDF4WE5uNlc1eThUYXV5QXhrbHcwcTVta0xtS3hEVGJzcVhERncyZlRtWkRBUnVZSzZHM1gwRUVHM1RZVmRPSWY3REVUSGZSeTFiWXlBSmlTd2ptM203b05HaGJTX3JrYmxHcC1fRHIyXzJFcnkxVWg5bF9MbWV4ajJSb2V2RG9QeU0wd2ZzSmpIVGN1aEZrOU1lUnpJS3BLRVN3cEhCY1FIeEYyQ3B0S3BtblBiVW40MEdRTTY5WGR5R2ZJWlZjNm43RGc?oc=5",
+   "source": "7NEWS",
+   "published": "2026-12-10T05:28:00+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "4wd-supacentre-2026-12"
+  },
+  {
+   "title": "Woolworths hack throws workers and consumers up in air",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPLWdpR3dYaktWUk9JNHhKb201VDRXY2JGQXEySW9aT1NsSGdnNC1zMXR4SkZZSkxabmY2R1U4SkNRY3dQZlFVUWExN2MwcWF6U0p5MEJMaDYwcUxOZDBRdDRYd0lsdE82TUwwdk04ajdqdEN4Tl9XNklrOEZrSXR2cHlyRFY2ODYyUDBZOWJ4WTFtY0tL?oc=5",
+   "source": "Yahoo Finance Australia",
+   "published": "2026-12-10T05:23:00+00:00",
+   "data_inferred": [
+    "employee"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "woolworths-2026-12"
+  },
+  {
+   "title": "The 'pirate's code' that can dictate where our stolen data ends up",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMzdqU2wydVZTVHpVYkpiNEVIMG9fbWtRUUNYdEJhbVJfV2k5Vjc4cDhRRlNjZkhYN2QzZGhvNTdYbUlyUzNnVk5SV1MtN19KZThfc09CMS1CT3doOGJzR2FOaE1YME9aNDVxTTBUd1RrLWVuR3Ixa0FadkNhMFRDaXIyVXBwMEhNT3JrWFFTNHhDNjA?oc=5",
+   "source": "SBS",
+   "published": "2026-12-10T04:56:20+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "What you need to know about Australian cyber attacks",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOZzVZalpqZTZZdDdtMlItN0lKS3gwOEUxT0tmWkc0QXNLRWM0Z1F2UzdyVmlpM2dmbXRrWl92eEJpUlBhVVBud0hMS0ZMWml6cU9HdUt6dUNoMlZKeWhfTnRRc2lqNEFFXzFiLW9WT0ZCMjRzRk41ZEoyMllTVmdRZ3NUN2ljNi1zckhUNmVGdG0xbGpVMkRQVUxxeE1oZFJaX2tzMEtzMTFtMGFTT1lqa2ZfeXlROFRvLUN0b3FpMmVUdHlWNWxrTmNJenQ0RTNxQ2U1LVhTOURmUUJMMzZsb2FOTUppRkxrN01V?oc=5",
+   "source": "PerthNow",
+   "published": "2026-12-10T04:51:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Australia can\u2019t rely on Trump to guard its data, ANU expert warns after mass breach swarm",
+   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNOWdZVXB0cDFnaWFmNmt5Nk1udVQ2dzhObkRjZWJHWUxPTVg1b2YzcFMyUUFRR1E3dHJfaS1xX2J5WF9rOEZBSFFWMWNQSTNib1pUc3h2eTBRZ1FDWFYyMDFtZ09ONjZaR1ltdFkyaWJJa2k5NzRuczFwQUIxN1ZRR0hsUjJQY3doMlM2eXl5RnRMSVU0b0ZRTEhRVEw1b0hVVHlMazdQRVpkWW9Xal9xNlRTN2dZWEtSYnBXVXdEaWxTVDRORnNzV1B6ekZ2ZVQyTkFTXzV3VUFzWlUxRWVsZWkxbmRLTHV5bGRjR1dLNldLc2lFT1hISHhmdlJ3UnM?oc=5",
+   "source": "The Australian",
+   "published": "2026-12-10T04:28:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Banks, super funds and insurers called to emergency cyber attack briefing",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTm1MR2V4YXdEUXpWeDd1c2FIcDNuV3lUOWR0c3A4X2pvZE1mNXlLdU9fSjdwU1lTeGR1cXNBSWJmVS1QZDVwNUNvT2g3aXg3RzRzbTNqVHBhZkYwcTV2NHNfV2N6TkQ0RmtSNHhNV2xuVFU0X3ZIQXQzODgtMVJwSmxrR2NsMjlwa0tldDg1S0pMTGJnb1BsNlEwdm5NVzZBN0h1c0pXUFdfQi1m?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-10T03:15:57+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Australian minister likens cyberattacks to wildfires: manageable but inevitable",
+   "url": "https://www.theregister.com/security/2026/12/10/australian-minister-likens-cyberattacks-to-wildfires-manageable-but-inevitable/5315760",
+   "source": "The Register",
+   "published": "2026-12-10T02:21:12+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Global maritime ransomware surge prompts concern for Australian ports",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdG5zNzJaZFZqYVhwQTl4T1YzYlotVDJmSWRJdUt5em5KZVhDZ1Jua2FMX0lHYzg1WlR4Y3lkUkVfcjV3aHZQekMtQjY1bzFnbGgtSXBlWDRES2xfMHMtYkVRa0hMSVR3OWRNZE9TU3hvVnJyQzNpY1drdVhuYmxPVlVqQVdPUjMtN3IxYnNDS3N1cTk4WXBtNkJqdjRoQlU5VkHSAbIBQVVfeXFMTk5oVThQQmd1UFZyZkc5VU5rX0FQTjdnMGRjRjJZNkJoSTRJUUs5UE4yTjNSM0ZfMi0tSU9QeE14a2NOeldzcndfb0Mxc0lUTnU4TzAzWGFiNzM0ZWtpb1BKcjNPSnFpeG1YSThaS1UxX2JodTFpQ2RpZnZFUW9ySE9FcXBWcGNHUVRNczhiT2pEUjdQdjRUVEJQWndoYTNuRFlidVBOaEtGUjZWV0xta3JFUQ?oc=5",
+   "source": "Daily Cargo News",
+   "published": "2026-12-10T02:18:22+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Australia crippled by storm of cyberattacks",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdHJ4ZmFLbWxUTzZEUk1UU0JsUWRoUDFEU0FiQnFhUTUxSXlLT0ZGcFBlRTBOWHg4VjlBdU5nUmIwNUd1N1d1M0ZkS2U3Y1cxYlI0M0VuajRjSE52TUt4MVlRMlhLWGlUeVVRZ3ZhYnVtbzdOSGh4cWhxYjlGVzRTRk5vOF9zSzdkTFVj?oc=5",
+   "source": "Information Age | ACS",
+   "published": "2026-12-10T02:17:19+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Credit card details stolen in another cyber attack that has hit Australia",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1rSUFkY1F3aFVGMlZZQUFoY3F1Um42ZnVKVkpMMHhjdC1YS3BGOE5OeFR5T0VrbThCTkhlajB3NDhUajRSMUlVUWhLV3N2X1VnOXNUX21uSndsMzBmVFpzOUszbno2aTdnNkxKQWpIcXJIM21UUVh0OUVGSlc?oc=5",
+   "source": "Daily Mail",
+   "published": "2026-12-10T01:54:00+00:00",
+   "data_inferred": [
+    "payment_card"
+   ],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Anxious, exposed and helpless: How Australians feel about the cyber attack wave",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVXZnZ2YxTjFrdVRmMkMyb2dwTVVfSUdMWFE4cDNQV2R1QlBGYTFiWE4wX0NvREhKU3N6bVNiWHJqcU43SktHUzFqV1VCaFQwbUx4Ny0wUEd3Qml2UXJXLUhZTkFSWmNPR05KdEdtSk45TEliOERQSG4yS1BaR1pwVXRxVW9RelA3cDJnUi1idnVDcWNX?oc=5",
+   "source": "SBS",
+   "published": "2026-12-10T01:32:34+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Outdoor supplies website hacked exposing customer data",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMXBYb21yWld4VkZJZ25UMWRiM1FFbGx0dnZlOGRNTmczUnJrejRJVUVyNlJWeFBQV0ZsMGg4UExHTkFHekFESERnYUR2TlBJU2t0MF92OWJOZTRFVWxVejVXQ29TN0hrbFZmczhCY3phSVJzOHdJN2pTcUpoTF9heXZsVDNBOUp1UkUzbWg2LWJSOUdhemduR014R3JzY3lZTnJxcGNLRENxckt2REJQNXNn?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-10T01:28:07+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "NAB hit by cyberattack as Australian banks face heightened cyber threats",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTllaV0F1RzZvaUpqeG9ma3k4aE1OZHVTaXBnXzAza0RLM1NRNFI0UzFwN3drM3kzQTRNLXRmMWFXNmNQRnMtR01pS05SOWpLUElzYTRwZmdZUWRCVTAycXQ4MjAyb29WMi1falRpcWRSR2J0TF9VazhjbjhOa2xMSzBfa0pKX18yME5ISGFweEFFT3hXUHRYWVpNb0VDU2UtSjZNWTJpWFo3MmtWRWVPMkdIZ0VuNlJqUVAtNg?oc=5",
+   "source": "Australian Cyber Security Magazine",
+   "published": "2026-12-10T01:23:55+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "nab-2026-12"
+  },
+  {
+   "title": "Woolworths data breach: What shoppers should do right now",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0zU2tPZVVPU3hyb05JVnVhLWkyMGNsVjZOa2lEcjcwU1U5OGtjYWx2R1ZQNWhTTV9CU1FvNXFfQ0lLUkEzcS1BMWt3bWh3NlBUeGNDcE9lOVhKcWVjZGk4YWJ0Y0tXcjFs?oc=5",
+   "source": "Better Homes & Gardens Australia",
+   "published": "2026-12-10T01:18:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": "woolworths-2026-12"
+  },
+  {
+   "title": "'Constant' cyber attacks now a part of life, home affairs minister says",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQV3o5TE1zam5PV2xHLWZ4OUt4OS1oQzBHNUZ0U3Y4YTNYTlAzMGlyN1NuMzcydVF0Wk5aaVZsUkhzZ25YeGl6NzgxaU1oQS1rV0E1engxWkFoc0hnYkJhSV8tMFdOYi12MUI4WnNKQnNkQi1TdWtZdVcyb1htNm9sNnhn?oc=5",
+   "source": "ABC News & Headlines \u2013 Australian Broadcasting Corporation",
+   "published": "2026-12-10T00:17:57+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "4WD SupaCentre warns customers that credit card details may have been stolen in cyber attack",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTWZQNW80amlIQ3dUa0lHSXV6aDduQ2hyTWFoQW53NEx5VEpGdmdyR1JSTU9hd2kyWTBEQVpHQy0yVktESVNXNmV4NmtmY3B6MkJFQXVXMUgwazdCazh4ekFmZXZhZS1yUG9qZllzdUUwcV9zTHVWaG5lS3FUelBUQnBUeEdRRHFDSzVkaw?oc=5",
+   "source": "4X4 Australia",
+   "published": "2026-12-09T23:25:22+00:00",
+   "data_inferred": [
+    "payment_card"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "4wd-supacentre-2026-12"
+  },
+  {
+   "title": "Data breach apologies can be sincere. We just need fewer of them",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQNGVYa045aHhudUZKRWtRalVUZkduMjlTd1NYQ2hzNWZ2TndPRmFwR2NWelJMbURDelowZmoxbmthSjdNQlFyeG9oMGFiWVZWRnJjak9GMkZ2Uk5YaUtsM0llS1RESUpzQ2RBZG9rcFdLZURaYmVUVG5kdVMteWZ0OHZaTkd3cDJTcEt3Uk5VTlNhZHhPMVphV2tDY0RlaUs3dy1sRkd4Zw?oc=5",
+   "source": "SmartCompany",
+   "published": "2026-12-09T23:10:56+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "4WD Supacentre: Customer payment details exposed as Aussie 4x4 accessories chain hacked",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORUNGbW9IaGpXUWZsck5UVHgxc1l1UGlCeTZIV2RjS0UyZkltR2E0bkFNRzlTWHdoVmpIV1AyNkhQMVRzX3lwdGlkMThkandfOU9NaWx4NWk5UlpfeUVRVGQySDBMQjFMMnZsX2VLUGtaa2V0QjNINk5jaURxRXFhWm5JaWJBdlY0RmdCVzJLbXBweGVnZ2RBeVQwUkdBUDJWZUs3MURUcUVxOXlmdjdFM3pvMjNBY0pTMEs0VWsyeDlrNS1ZU3oyVnZCbw?oc=5",
+   "source": "Nine.com.au",
+   "published": "2026-12-09T22:56:15+00:00",
+   "data_inferred": [
+    "payment_card"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "4wd-supacentre-2026-12"
+  },
+  {
+   "title": "Data hack survival guide: How to check if you\u2019ve been hit by a cyber attack",
+   "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPc0VoTkVpdHF0RnpLQmNaMDFmalhQdlhGdExmRFVrTGNkVWh0QUxDTzJCejcwZEtLUFlhLXRhOFlTbHV0bGJJbWRhel9yYWpCZnlyeTRvYWZzaEFnTHRwdy1nSUxTUlNSLW9TemNLLWdqa3p3dmw2SUV3VXpULVFXN1l6eWItOGItQVNfVUlqRER4NXBpVUFUOWU2R3lKRHhKWmFBWUFpV051T3BmcWtqOUo2T05wRmZnU0N2Rk1DOWpFVzE3MlBha1NqQUp3UGNOQ3hxeGMzN0VGNzR5SGVENHdjUGNKY1J0bnFyeC1Xb3I0QW9uZVRQMFk4ZmJZRHBOenhueHpaNEZxZ0lqcGgw?oc=5",
+   "source": "The Australian",
+   "published": "2026-12-09T22:47:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "EXPERT REACTION: Cyber attacks hit several major Australian companies",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbnE2ejBCNEJlcjZtajg1eGFNbUU5VDJIX2hKOHJSRzA2czRlQXkyakFkT3FfYlg1d29HQjFUZjJjNmpzal9Rc2d2Qy0wQkdSM2xfWkdoQWxVakhzTHNydWRDU3VjaktoRHg5UWQ1YndidXBFMERuOVNNYUdUclB4TDEyQUFYbGp1WTZhVEZXQW9WMDktSWJIYW16ZjJxQXFyckE?oc=5",
+   "source": "Scimex",
+   "published": "2026-12-09T22:36:00+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Hackers sell 10 million Woolworths records online",
+   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNdUJveHoxT2VjRWlSQW05VXRrNF8wdTlXUjFpamxkVnhMaUgxS1JsSVlCNTUyYUMtQTl1dXNvM2Y0RUdON1A1R1NSWGwzZGtkU21lQkFhTnBiYnUzTkFvRHBfWUdlTVpJZ1RTMTBwWlRlRHFTcEpzUVd1dmk5aDhaUXJYTkd1d3pnR3FteVlHS2JUUVVzVWJleVJhVU1zMVFsc1N6SXVFcWV1Umsta2NRVEljYjF1VWdFbjBhaEdXbnN6QWtRbW41eFBqOEx6NHVVdy1TamRlbFhuTUdsZ2x4d3FZV3RpZ251T2pENTNUOHFSa3phTWlrRWRYRjUtMEo0?oc=5",
+   "source": "The Australian",
+   "published": "2026-12-09T22:12:00+00:00",
+   "data_inferred": [
+    "contact"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "woolworths-2026-12"
+  },
+  {
+   "title": "Crown breach adds to cyber chaos",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPZ3EzbDNGMGhydW05cHF5OEZ6LUJyYkhuM1dNNDVWRzZ2cENVX3pnZ1FhcGs1R2lRVG1MdnVyY2gwN1pmMnBQNUxIZHlON08yN2ZIZjVsLXdUQ3VxRjdWN01LSjU3c0Z0b094YUVnLWt2TW4tLV9uRktFcjZsODI5dThyOFZqRkUxN2l3VVNJRTFMQ0FHLVNBeGJfT0dUcENKLUtuUE8wMjFUbDJyWWFCb2RLUTMxTXYyTFlLamZ0N2NTaHFnc0ZQaFRZc1gxVDFRaXZtRS1zVFlkaXNBVnVXOUktWm1WMzhINVJn?oc=5",
+   "source": "The Australian",
+   "published": "2026-12-09T21:43:11+00:00",
+   "data_inferred": [],
+   "data_not_inferred": [],
+   "incident_id": null
+  },
+  {
+   "title": "Popular camping store 4WD Supacentre hit by cyber attack as credit card details stolen",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQT0VOMkNBYTR6MmRMRUh2amxwZV9ZbVF4TGVjYUh0M29TY19MeGRKaG9DVGc0VGMwRjdZTXBxc0ZBajQ5N1NGY0VLSVV3azVlRkxvbkJ6dlMySFBhbUx0OXl0eUdXSXhqcmY5ckRyUXY5LW1lNjRkU1hYRjRvSHFkMXVtUFNZV3JMWnJfaEt0dXItYzd3dGhtUEV0Q21xVHBaOTZxVVB6WnBBTGZwcE1zVmptQkFTNGhWVHRPZnVjcWpkN0xEN2c?oc=5",
+   "source": "Yahoo News Australia",
+   "published": "2026-12-09T21:34:23+00:00",
+   "data_inferred": [
+    "payment_card"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "4wd-supacentre-2026-12"
+  },
+  {
+   "title": "Australia Post breach hits 5 million customers and staff",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9oeVJ3djVSVkFWQ0ZlOVh2OXNrZHEtYzVubWZ6OWdOT0tBY1NFQWpEWG5TNlh2Y1RORkRWYlA1RlVUUDVvTVp6LVljM21ZeEs4UWlKdUlDTG90anBpLU85SUtDYlYzNTUxMVNKMFAwbUJYT01zaENFQkdRSXdMdw?oc=5",
+   "source": "2-Spyware",
+   "published": "2026-12-09T17:44:26+00:00",
+   "data_inferred": [
+    "employee"
+   ],
+   "data_not_inferred": [],
+   "incident_id": "auspost-2026-12"
+  }
+ ]
+}

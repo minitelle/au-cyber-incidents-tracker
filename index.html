@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australian cyber incidents: what law each one touches</title>
+<meta name="description" content="Live tracker of Australian cyber incidents, mapped to the legal frameworks each one does and doesn't touch, based on the type of data taken.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Australian cyber incidents <span>and the law each one touches</span></h1>
+    <p class="lede">For each incident: what data was reported taken, which Australian legal frameworks that engages, and which it does not. Example: a loyalty-database breach with no card data engages the Privacy Act but not PCI DSS.</p>
+    <p class="refreshed" id="refreshed">Loading…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="summary" aria-label="Summary"></section>
+
+  <section class="note">
+    <strong>Read this first.</strong> This is a tracking aid built from public reporting, not legal advice. Details change hourly and early reports are often wrong. PCI DSS is an industry standard enforced through card-scheme contracts, not legislation, and it covers card data only. Everything else about a person (name, address, date of birth) falls under privacy law whether or not cards were involved.
+  </section>
+
+  <section>
+    <h2>Incidents <span class="count" id="count"></span></h2>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search company or keyword" aria-label="Search">
+      <select id="f-sector" aria-label="Sector"></select>
+      <select id="f-dtype" aria-label="Data type"></select>
+      <select id="f-fw" aria-label="Framework engaged"></select>
+      <select id="f-scope" aria-label="Scope"><option value="recent">Current wave</option><option value="all">Include reference cases (2022-2025)</option></select>
+    </div>
+    <div id="incidents" class="cards"></div>
+  </section>
+
+  <section>
+    <h2>Latest headlines <span class="sub">auto-collected</span></h2>
+    <p class="muted small">Pulled from news feeds every few hours. Tags marked "?" are guesses from the headline alone. Incidents without a card have not been analysed yet.</p>
+    <ul id="news" class="news"></ul>
+  </section>
+
+  <section>
+    <h2>The frameworks used</h2>
+    <ul id="frameworks" class="fwlist"></ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Sources: company statements, SmartCompany, iTnews, OAIC, Google News feeds. Data in <code>data/</code>; rules in <code>app.js</code>; refresh logic in <code>scripts/refresh.py</code>. Not affiliated with any organisation listed.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
