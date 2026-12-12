@@ -1,14 +1,33 @@
 # Australian cyber incidents tracker
 
-A static GitHub Pages site. For each incident it shows what data was reported taken and which Australian legal frameworks that touches or does not touch.
+**Live page: https://minitelle.github.io/au-cyber-incidents-tracker/**
 
-## How it refreshes
-`.github/workflows/refresh.yml` runs every 3 hours (and on every push, and on demand from the Actions tab). It runs `scripts/refresh.py`, which pulls Australian cyber headlines from news feeds into `data/news.json`, then redeploys the site. No keys or secrets needed.
+I got curious about how many cyber attacks and data breaches have actually been reported in Australia lately. A bunch hit in the same week in December 2026 (Woolworths, Australia Post, Bunnings and plenty more), and the news coverage was hard to keep straight. So I started a small tracker for myself.
 
-## What is automatic and what is curated
-- Automatic: the headline list, with guessed data types.
-- Curated: the incident cards in `data/incidents.json` (data types taken / not taken, flags such as ASX-listed). The legal verdicts are computed from those fields by the rules in `app.js`. To add an incident, copy an existing entry.
+## What it does
 
-Not legal advice. PCI DSS is a contractual industry standard, not legislation.
+For each incident it lists what data was reported taken, and what was reported *not* taken. Then it works out which Australian laws and rules that touches, and which it doesn't.
 
-Licensed under the MIT License (see LICENSE). The design is original and uses no third-party design-kit assets.
+The Woolworths case is a good example. Customer details were taken but no card data, so the Privacy Act is in play and PCI DSS isn't. (PCI DSS is the card industry's security standard. It's a contract between businesses and the card companies, not a law, and it only covers card data.)
+
+Click any row in the table to see the reasoning for each framework.
+
+## How it stays up to date
+
+A GitHub Action runs every 3 hours. It pulls recent Australian cyber headlines from a few news feeds, saves them to `data/news.json`, and redeploys the site. No API keys needed.
+
+Only the headline list updates itself. The incident rows are ones I add by hand in `data/incidents.json`, so a brand new incident shows up as a headline first and gets a proper row later. To add one, copy an existing entry and change it. The legal rules live in `app.js`.
+
+## Things to keep in mind
+
+- It's a personal project built from news reports and company statements. Early reports are often wrong, and numbers change fast.
+- It isn't legal advice. The legal mapping is a simple set of rules, so check anything that matters with a lawyer.
+- No affiliation with any company listed.
+
+## What's next
+
+I'd like to count how many incidents get reported over time, not just list the latest ones. Reference cases from 2022 to 2025 are in there for comparison, but it's thin so far.
+
+## Licence
+
+MIT. See `LICENSE`. The design is my own plain CSS and doesn't use any third-party design kit.
