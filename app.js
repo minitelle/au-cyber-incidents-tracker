@@ -229,7 +229,6 @@ function renderIncident(i) {
   const groups = { yes: [], maybe: [], no: [], unknown: [] };
   ev.forEach(e => groups[e.state].push(e));
   const card = el("article", "card");
-  card.id = i.id;
   const causes = i.cause.map(c => CAUSES[c] || c).join(" · ");
   const srcs = (i.sources || []).map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(" · ");
   const row = (e) => `<li class="fw ${e.state}"><details><summary><span class="pill ${e.state}">${STATE_LABEL[e.state]}</span> ${esc(e.f.short)}</summary><p><strong>${esc(e.f.name)}</strong><br><span class="kind">${esc(e.f.kind)}</span></p><p>${esc(e.why)}</p><p><a href="${esc(e.f.link)}" target="_blank" rel="noopener noreferrer">Read more</a></p></details></li>`;
@@ -307,10 +306,42 @@ function renderIncidents() {
   const box = $("#incidents");
   box.innerHTML = "";
   const list = state.incidents.filter(matches).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  $("#count").textContent = list.length + " of " + state.incidents.filter(i => state.scope === "all" || !i.archive).length;
-  if (!list.length) { box.innerHTML = '<p class="muted">Nothing matches those filters.</p>'; return; }
-  list.forEach(i => box.appendChild(renderIncident(i)));
+  $("#count").textContent = list.length + " of " + state.incidents.filter(i => state.scope === "all" || !i.archive).length + " records";
+  if (!list.length) { box.innerHTML = '<p class="muted pad">Nothing matches those filters.</p>'; return; }
+  const wrap = el("div", "gridwrap");
+  const tbl = el("table", "grid");
+  tbl.innerHTML = "<thead><tr><th>Organisation</th><th>Date</th><th>Sector</th><th>Scale</th><th>Data reported taken</th><th>Frameworks touched</th></tr></thead>";
+  const tb = el("tbody");
+  list.forEach(i => {
+    const ev = evaluate(i);
+    const yes = ev.filter(e => e.state === "yes"), maybe = ev.filter(e => e.state === "maybe");
+    const tr = el("tr", "rec");
+    tr.id = i.id; tr.tabIndex = 0; tr.setAttribute("aria-expanded", "false");
+    const taken = i.data_accessed.length ? chips(i.data_accessed, "bad") : (i.data_unconfirmed.length ? '<span class="muted">Not confirmed</span>' : '<span class="muted">None reported</span>');
+    tr.innerHTML = `
+      <td class="org"><span class="caret">▸</span>${esc(i.org)}${i.archive ? ' <span class="tag">reference</span>' : ""}</td>
+      <td class="nowrap">${esc(fmtDate(i.date))}</td>
+      <td>${esc(SECTORS[i.sector] || i.sector)}</td>
+      <td><div class="scale" title="${esc(i.affected)}">${esc(i.affected)}</div></td>
+      <td>${taken}</td>
+      <td>${yes.map(e => `<span class="pill yes">${esc(e.f.short)}</span>`).join("")}${maybe.length ? `<span class="pill maybe">+${maybe.length} possible</span>` : ""}</td>`;
+    const dr = el("tr", "detail"); dr.hidden = true;
+    const td = el("td"); td.colSpan = 6; td.appendChild(renderIncident(i)); dr.appendChild(td);
+    const toggle = () => { dr.hidden = !dr.hidden; tr.setAttribute("aria-expanded", String(!dr.hidden)); };
+    tr.addEventListener("click", e => { if (!e.target.closest("a")) toggle(); });
+    tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    tb.append(tr, dr);
+  });
+  tbl.appendChild(tb); wrap.appendChild(tbl); box.appendChild(wrap);
+  openHash();
 }
+function openHash() {
+  if (!location.hash) return;
+  const tr = document.getElementById(location.hash.slice(1));
+  if (tr && tr.classList.contains("rec") && tr.getAttribute("aria-expanded") === "false") tr.click();
+  if (tr) tr.scrollIntoView();
+}
+window.addEventListener("hashchange", openHash);
 
 function renderFrameworks() {
   const box = $("#frameworks");
@@ -347,7 +378,6 @@ async function load() {
     $("#refreshed").textContent = "Headlines refreshed " + ago(meta.last_refreshed) + " (" + new Date(meta.last_refreshed).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" }) + " Sydney) · " + meta.headline_count + " headlines" + (bad ? " · " + bad + " source(s) unavailable" : "");
   } else $("#refreshed").textContent = "Refresh status unavailable";
   fillFilters(); renderSummary(); renderIncidents(); renderNews(); renderFrameworks();
-  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

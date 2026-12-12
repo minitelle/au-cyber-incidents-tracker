@@ -10,3 +10,5 @@ A static GitHub Pages site. For each incident it shows what data was reported ta
 - Curated: the incident cards in `data/incidents.json` (data types taken / not taken, flags such as ASX-listed). The legal verdicts are computed from those fields by the rules in `app.js`. To add an incident, copy an existing entry.
 
 Not legal advice. PCI DSS is a contractual industry standard, not legislation.
+
+Licensed under the MIT License (see LICENSE). The design is original and uses no third-party design-kit assets.
