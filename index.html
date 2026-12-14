@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyber incidents Q4 2026: Australia and the world, and the law each one touches</title>
+<title>Q4 2026 cyber incident log: Australia and the world</title>
 <meta name="description" content="Tracker of cyber incidents in Q4 2026 (1 Oct to 31 Dec), in Australia and worldwide, mapped to the legal frameworks each one does and doesn't touch.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>Cyber incidents <span>and the law each one touches</span></h1>
-    <p class="scope"><strong>Covers Q4 2026:</strong> 1 October to 31 December 2026, to date. Public sources only.</p>
+    <h1>Q4 2026 cyber incident log</h1>
+    <p class="tag-line">What was taken, and which laws that touches.</p>
+    <p class="scope">1 October to 31 December 2026, to date. Public sources only.</p>
     <p class="refreshed" id="refreshed">Loading…</p>
     <div class="tabs" role="tablist" aria-label="Region">
       <button class="tabbtn" role="tab" data-tab="au" id="tab-au" aria-controls="panel-au" aria-selected="true">Australia</button>
@@ -21,22 +22,17 @@
 </header>
 
 <main class="wrap">
-  <section class="note">
-    <strong>Read this first.</strong> A tracking aid built from public reporting, not legal advice. Details change hourly and early reports are often wrong. The legal columns come from simple rules you can read in <code>app.js</code>. PCI DSS is an industry standard enforced through card-scheme contracts, not legislation, and covers card data only.
-  </section>
-
   <!-- AUSTRALIA -->
   <div id="panel-au" role="tabpanel" aria-labelledby="tab-au">
-    <section class="stats" id="summary-au" aria-label="Summary"></section>
+    <section class="lead" id="lead-au"></section>
 
     <section>
-      <h2>Incidents per week <span class="sub">Q4 2026, Australia</span></h2>
-      <div class="panel" id="timeline"></div>
+      <div id="timeline"></div>
     </section>
 
     <section>
       <h2>Australian incidents <span class="count" id="count"></span></h2>
-      <p class="muted small">Click a row to open its full record: what was taken, and why each legal framework is or is not engaged. Date = when first publicly reported, or when the organisation says it became aware.</p>
+      <p class="muted small">Click a row for the full record. The date is when the incident was first reported, or when the organisation says it found out.</p>
       <div class="filters">
         <input id="q" type="search" placeholder="Search company or keyword" aria-label="Search">
         <select id="f-sector" aria-label="Sector"></select>
@@ -49,7 +45,7 @@
 
     <section>
       <h2>Latest Australian headlines <span class="sub">auto-collected, last 21 days</span></h2>
-      <p class="muted small">Pulled from news feeds every few hours. Tags marked "guessed" come from the headline alone. A headline with no record has not been analysed yet.</p>
+      <p class="muted small">Collected automatically from news feeds. "Guessed" tags come from the headline alone.</p>
       <ul id="news" class="news"></ul>
     </section>
 
@@ -61,31 +57,29 @@
 
   <!-- WORLD -->
   <div id="panel-world" role="tabpanel" aria-labelledby="tab-world" hidden>
-    <section class="stats" id="summary-world" aria-label="Summary"></section>
+    <section class="lead" id="lead-world"></section>
 
     <section>
-      <h2>Where it is happening <span class="sub">drag to turn the globe, click a marker</span></h2>
+      <h2>Where it is happening <span class="sub">drag the globe, click a marker</span></h2>
       <div class="globebox panel" id="globe-wrap">
         <canvas id="globe" aria-label="Globe showing where notable incidents were reported. The table below lists the same incidents." role="img"></canvas>
         <div class="gside">
           <p><strong>How to read it</strong></p>
-          <p class="small"><i class="mk big"></i> Blue, numbered: Australia (click to open the Australia tab)</p>
-          <p class="small"><i class="mk red"></i> Red: confirmed by the organisation or government</p>
-          <p class="small"><i class="mk amber"></i> Amber ring: partly confirmed or attacker claim</p>
-          <p class="small muted">A marker at the middle of a country (Osaic, US) means the exact location is not recorded. Click a marker or a table row to focus it.</p>
-          <p class="small muted">Map: Natural Earth land outlines (public domain).</p>
+          <p class="small"><i class="mk big"></i> Australia, with the number of records. Click it to switch tabs.</p>
+          <p class="small"><i class="mk red"></i> Confirmed by the organisation or government</p>
+          <p class="small"><i class="mk amber"></i> Partly confirmed, or only claimed by attackers</p>
+          <p class="small muted">Osaic has no known location, so its marker sits in the middle of the US.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Timeline <span class="sub">notable incidents</span></h2>
-      <div class="panel" id="wtimeline"></div>
+      <div id="wtimeline"></div>
     </section>
 
     <section>
       <h2>World incidents <span class="count" id="wcount"></span></h2>
-      <p class="muted small">Each record lists the laws of the country where it happened. Global services also show the EU GDPR, which reaches companies that serve people in the EU. Selection is hand-picked from public reporting: not a complete list.</p>
+      <p class="muted small">Each record uses the laws of the country involved. Global services also get the EU GDPR. This is a hand-picked list.</p>
       <div class="filters">
         <input id="wq" type="search" placeholder="Search incident or country" aria-label="Search">
         <select id="w-country" aria-label="Country"></select>
@@ -107,7 +101,8 @@
 </main>
 
 <footer class="wrap foot">
-  <p>Sources: company and government statements, SmartCompany, iTnews, Wikipedia, BleepingComputer, SecurityWeek, Al Jazeera, Korea Times, OAIC and Google News feeds. Data in <code>data/</code>, rules in <code>app.js</code>, refresh logic in <code>scripts/refresh.py</code>. Not affiliated with any organisation listed.</p>
+  <p>This is a personal tracker built from public reporting. It is not legal advice, and early reports are often wrong. The legal columns come from simple rules you can read in <code>app.js</code>. PCI DSS is a contract standard set by the card industry, not a law.</p>
+  <p>Sources: company and government statements, SmartCompany, iTnews, Wikipedia, BleepingComputer, SecurityWeek, Al Jazeera, Korea Times, OAIC, Google News. Map outlines: Natural Earth (public domain). Heading font: Source Serif 4 (SIL Open Font Licence). Not affiliated with any organisation listed.</p>
 </footer>
 <script src="app.js"></script>
 </body>

@@ -43,7 +43,8 @@
         }
       ],
       "confidence": "confirmed",
-      "notes": "Unemployment claim systems normally hold identity details such as Social Security numbers, but no source says they were accessed. Outlets disagree on how many states were hit (17 per AP's source, more than 20 per Bloomberg)."
+      "notes": "Unemployment claim systems normally hold identity details such as Social Security numbers, but no source says they were accessed. Outlets disagree on how many states were hit (17 per AP's source, more than 20 per Bloomberg).",
+      "short": "US unemployment (MD)"
     },
     {
       "id": "canada-gac-2026-11",
@@ -83,7 +84,8 @@
           "url": "https://cyber.gc.ca/en/news-events/update-canadas-cyber-security-environment"
         }
       ],
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "short": "Canada gov't"
     },
     {
       "id": "uk-dwp-2026-11",
@@ -123,7 +125,8 @@
       ],
       "confidence": "confirmed",
       "no_data_reported": true,
-      "notes": "One source quotes the Work and Pensions Secretary saying the attack was enabled by AI tools; I found no second source for that."
+      "notes": "One source quotes the Work and Pensions Secretary saying the attack was enabled by AI tools; I found no second source for that.",
+      "short": "UK pensions dept"
     },
     {
       "id": "th-pmo-2026-12",
@@ -160,7 +163,8 @@
           "url": "https://www.thailand-business-news.com/tech/343840-thailand-confirms-cyberattack-targeting-prime-ministers-office-and-consular-data"
         }
       ],
-      "confidence": "partial"
+      "confidence": "partial",
+      "short": "Thailand PMO"
     },
     {
       "id": "lges-2026-12",
@@ -202,7 +206,8 @@
       ],
       "confidence": "confirmed",
       "no_data_reported": true,
-      "notes": "Plants in Poland and Canada put EU and Canadian rules in play for those sites."
+      "notes": "Plants in Poland and Canada put EU and Canadian rules in play for those sites.",
+      "short": "LG Energy"
     },
     {
       "id": "foxconn-2026-12",
@@ -244,7 +249,8 @@
           "url": "https://securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt"
         }
       ],
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "short": "Foxconn"
     },
     {
       "id": "nestle-2026-12",
@@ -290,7 +296,8 @@
           "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/"
         }
       ],
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "short": "Nestlé"
     },
     {
       "id": "doordash-2026-12",
@@ -336,7 +343,8 @@
           "url": "https://www.privacyguides.org/news/2026/12/11/data-breach-roundup-dec-4-10-2026/"
         }
       ],
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "short": "DoorDash"
     },
     {
       "id": "osaic-2026-11",
@@ -381,7 +389,8 @@
         }
       ],
       "confidence": "confirmed",
-      "notes": "The exact location is not recorded, so the marker is placed at the centre of the US."
+      "notes": "The exact location is not recorded, so the marker is placed at the centre of the US.",
+      "short": "Osaic"
     }
   ]
 }

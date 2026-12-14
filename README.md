@@ -41,4 +41,4 @@ To add one, copy an existing entry and change it. The legal rules live in `app.j
 
 ## Licence and credits
 
-MIT. See `LICENSE`. The design is my own plain CSS and uses no third-party design kit. The globe's land outlines come from Natural Earth (public domain), via the `world-atlas` package.
+MIT. See `LICENSE`. The design is my own plain CSS and uses no third-party design kit. The globe's land outlines come from Natural Earth (public domain), via the `world-atlas` package. Headings use Source Serif 4 (SIL Open Font License, copy in `fonts/OFL.txt`), hosted in this repo.

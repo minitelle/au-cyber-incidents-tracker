@@ -326,8 +326,9 @@ function renderRecord(i, ev, opts = {}) {
   const card = el("article", "card");
   const causes = i.cause.map(c => CAUSES[c] || c).join(" · ");
   const srcs = (i.sources || []).map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(" · ");
-  const row = e => `<li class="fw ${e.state}"><details><summary><span class="pill ${e.state}">${STATE_LABEL[e.state]}</span> ${esc(e.f.short)}</summary><p><strong>${esc(e.f.name)}</strong><br><span class="kind">${esc(e.f.kind)}</span></p><p>${esc(e.why)}</p><p><a href="${esc(e.f.link)}" target="_blank" rel="noopener noreferrer">Official source</a></p></details></li>`;
-  const col = (title, arr, cls) => arr.length ? `<div class="col ${cls}"><h4>${title} <span class="count">${arr.length}</span></h4><ul>${arr.map(row).join("")}</ul></div>` : "";
+  const row = (e, pill = true) => `<li class="fw ${e.state}"><details><summary>${pill ? `<span class="pill ${e.state}">${STATE_LABEL[e.state]}</span> ` : ""}${esc(e.f.short)}</summary><p><strong>${esc(e.f.name)}</strong><br><span class="kind">${esc(e.f.kind)}</span></p><p>${esc(e.why)}</p><p><a href="${esc(e.f.link)}" target="_blank" rel="noopener noreferrer">Official source</a></p></details></li>`;
+  const col = (title, arr, cls) => arr.length ? `<div class="col ${cls}"><h4>${title} <span class="count">${arr.length}</span></h4><ul>${arr.map(e => row(e)).join("")}</ul></div>` : "";
+  const nothit = groups.no.length ? `<details class="nothit"><summary><strong>Does not touch (${groups.no.length}):</strong> ${groups.no.map(e => esc(e.f.short)).join(", ")}</summary><ul>${groups.no.map(e => row(e, false)).join("")}</ul></details>` : "";
   const conf = i.confidence && i.confidence !== "confirmed" ? `<span class="tag warn">${esc(CONF_LABEL[i.confidence] || i.confidence)}</span>` : "";
   card.innerHTML = `
     <header>
@@ -351,9 +352,9 @@ function renderRecord(i, ev, opts = {}) {
     <div class="matrix">
       ${col("Legal frameworks this touches", groups.yes, "yes")}
       ${col("Possibly engaged", groups.maybe, "maybe")}
-      ${col("Does not touch", groups.no, "no")}
       ${col("Unknown", groups.unknown, "unknown")}
     </div>
+    ${nothit}
     <footer>${srcs ? "Sources: " + srcs : "Widely reported; no link recorded."}</footer>`;
   return card;
 }
@@ -411,19 +412,6 @@ function renderAU() {
       <td>${touchedPills(ev)}</td>`, evaluateAU);
 }
 
-function renderSummaryAU() {
-  const q4 = S.au.filter(i => !i.archive);
-  const n = id => q4.filter(i => evaluateAU(i).find(x => x.f.id === id).state === "yes").length;
-  const cells = [
-    [q4.length, "tracked incidents, Q4 2026 so far"],
-    [n("privacy"), "involve personal information"],
-    [n("pci"), "involve payment-card data (PCI DSS)"],
-    [n("sensitive"), "involve health data"],
-    [n("gov_id"), "involve government IDs"],
-  ];
-  $("#summary-au").innerHTML = cells.map(([v, t]) => `<div class="stat"><div class="n">${v}</div><div class="t">${esc(t)}</div></div>`).join("");
-}
-
 /* Weekly timeline (SVG). Weeks start Monday; first bar is the week containing 1 Oct. */
 function renderTimeline() {
   const box = $("#timeline");
@@ -438,7 +426,9 @@ function renderTimeline() {
     if (idx < 0 || idx >= N) return;
     (i.confidence === "confirmed" ? buckets[idx].ok : buckets[idx].weak).push(i.org);
   });
-  const max = Math.max(4, ...buckets.map(b => b.ok.length + b.weak.length));
+  const totals = buckets.map(b => b.ok.length + b.weak.length);
+  const peakIdx = totals.indexOf(Math.max(...totals));
+  const max = Math.max(4, ...totals);
   const W = 920, H = 270, L = 34, R = 10, T = 30, B = 46, pw = (W - L - R) / N, ph = H - T - B;
   const y = v => T + ph - (v / max) * ph;
   const now = Date.now();
@@ -451,7 +441,7 @@ function renderTimeline() {
     const hOk = (b.ok.length / max) * ph, hWeak = (b.weak.length / max) * ph;
     const tip = `Week of ${lbl}: ${b.ok.length + b.weak.length} tracked` + ((b.ok.length + b.weak.length) ? "\n" + [...b.ok, ...b.weak.map(o => o + " (claimed/disputed)")].join("\n") : "");
     if (future) svg += `<rect x="${x + 2}" y="${T}" width="${pw - 4}" height="${ph}" class="future"/>`;
-    svg += `<g><title>${esc(tip)}</title><rect x="${x + 3}" y="${T + ph - hOk}" width="${pw - 6}" height="${hOk}" class="bar"/><rect x="${x + 3}" y="${T + ph - hOk - hWeak}" width="${pw - 6}" height="${hWeak}" class="bar weak"/>`;
+    svg += `<g><title>${esc(tip)}</title><rect x="${x + 3}" y="${T + ph - hOk}" width="${pw - 6}" height="${hOk}" class="bar${k === peakIdx ? " peak" : ""}"/><rect x="${x + 3}" y="${T + ph - hOk - hWeak}" width="${pw - 6}" height="${hWeak}" class="bar weak"/>`;
     const tot = b.ok.length + b.weak.length;
     if (tot) svg += `<text x="${x + pw / 2}" y="${T + ph - hOk - hWeak - 5}" class="val" text-anchor="middle">${tot}</text>`;
     svg += `<rect x="${x}" y="${T}" width="${pw}" height="${ph + 20}" fill="transparent"/></g>`;
@@ -466,14 +456,19 @@ function renderTimeline() {
     svg += `<text x="${x + 6}" y="${T - 12}" class="mname">${n}</text>`;
   });
   svg += `<text x="${L}" y="${H - 6}" class="ax">Week beginning (Monday). Shaded weeks have not happened yet.</text></svg>`;
-  const wk = buckets.map((b, k) => ({ k, n: b.ok.length + b.weak.length })).sort((a, b) => b.n - a.n)[0];
-  const pk = new Date(start + wk.k * WEEK);
-  const monthN = m => S.au.filter(i => !i.archive && i.date && i.date.startsWith(m)).length;
+  const pk = new Date(start + peakIdx * WEEK), pkN = totals[peakIdx];
+  const before = totals.slice(0, Math.max(0, peakIdx - 1)).sort((x, y) => x - y);
+  const med = before.length ? before[Math.floor(before.length / 2)] : null;
+  const dstr = pk.getUTCDate() + " " + pk.toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" });
+  const q4 = S.au.filter(i => !i.archive);
+  const n = id => q4.filter(i => evaluateAU(i).find(x => x.f.id === id).state === "yes").length;
+  $("#lead-au").innerHTML = `<h2 class="headline">${pkN} incidents were reported in the week of ${dstr}.${med !== null ? ` The typical week before that had ${med}.` : ""}</h2>
+    <p class="dek">${q4.length} Australian incidents tracked since 1 October. ${n("privacy")} involve personal information, ${n("pci")} payment-card data, ${n("sensitive")} health data and ${n("gov_id")} government IDs.</p>`;
+  const monthN = m => q4.filter(i => i.date && i.date.startsWith(m)).length;
   box.innerHTML = svg + `
-    <div class="legend"><span><i class="sw bar"></i> Confirmed by the organisation</span><span><i class="sw bar weak"></i> Attacker claim or disputed</span></div>
-    <p class="small">Peak week so far: ${pk.getUTCDate()} ${pk.toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" })} with ${wk.n} tracked incidents. Tracked by month: October ${monthN("2026-10")}, November ${monthN("2026-11")}, December (to date) ${monthN("2026-12")}.
-    ${undated ? `${undated} tracked incident${undated > 1 ? "s have" : " has"} only a month, not a day, so ${undated > 1 ? "they are" : "it is"} left out of the weekly bars.` : ""}</p>
-    <p class="small muted"><strong>This is a curated sample, not a full count.</strong> It is built from public reporting and is more complete for December than for October. Other public trackers count more: one reported 54 incidents since 1 October (as of 12 December), and <a href="https://www.world-today-news.com/australia-records-25-cyber-attacks-in-november-highest-monthly-total-in-ten-years/" target="_blank" rel="noopener noreferrer">another reported 25 disclosed attacks in November</a>, its highest month in ten years. Counting methods differ.</p>`;
+    <p class="caption">Tracked incidents per week, weeks starting Monday. Red marks the peak week. Brown means the attacker claims it or the organisation disputes it. Grey weeks haven't happened yet.</p>
+    <p class="small">By month: October ${monthN("2026-10")}, November ${monthN("2026-11")}, December so far ${monthN("2026-12")}.${undated ? ` ${undated} more have only a month, not a day, so they are not in the bars.` : ""}</p>
+    <p class="small muted">Treat this as a sample, not a count. December is covered more thoroughly than October, and other trackers count more: one had 54 incidents since 1 October as of 12 December, and <a href="https://www.world-today-news.com/australia-records-25-cyber-attacks-in-november-highest-monthly-total-in-ten-years/" target="_blank" rel="noopener noreferrer">another counted 25 in November alone</a>. Methods differ.</p>`;
 }
 
 /* ---------- World tab ---------- */
@@ -512,14 +507,17 @@ function renderWorldTimeline() {
     svg += `<g><title>${esc(fmtDate(i.date) + ": " + i.org)}</title><circle cx="${x}" cy="${cy}" r="6" class="dot${i.confidence === "confirmed" ? "" : " weak"}"/><line x1="${x}" x2="${x}" y1="${cy + 6}" y2="70" class="stem"/></g>`;
   });
   svg += "</svg>";
-  box.innerHTML = svg + `<p class="small muted">Each dot is one notable incident from the table below. <strong>Not a count of all global attacks</strong>: it is a hand-picked set, so it cannot show a trend. The point is when the late-November and December wave began.</p>`;
+  box.innerHTML = svg + `<p class="caption">Each dot is one incident from the table below, placed by the date it was first reported. The list is hand-picked, so it shows timing, not volume.</p>`;
 }
-function renderSummaryWorld() {
-  const countries = new Set(S.world.map(i => i.country));
-  const cells = [[S.world.length, "notable incidents tracked"], [countries.size, "countries (plus Australia)"],
-    [S.world.filter(i => i.cause.includes("extortion") || i.cause.includes("ransomware")).length, "involve extortion or ransomware"],
-    [S.world.filter(i => i.sector === "government").length, "hit government systems"]];
-  $("#summary-world").innerHTML = cells.map(([v, t]) => `<div class="stat"><div class="n">${v}</div><div class="t">${esc(t)}</div></div>`).join("");
+function renderLeadWorld() {
+  const gov = S.world.filter(i => i.sector === "government" && exact(i.date)).sort((a, b) => a.date.localeCompare(b.date));
+  const box = $("#lead-world");
+  if (!gov.length) { box.innerHTML = ""; return; }
+  const countries = [...new Set(gov.map(i => i.country))];
+  const list = countries.length > 1 ? countries.slice(0, -1).join(", ") + " and " + countries[countries.length - 1] : countries[0];
+  const f = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-AU", { day: "numeric", month: "short", timeZone: "UTC" });
+  box.innerHTML = `<h2 class="headline">${gov.length} of the ${S.world.length} notable incidents outside Australia hit government systems, all first reported between ${f(gov[0].date)} and ${f(gov[gov.length - 1].date)}.</h2>
+    <p class="dek">${esc(list)} each reported attacks on public services in that window. The rest are companies: ${S.world.filter(i => i.sector !== "government").map(i => esc(i.short || i.org)).join(", ")}.</p>`;
 }
 
 /* ---------- Globe: dotted orthographic globe on <canvas> ---------- */
@@ -553,17 +551,40 @@ function createGlobe(canvas, landPolys) {
     ctx.clearRect(0, 0, size, size);
     const R = size / 2 - 6;
     ctx.beginPath(); ctx.arc(size / 2, size / 2, R, 0, 7); ctx.fillStyle = colors["--bg"]; ctx.fill(); ctx.strokeStyle = colors["--line"]; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = colors["--muted"];
-    for (const [lo, la] of dots) { const q = proj(lo, la); if (!q.v) continue; ctx.globalAlpha = 0.25 + 0.55 * q.c; ctx.fillRect(q.x - 1, q.y - 1, 2, 2); }
+    ctx.strokeStyle = colors["--line"]; ctx.lineWidth = 0.6;
+    for (let la = -60; la <= 60; la += 30) { ctx.beginPath(); let pen = false; for (let lo = -180; lo <= 180; lo += 4) { const q = proj(lo, la); if (q.v) { pen ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); pen = true; } else pen = false; } ctx.stroke(); }
+    for (let lo = -180; lo < 180; lo += 30) { ctx.beginPath(); let pen = false; for (let la = -80; la <= 80; la += 4) { const q = proj(lo, la); if (q.v) { pen ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); pen = true; } else pen = false; } ctx.stroke(); }
+    ctx.fillStyle = colors["--ink"];
+    for (const [lo, la] of dots) { const q = proj(lo, la); if (!q.v) continue; ctx.globalAlpha = 0.18 + 0.5 * q.c; ctx.fillRect(q.x - 1, q.y - 1, 2, 2); }
     ctx.globalAlpha = 1;
+    // markers: solid dot = confirmed, ring = partly confirmed or claimed
+    const vis = [];
     markers.forEach(m => {
       const q = proj(m.lon, m.lat); m._q = q; if (!q.v) return;
-      const sel = selected === m.id, r = m.au ? 7 + Math.sqrt(m.count) * 1.6 : 6;
+      const r = m.au ? 6 + Math.sqrt(m.count) * 1.5 : 5;
       const col = m.weak ? colors["--maybe"] : (m.au ? colors["--accent"] : colors["--yes"]);
-      ctx.beginPath(); ctx.arc(q.x, q.y, r + 4, 0, 7); ctx.fillStyle = col; ctx.globalAlpha = 0.18; ctx.fill(); ctx.globalAlpha = 1;
-      ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 7); ctx.fillStyle = m.weak ? colors["--surface"] : col; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = col; ctx.stroke();
-      if (m.au) { ctx.fillStyle = "#fff"; ctx.font = "600 11px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(m.count, q.x, q.y + 0.5); }
-      if (sel) { ctx.beginPath(); ctx.arc(q.x, q.y, r + 8, 0, 7); ctx.strokeStyle = colors["--ink"]; ctx.lineWidth = 2; ctx.stroke(); ctx.font = "600 12px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; const t = m.label; const w = ctx.measureText(t).width + 12; ctx.fillStyle = colors["--ink"]; ctx.fillRect(q.x - w / 2, q.y - r - 32, w, 20); ctx.fillStyle = colors["--bg"]; ctx.fillText(t, q.x, q.y - r - 18); }
+      ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 7);
+      ctx.fillStyle = m.weak ? colors["--bg"] : col; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = col; ctx.stroke();
+      if (selected === m.id) { ctx.beginPath(); ctx.arc(q.x, q.y, r + 5, 0, 7); ctx.strokeStyle = colors["--ink"]; ctx.lineWidth = 1.5; ctx.stroke(); }
+      vis.push({ m, q, r });
+    });
+    // labels: always on, nudged to a free spot so they do not overlap
+    ctx.textBaseline = "middle";
+    const placed = [];
+    vis.sort((a, b) => (selected === b.m.id) - (selected === a.m.id));
+    vis.forEach(({ m, q, r }) => {
+      const text = m.au ? "Australia · " + m.count : m.label, sel = selected === m.id;
+      ctx.font = (sel ? "700 " : "600 ") + "12px system-ui,sans-serif";
+      const w = ctx.measureText(text).width, h = 14, g = r + 5;
+      const spots = [[q.x + g, q.y - h / 2, "left"], [q.x - g - w, q.y - h / 2, "left"], [q.x - w / 2, q.y + g, "left"], [q.x - w / 2, q.y - g - h, "left"]];
+      for (const [x, y] of spots) {
+        if (x < 2 || x + w > size - 2 || y < 2 || y + h > size - 2) continue;
+        if (!sel && placed.some(p => x < p[0] + p[2] && x + w > p[0] && y < p[1] + p[3] && y + h > p[1])) continue;
+        placed.push([x, y, w, h]);
+        ctx.textAlign = "left"; ctx.lineWidth = 3; ctx.strokeStyle = colors["--bg"]; ctx.strokeText(text, x, y + h / 2);
+        ctx.fillStyle = colors["--ink"]; ctx.fillText(text, x, y + h / 2);
+        break;
+      }
     });
   }
   let prev = performance.now();
@@ -580,7 +601,7 @@ function createGlobe(canvas, landPolys) {
     if (moved) return;
     const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     let hit = null, best = 1e9;
-    markers.forEach(m => { if (!m._q || !m._q.v) return; const d = Math.hypot(m._q.x - x, m._q.y - y); const rr = (m.au ? 7 + Math.sqrt(m.count) * 1.6 : 6) + 6; if (d < rr && d < best) { best = d; hit = m; } });
+    markers.forEach(m => { if (!m._q || !m._q.v) return; const d = Math.hypot(m._q.x - x, m._q.y - y); const rr = (m.au ? 6 + Math.sqrt(m.count) * 1.5 : 5) + 7; if (d < rr && d < best) { best = d; hit = m; } });
     if (hit) { if (hit.au) switchTab("au"); else { api.focus(hit.id); openRow(hit.id); } }
   });
   window.addEventListener("resize", resize);
@@ -638,7 +659,7 @@ function renderFrameworkLists() {
   $("#frameworks-world").innerHTML = GLOBAL_FRAMEWORKS.map(f => `<li><strong>${esc(f.short)}</strong>: ${esc(f.name)}<br><span class="kind">${esc(f.kind)}</span> · <a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">official source</a></li>`).join("");
 }
 function globeMarkers() {
-  const m = S.world.map(i => ({ id: i.id, lat: i.geo[0], lon: i.geo[1], label: i.org.length > 34 ? i.org.slice(0, 32) + "…" : i.org, weak: i.confidence !== "confirmed" }));
+  const m = S.world.map(i => ({ id: i.id, lat: i.geo[0], lon: i.geo[1], label: i.short || i.org, weak: i.confidence !== "confirmed" }));
   const q4 = S.au.filter(i => !i.archive);
   m.push({ id: "au-cluster", lat: -25.3, lon: 134, label: "Australia", au: true, count: q4.length });
   return m;
@@ -656,8 +677,8 @@ async function load() {
     const bad = (meta.sources_failed || []).length;
     $("#refreshed").textContent = "Headlines refreshed " + ago(meta.last_refreshed) + " (" + new Date(meta.last_refreshed).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" }) + " Sydney)" + (bad ? " · " + bad + " feed(s) unavailable" : "");
   } else $("#refreshed").textContent = "Refresh status unavailable";
-  fillFilters(); renderSummaryAU(); renderTimeline(); renderAU(); renderNews($("#news"), S.newsAU, true);
-  renderSummaryWorld(); renderWorldTimeline(); renderWorld(); renderNews($("#wnews"), S.newsWorld, false); renderFrameworkLists();
+  fillFilters(); renderTimeline(); renderAU(); renderNews($("#news"), S.newsAU, true);
+  renderLeadWorld(); renderWorldTimeline(); renderWorld(); renderNews($("#wnews"), S.newsWorld, false); renderFrameworkLists();
   if (S.globe) S.globe.setMarkers(globeMarkers());
   routeHash();
 }

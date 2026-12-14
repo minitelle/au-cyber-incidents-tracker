@@ -1,12 +1,14 @@
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 /* Original design: compact database-grid look. Plain CSS, system fonts, no third-party assets. MIT licensed (see LICENSE). */
 :root{
-  --bg:#f4f5f7;--surface:#fff;--ink:#1d2330;--muted:#667085;--line:#dde1e8;--hover:#f0f4ff;--accent:#2f5bea;
-  --yes:#a4262c;--yes-bg:#fde8e8;--maybe:#8a5300;--maybe-bg:#fff0cc;--no:#146c43;--no-bg:#dff5e8;--unk:#475467;--unk-bg:#e9ecf1;
-  --r:4px;
+  --bg:#fbfaf7;--surface:#fff;--ink:#1b1a17;--muted:#6b675f;--line:#e4dfd5;--hover:#f5f2ea;--accent:#1f4e79;
+  --yes:#b3261e;--yes-bg:#fbe9e7;--maybe:#8a5300;--maybe-bg:#fbf0d9;--no:#6b675f;--no-bg:#efece4;--unk:#6b675f;--unk-bg:#efece4;
+  --r:3px;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#111418;--surface:#181c22;--ink:#e6e9ef;--muted:#98a2b3;--line:#2b323c;--hover:#1e2531;--accent:#8aa8ff;
-    --yes:#ffa7a7;--yes-bg:#40191b;--maybe:#f6cb78;--maybe-bg:#3b2c0c;--no:#8fe0b0;--no-bg:#12301f;--unk:#b9c2cf;--unk-bg:#242b34}
+  :root{--bg:#161512;--surface:#1d1c18;--ink:#ece8df;--muted:#a09b90;--line:#35322b;--hover:#25231e;--accent:#8fb8e0;
+    --yes:#ff9d94;--yes-bg:#3d1c19;--maybe:#f0c26b;--maybe-bg:#3a2d0e;--no:#a09b90;--no-bg:#2a2823;--unk:#a09b90;--unk-bg:#2a2823}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -79,8 +81,8 @@ tr.detail .card{margin:10px;border-radius:var(--r)}
 .news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 .news li{padding:8px 12px;border-bottom:1px solid var(--line)}
 .news li:last-child{border-bottom:0}
-.headline{font-weight:600;text-decoration:none;color:var(--ink)}
-.headline:hover{color:var(--accent)}
+a.headline{font-weight:600;text-decoration:none;color:var(--ink)}
+a.headline:hover{color:var(--accent)}
 .guess{margin:0 6px;font-style:italic}
 .newtag{background:var(--unk-bg);color:var(--unk);border-radius:var(--r);padding:0 6px}
 .fwlist{padding-left:18px;font-size:.84rem}
@@ -125,3 +127,34 @@ code{background:var(--unk-bg);padding:1px 5px;border-radius:3px}
 .mk.amber{background:var(--surface);border:3px solid var(--maybe)}
 .tag.warn{background:var(--maybe-bg);color:var(--maybe);border-color:transparent}
 @media (prefers-reduced-motion:reduce){.caret{transition:none}}
+
+/* v4: editorial look. Serif headings, one finding up top, calm table, red only for "touched". */
+.top{background:var(--bg);border-bottom:1px solid var(--line);padding:26px 0 0}
+h1{font-family:var(--serif);font-size:1.9rem;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.tag-line{margin:4px 0 0;font-family:var(--serif);font-size:1.05rem;color:var(--muted)}
+h2{font-family:var(--serif);font-weight:600;font-size:1.25rem;margin:36px 0 6px}
+.lead{margin:28px 0 8px}
+h2.headline{font-size:1.9rem;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;max-width:38ch;font-variant-numeric:lining-nums}
+.dek{margin:0 0 18px;max-width:68ch;font-size:1.02rem;color:var(--muted)}
+.caption{margin:8px 0 4px;font-size:.84rem;color:var(--muted);max-width:75ch}
+.panel{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0}
+body{font-variant-numeric:tabular-nums}
+.grid th{background:var(--bg);border-right:0;font-size:.7rem}
+.grid td{border-right:0;border-bottom:1px solid var(--line)}
+.gridwrap,.filters{background:transparent}
+.gridwrap{border-left:0;border-right:0}
+.filters{border-left:0;border-right:0;padding-left:0;padding-right:0}
+/* not touched = neutral grey, no green */
+.chip.ok,.pill.no{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.col.no h4{color:var(--muted)}
+details.nothit{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+details.nothit summary{cursor:pointer}
+details.nothit ul{list-style:none;margin:8px 0 0;padding:0}
+.tl .bar{fill:var(--ink);opacity:.85}
+.tl .bar.peak{fill:var(--yes);opacity:1}
+.tl .bar.weak{fill:var(--maybe);opacity:.75}
+.tl .dot{fill:var(--yes)}
+.sw{background:var(--ink)}
+.mk.big{background:var(--accent)}
+.card{border-radius:var(--r)}
+.foot p{max-width:80ch}
