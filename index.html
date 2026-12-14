@@ -3,53 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Australian cyber incidents: what law each one touches</title>
-<meta name="description" content="Live tracker of Australian cyber incidents, mapped to the legal frameworks each one does and doesn't touch, based on the type of data taken.">
+<title>Cyber incidents Q4 2026: Australia and the world, and the law each one touches</title>
+<meta name="description" content="Tracker of cyber incidents in Q4 2026 (1 Oct to 31 Dec), in Australia and worldwide, mapped to the legal frameworks each one does and doesn't touch.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>Australian cyber incidents <span>and the law each one touches</span></h1>
-    <p class="lede">For each incident: what data was reported taken, which Australian legal frameworks that engages, and which it does not. Example: a loyalty-database breach with no card data engages the Privacy Act but not PCI DSS.</p>
+    <h1>Cyber incidents <span>and the law each one touches</span></h1>
+    <p class="scope"><strong>Covers Q4 2026:</strong> 1 October to 31 December 2026, to date. Public sources only.</p>
     <p class="refreshed" id="refreshed">Loading…</p>
+    <div class="tabs" role="tablist" aria-label="Region">
+      <button class="tabbtn" role="tab" data-tab="au" id="tab-au" aria-controls="panel-au" aria-selected="true">Australia</button>
+      <button class="tabbtn" role="tab" data-tab="world" id="tab-world" aria-controls="panel-world" aria-selected="false">World</button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="stats" id="summary" aria-label="Summary"></section>
-
   <section class="note">
-    <strong>Read this first.</strong> This is a tracking aid built from public reporting, not legal advice. Details change hourly and early reports are often wrong. PCI DSS is an industry standard enforced through card-scheme contracts, not legislation, and it covers card data only. Everything else about a person (name, address, date of birth) falls under privacy law whether or not cards were involved.
+    <strong>Read this first.</strong> A tracking aid built from public reporting, not legal advice. Details change hourly and early reports are often wrong. The legal columns come from simple rules you can read in <code>app.js</code>. PCI DSS is an industry standard enforced through card-scheme contracts, not legislation, and covers card data only.
   </section>
 
-  <section>
-    <h2>Incidents <span class="count" id="count"></span></h2>
-    <p class="muted small">Click a row to open its full record: what was taken, and why each legal framework is or is not engaged.</p>
-    <div class="filters">
-      <input id="q" type="search" placeholder="Search company or keyword" aria-label="Search">
-      <select id="f-sector" aria-label="Sector"></select>
-      <select id="f-dtype" aria-label="Data type"></select>
-      <select id="f-fw" aria-label="Framework engaged"></select>
-      <select id="f-scope" aria-label="Scope"><option value="recent">Current wave</option><option value="all">Include reference cases (2022-2025)</option></select>
-    </div>
-    <div id="incidents"></div>
-  </section>
+  <!-- AUSTRALIA -->
+  <div id="panel-au" role="tabpanel" aria-labelledby="tab-au">
+    <section class="stats" id="summary-au" aria-label="Summary"></section>
 
-  <section>
-    <h2>Latest headlines <span class="sub">auto-collected</span></h2>
-    <p class="muted small">Pulled from news feeds every few hours. Tags marked "?" are guesses from the headline alone. Incidents without a card have not been analysed yet.</p>
-    <ul id="news" class="news"></ul>
-  </section>
+    <section>
+      <h2>Incidents per week <span class="sub">Q4 2026, Australia</span></h2>
+      <div class="panel" id="timeline"></div>
+    </section>
 
-  <section>
-    <h2>The frameworks used</h2>
-    <ul id="frameworks" class="fwlist"></ul>
-  </section>
+    <section>
+      <h2>Australian incidents <span class="count" id="count"></span></h2>
+      <p class="muted small">Click a row to open its full record: what was taken, and why each legal framework is or is not engaged. Date = when first publicly reported, or when the organisation says it became aware.</p>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search company or keyword" aria-label="Search">
+        <select id="f-sector" aria-label="Sector"></select>
+        <select id="f-dtype" aria-label="Data type"></select>
+        <select id="f-fw" aria-label="Framework engaged"></select>
+        <select id="f-scope" aria-label="Scope"><option value="q4">Q4 2026 only</option><option value="all">Also show 4 older reference cases (2022-2025)</option></select>
+      </div>
+      <div id="incidents"></div>
+    </section>
+
+    <section>
+      <h2>Latest Australian headlines <span class="sub">auto-collected, last 21 days</span></h2>
+      <p class="muted small">Pulled from news feeds every few hours. Tags marked "guessed" come from the headline alone. A headline with no record has not been analysed yet.</p>
+      <ul id="news" class="news"></ul>
+    </section>
+
+    <section>
+      <h2>Australian frameworks used</h2>
+      <ul id="frameworks-au" class="fwlist"></ul>
+    </section>
+  </div>
+
+  <!-- WORLD -->
+  <div id="panel-world" role="tabpanel" aria-labelledby="tab-world" hidden>
+    <section class="stats" id="summary-world" aria-label="Summary"></section>
+
+    <section>
+      <h2>Where it is happening <span class="sub">drag to turn the globe, click a marker</span></h2>
+      <div class="globebox panel" id="globe-wrap">
+        <canvas id="globe" aria-label="Globe showing where notable incidents were reported. The table below lists the same incidents." role="img"></canvas>
+        <div class="gside">
+          <p><strong>How to read it</strong></p>
+          <p class="small"><i class="mk big"></i> Blue, numbered: Australia (click to open the Australia tab)</p>
+          <p class="small"><i class="mk red"></i> Red: confirmed by the organisation or government</p>
+          <p class="small"><i class="mk amber"></i> Amber ring: partly confirmed or attacker claim</p>
+          <p class="small muted">A marker at the middle of a country (Osaic, US) means the exact location is not recorded. Click a marker or a table row to focus it.</p>
+          <p class="small muted">Map: Natural Earth land outlines (public domain).</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Timeline <span class="sub">notable incidents</span></h2>
+      <div class="panel" id="wtimeline"></div>
+    </section>
+
+    <section>
+      <h2>World incidents <span class="count" id="wcount"></span></h2>
+      <p class="muted small">Each record lists the laws of the country where it happened. Global services also show the EU GDPR, which reaches companies that serve people in the EU. Selection is hand-picked from public reporting: not a complete list.</p>
+      <div class="filters">
+        <input id="wq" type="search" placeholder="Search incident or country" aria-label="Search">
+        <select id="w-country" aria-label="Country"></select>
+        <select id="w-fw" aria-label="Framework engaged"></select>
+      </div>
+      <div id="wincidents"></div>
+    </section>
+
+    <section>
+      <h2>Latest global headlines <span class="sub">auto-collected, last 14 days</span></h2>
+      <ul id="wnews" class="news"></ul>
+    </section>
+
+    <section>
+      <h2>Frameworks used outside Australia</h2>
+      <ul id="frameworks-world" class="fwlist"></ul>
+    </section>
+  </div>
 </main>
 
 <footer class="wrap foot">
-  <p>Sources: company statements, SmartCompany, iTnews, OAIC, Google News feeds. Data in <code>data/</code>; rules in <code>app.js</code>; refresh logic in <code>scripts/refresh.py</code>. Not affiliated with any organisation listed.</p>
+  <p>Sources: company and government statements, SmartCompany, iTnews, Wikipedia, BleepingComputer, SecurityWeek, Al Jazeera, Korea Times, OAIC and Google News feeds. Data in <code>data/</code>, rules in <code>app.js</code>, refresh logic in <code>scripts/refresh.py</code>. Not affiliated with any organisation listed.</p>
 </footer>
 <script src="app.js"></script>
 </body>

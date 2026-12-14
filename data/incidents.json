@@ -4,442 +4,1455 @@
     {
       "id": "david-jones-2026-12",
       "org": "David Jones",
-      "aliases": ["David Jones"],
+      "aliases": [
+        "David Jones"
+      ],
       "sector": "retail",
       "date": "2026-12-11",
       "status": "Disclosed late Fri 11 Dec. Containment steps taken; external investigators engaged. The retailer is in voluntary administration.",
       "affected": "Not stated",
       "summary": "A customer information system was breached: names, emails, postal addresses, phone numbers, dates of birth, historical purchase details and David Jones Rewards participation. Customers are being asked to reset passwords as a precaution.",
-      "cause": ["unauthorised_access"],
-      "data_accessed": ["contact", "dob", "behavioural", "loyalty"],
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "behavioural",
+        "loyalty"
+      ],
       "data_not_accessed": [],
-      "data_unconfirmed": ["payment_card"],
-      "flags": {"listed": false},
+      "data_unconfirmed": [
+        "payment_card"
+      ],
+      "flags": {
+        "listed": false
+      },
       "sources": [
-        {"label": "iTnews", "url": "https://www.itnews.com.au/news/david-jones-customer-information-system-breached-631063"}
-      ]
+        {
+          "label": "iTnews",
+          "url": "https://www.itnews.com.au/news/david-jones-customer-information-system-breached-631063"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "agd-fdr-2026-12",
       "org": "Attorney-General's Department (Family Dispute Resolution Register)",
-      "aliases": ["Attorney-General", "Family Dispute Resolution"],
+      "aliases": [
+        "Attorney-General",
+        "Family Dispute Resolution"
+      ],
       "sector": "government",
       "date": "2026-12-11",
       "status": "Disclosed 11 Dec. A vulnerability was identified and remediated; investigation ongoing.",
       "affected": "Registered family dispute resolution practitioners; number not stated",
       "summary": "Practitioner names (including pseudonyms), gender, email, phone, residential address and date of birth may have been accessed. The department says financial records and client information are not held on the register and were not impacted.",
-      "cause": ["vulnerability"],
-      "data_accessed": ["contact", "dob"],
-      "data_not_accessed": ["bank"],
+      "cause": [
+        "vulnerability"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob"
+      ],
+      "data_not_accessed": [
+        "bank"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": false},
+      "flags": {
+        "listed": false
+      },
       "notes": "Family-law context raises the physical-safety stakes of exposed residential addresses.",
       "sources": [
-        {"label": "iTnews", "url": "https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056"}
-      ]
+        {
+          "label": "iTnews",
+          "url": "https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "woolworths-2026-12",
       "org": "Woolworths Group",
-      "aliases": ["Woolworths", "Everyday Rewards"],
+      "aliases": [
+        "Woolworths",
+        "Everyday Rewards"
+      ],
       "sector": "food_grocery",
       "date": "2026-12-04",
       "status": "Investigating. Further unauthorised activity across additional systems identified on 8 Dec; a data sample reportedly posted for sale (unverified).",
       "affected": "About 14 million customer / Everyday Rewards records (still being assessed; a hacker-claimed 10.3M figure is unverified)",
       "summary": "Cyber criminals accessed a customer database. Woolworths restricted the Everyday Rewards app and website as a precaution.",
-      "cause": ["unauthorised_access"],
-      "data_accessed": ["contact", "dob", "loyalty"],
-      "data_not_accessed": ["payment_card", "bank", "credentials"],
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "loyalty"
+      ],
+      "data_not_accessed": [
+        "payment_card",
+        "bank",
+        "credentials"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": true},
+      "flags": {
+        "listed": true
+      },
       "overrides": {
-        "ndb": {"state": "yes", "why": "Woolworths says it is working with the OAIC and the ACSC. Names, dates of birth, addresses and loyalty numbers in bulk create real phishing and identity-fraud risk."}
+        "ndb": {
+          "state": "yes",
+          "why": "Woolworths says it is working with the OAIC and the ACSC. Names, dates of birth, addresses and loyalty numbers in bulk create real phishing and identity-fraud risk."
+        }
       },
       "sources": [
-        {"label": "Woolworths update", "url": "https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/4-december-cyber-security-update.html"},
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"},
-        {"label": "BleepingComputer", "url": "https://bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians"}
-      ]
+        {
+          "label": "Woolworths update",
+          "url": "https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/4-december-cyber-security-update.html"
+        },
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        },
+        {
+          "label": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "auspost-2026-12",
       "org": "Australia Post",
-      "aliases": ["Australia Post", "Auspost"],
+      "aliases": [
+        "Australia Post",
+        "Auspost"
+      ],
       "sector": "postal_logistics",
       "date": "2026-12-08",
       "status": "Disclosed 8 Dec after unauthorised access by hackers.",
       "affected": "More than 5 million customers and about 335,000 current and former employees",
       "summary": "Customer contact data and a wide set of employee records were accessed. Banking, credit card and ID documents were reported as not accessed.",
-      "cause": ["unauthorised_access"],
-      "data_accessed": ["contact", "behavioural", "employee", "dob"],
-      "data_not_accessed": ["bank", "payment_card", "gov_id"],
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact",
+        "behavioural",
+        "employee",
+        "dob"
+      ],
+      "data_not_accessed": [
+        "bank",
+        "payment_card",
+        "gov_id"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": false},
+      "flags": {
+        "listed": false
+      },
       "notes": "Employee data reportedly includes dates of birth, home addresses, emergency contacts, salary and superannuation details. Customer data includes names, addresses, emails, some phone numbers and delivery instructions.",
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "monash-ivf-2026-12",
       "org": "Monash IVF",
-      "aliases": ["Monash IVF"],
+      "aliases": [
+        "Monash IVF"
+      ],
       "sector": "healthcare",
       "date": "2026-12-04",
       "status": "Disclosed 4 Dec. Two attack paths reported.",
       "affected": "Financial information of 53 patients confirmed; total number affected not stated",
       "summary": "Fertility-treatment health information, Medicare and other government ID numbers, contact details and some bank details were involved. Entry via social engineering (clinical auditing files) and a website vulnerability.",
-      "cause": ["social_engineering", "vulnerability"],
-      "data_accessed": ["contact", "dob", "gov_id", "health", "bank"],
+      "cause": [
+        "social_engineering",
+        "vulnerability"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "gov_id",
+        "health",
+        "bank"
+      ],
       "data_not_accessed": [],
       "data_unconfirmed": [],
-      "flags": {"listed": true},
+      "flags": {
+        "listed": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "bunnings-2026-12",
       "org": "Bunnings (Wesfarmers)",
-      "aliases": ["Bunnings", "Wesfarmers"],
+      "aliases": [
+        "Bunnings",
+        "Wesfarmers"
+      ],
       "sector": "retail",
       "date": "2026-12-11",
       "status": "Reported 11 Dec.",
       "affected": "About 70,000 customer and supplier records",
       "summary": "A vulnerability related to accounts across Bunnings websites, trade sites, apps and some supplier systems. Payment cards, dates of birth, transaction histories and passwords were reported as not accessed.",
-      "cause": ["vulnerability"],
-      "data_accessed": ["contact"],
-      "data_not_accessed": ["payment_card", "dob", "behavioural", "credentials"],
+      "cause": [
+        "vulnerability"
+      ],
+      "data_accessed": [
+        "contact"
+      ],
+      "data_not_accessed": [
+        "payment_card",
+        "dob",
+        "behavioural",
+        "credentials"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": true},
+      "flags": {
+        "listed": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "4wd-supacentre-2026-12",
       "org": "4WD Supacentre (Adventure Kings)",
-      "aliases": ["4WD Supacentre", "Adventure Kings"],
+      "aliases": [
+        "4WD Supacentre",
+        "Adventure Kings"
+      ],
       "sector": "retail",
       "date": "2026-12-10",
       "status": "Unauthorised website activity from 30 Nov to 9 Dec.",
       "affected": "Not disclosed",
       "summary": "Payment card details entered at online checkout may have been captured. This is the one incident this week where card data is the core issue.",
-      "cause": ["web_skimming"],
-      "data_accessed": ["payment_card"],
+      "cause": [
+        "web_skimming"
+      ],
+      "data_accessed": [
+        "payment_card"
+      ],
       "data_not_accessed": [],
-      "data_unconfirmed": ["contact"],
-      "flags": {"listed": null},
+      "data_unconfirmed": [
+        "contact"
+      ],
+      "flags": {
+        "listed": null
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "jbhifi-2026-12",
       "org": "JB Hi-Fi",
-      "aliases": ["JB Hi-Fi", "JB Hi Fi"],
+      "aliases": [
+        "JB Hi-Fi",
+        "JB Hi Fi"
+      ],
       "sector": "retail",
       "date": "2026-12-10",
       "status": "Disclosed 10 Dec. Third-party hosting provider.",
       "affected": "Not stated",
       "summary": "Unauthorised activity at a third-party hosting provider for its Commercial and Education Portal. Customer names, emails, delivery addresses, phone numbers and emails linked to PayPal accounts were involved.",
-      "cause": ["third_party"],
-      "data_accessed": ["contact"],
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "contact"
+      ],
       "data_not_accessed": [],
       "data_unconfirmed": [],
-      "flags": {"listed": true},
+      "flags": {
+        "listed": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "officeworks-2026-12",
       "org": "Officeworks (Wesfarmers)",
-      "aliases": ["Officeworks"],
+      "aliases": [
+        "Officeworks"
+      ],
       "sector": "retail",
       "date": "2026-12",
       "status": "Linked to the same third-party review provider used by JB Hi-Fi. Details limited.",
       "affected": "Not stated",
       "summary": "Customer data exposed through a third-party review provider. Data types not yet confirmed.",
-      "cause": ["third_party"],
+      "cause": [
+        "third_party"
+      ],
       "data_accessed": [],
       "data_not_accessed": [],
-      "data_unconfirmed": ["contact"],
-      "flags": {"listed": true},
+      "data_unconfirmed": [
+        "contact"
+      ],
+      "flags": {
+        "listed": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "boost-juice-2026-12",
       "org": "Boost Juice (Retail Zoo)",
-      "aliases": ["Boost Juice", "Retail Zoo", "Vibe Rewards"],
+      "aliases": [
+        "Boost Juice",
+        "Retail Zoo",
+        "Vibe Rewards"
+      ],
       "sector": "hospitality",
       "date": "2026-12-10",
       "status": "Incident at a third-party service provider.",
       "affected": "About 15,000 Vibe Rewards customers",
       "summary": "Loyalty-program data: names, dates of birth, gender, mobile numbers, emails, postcodes and states. Financial information and passwords were not accessed.",
-      "cause": ["third_party"],
-      "data_accessed": ["contact", "dob", "loyalty"],
-      "data_not_accessed": ["bank", "credentials"],
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "loyalty"
+      ],
+      "data_not_accessed": [
+        "bank",
+        "credentials"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": false},
+      "flags": {
+        "listed": false
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "tfe-hotels-2026-12",
       "org": "TFE Hotels (Adina, Vibe, Travelodge)",
-      "aliases": ["TFE Hotels", "Adina", "Travelodge"],
+      "aliases": [
+        "TFE Hotels",
+        "Adina",
+        "Travelodge"
+      ],
       "sector": "hospitality",
       "date": "2026-12-07",
       "status": "Incident on 7 Dec at a third-party technology platform behind its guest app.",
       "affected": "Not stated",
       "summary": "Guest names, contact details, stay dates and booking references. Banking details and ID documents were not accessed.",
-      "cause": ["third_party"],
-      "data_accessed": ["contact", "behavioural"],
-      "data_not_accessed": ["bank", "gov_id"],
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "contact",
+        "behavioural"
+      ],
+      "data_not_accessed": [
+        "bank",
+        "gov_id"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": false},
+      "flags": {
+        "listed": false
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "crown-2026-12",
       "org": "Crown Resorts",
-      "aliases": ["Crown Resorts", "Crown Rewards"],
+      "aliases": [
+        "Crown Resorts",
+        "Crown Rewards"
+      ],
       "sector": "hospitality",
       "date": "2026-12-03",
       "status": "Unauthorised access at a third-party service provider.",
       "affected": "About 10,000 Crown Rewards customers",
       "summary": "Details collected when people registered for Crown Rewards or reprinted loyalty cards. No compromised ID documents confirmed so far.",
-      "cause": ["third_party"],
-      "data_accessed": ["contact", "loyalty"],
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "contact",
+        "loyalty"
+      ],
       "data_not_accessed": [],
-      "data_unconfirmed": ["gov_id"],
-      "flags": {"listed": false, "aml": true},
+      "data_unconfirmed": [
+        "gov_id"
+      ],
+      "flags": {
+        "listed": false,
+        "aml": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "village-roadshow-2026-12",
       "org": "Village Roadshow Theme Parks",
-      "aliases": ["Village Roadshow", "Accesso"],
+      "aliases": [
+        "Village Roadshow",
+        "Accesso"
+      ],
       "sector": "hospitality",
       "date": "2026-12",
       "status": "Incident at ticketing provider Accesso. Records date back to 22 Nov.",
       "affected": "Not stated",
       "summary": "Names, emails and phone numbers; for some people gender, dates of birth, home addresses and ticket barcodes. No payment or banking information involved.",
-      "cause": ["third_party"],
-      "data_accessed": ["contact", "dob", "behavioural"],
-      "data_not_accessed": ["payment_card", "bank"],
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "behavioural"
+      ],
+      "data_not_accessed": [
+        "payment_card",
+        "bank"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": false},
+      "flags": {
+        "listed": false
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "megaport-2026-12",
       "org": "Megaport",
-      "aliases": ["Megaport", "Latitude.sh"],
+      "aliases": [
+        "Megaport",
+        "Latitude.sh"
+      ],
       "sector": "data_infra",
       "date": "2026-12-09",
       "status": "Incident in its Latitude.sh compute environment.",
       "affected": "5 servers compromised (20 accessed); logs reviewed for about 13,000 of 16,000+ customer servers",
       "summary": "Limited customer information in a back-office database. Data types not specified.",
-      "cause": ["unauthorised_access"],
+      "cause": [
+        "unauthorised_access"
+      ],
       "data_accessed": [],
       "data_not_accessed": [],
-      "data_unconfirmed": ["contact"],
-      "flags": {"listed": true},
+      "data_unconfirmed": [
+        "contact"
+      ],
+      "flags": {
+        "listed": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "mcphersons-2026-12",
       "org": "McPherson's",
-      "aliases": ["McPherson's", "McPhersons"],
+      "aliases": [
+        "McPherson's",
+        "McPhersons"
+      ],
       "sector": "consumer_goods",
       "date": "2026-12-09",
       "status": "Unauthorised access detected 9 Dec. Not confirmed whether customer or sensitive information was accessed.",
       "affected": "Not stated",
       "summary": "Too early to say what was taken.",
-      "cause": ["unauthorised_access"],
+      "cause": [
+        "unauthorised_access"
+      ],
       "data_accessed": [],
       "data_not_accessed": [],
-      "data_unconfirmed": ["contact"],
-      "flags": {"listed": true},
+      "data_unconfirmed": [
+        "contact"
+      ],
+      "flags": {
+        "listed": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "forhealth-2026-12",
       "org": "ForHealth Group",
-      "aliases": ["ForHealth"],
+      "aliases": [
+        "ForHealth"
+      ],
       "sector": "healthcare",
       "date": "2026-12-08",
       "status": "Identified 8 Dec. Nature and extent under investigation.",
       "affected": "Not stated",
       "summary": "\"Some personal information\" involved. Health data not specified.",
-      "cause": ["unauthorised_access"],
+      "cause": [
+        "unauthorised_access"
+      ],
       "data_accessed": [],
       "data_not_accessed": [],
-      "data_unconfirmed": ["contact", "health"],
-      "flags": {"listed": null},
+      "data_unconfirmed": [
+        "contact",
+        "health"
+      ],
+      "flags": {
+        "listed": null
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "regis-2026-12",
       "org": "Regis Healthcare",
-      "aliases": ["Regis Healthcare", "Regis Aged Care"],
+      "aliases": [
+        "Regis Healthcare",
+        "Regis Aged Care"
+      ],
       "sector": "aged_care",
       "date": "2026-12",
       "status": "Cybersecurity incident under investigation.",
       "affected": "Not stated",
       "summary": "Limited employee, resident and visitor information. No evidence of resident clinical information, ID documents, government identifiers or bank details.",
-      "cause": ["unauthorised_access"],
-      "data_accessed": ["contact", "employee"],
-      "data_not_accessed": ["health", "gov_id", "bank"],
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact",
+        "employee"
+      ],
+      "data_not_accessed": [
+        "health",
+        "gov_id",
+        "bank"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": true},
+      "flags": {
+        "listed": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "estia-2026-12",
       "org": "Estia Health",
-      "aliases": ["Estia Health", "Estia"],
+      "aliases": [
+        "Estia Health",
+        "Estia"
+      ],
       "sector": "aged_care",
       "date": "2026-12-08",
       "status": "Unauthorised access by an external party, who claims to hold some information.",
       "affected": "Not stated",
       "summary": "Contents not confirmed. Aged-care records are likely to include health information, so treat as high-sensitivity until clarified.",
-      "cause": ["unauthorised_access"],
+      "cause": [
+        "unauthorised_access"
+      ],
       "data_accessed": [],
       "data_not_accessed": [],
-      "data_unconfirmed": ["contact", "health"],
-      "flags": {"listed": null},
+      "data_unconfirmed": [
+        "contact",
+        "health"
+      ],
+      "flags": {
+        "listed": null
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "nab-2026-12",
       "org": "National Australia Bank",
-      "aliases": ["NAB", "National Australia Bank"],
+      "aliases": [
+        "NAB",
+        "National Australia Bank"
+      ],
       "sector": "banking",
       "date": "2026-12-09",
       "status": "DDoS attack caused outages. NAB says no customer data or finances were compromised.",
       "affected": "Service disruption only",
       "summary": "A distributed denial-of-service attack (traffic flooding that knocks a site offline). No data theft reported.",
-      "cause": ["ddos"],
+      "cause": [
+        "ddos"
+      ],
       "data_accessed": [],
       "data_not_accessed": [],
       "data_unconfirmed": [],
       "no_data_reported": true,
-      "flags": {"listed": true, "apra": true, "aml": true},
+      "flags": {
+        "listed": true,
+        "apra": true,
+        "aml": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "doordash-2026-12",
       "org": "DoorDash (Australia)",
-      "aliases": ["DoorDash"],
+      "aliases": [
+        "DoorDash"
+      ],
       "sector": "retail",
       "date": "2026-12-07",
       "status": "Disclosed 7 Dec; discovered in November.",
       "affected": "Not disclosed for Australia",
       "summary": "Names, emails, phone numbers, delivery addresses and drop-off locations. Some delivery workers: delivery details and referral bonuses. Unauthorised actors reportedly used AI tools. Payment cards, bank accounts, passwords and government ID not accessed.",
-      "cause": ["unauthorised_access"],
-      "data_accessed": ["contact", "behavioural"],
-      "data_not_accessed": ["payment_card", "bank", "credentials", "gov_id"],
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact",
+        "behavioural"
+      ],
+      "data_not_accessed": [
+        "payment_card",
+        "bank",
+        "credentials",
+        "gov_id"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": false, "overseas": true},
+      "flags": {
+        "listed": false,
+        "overseas": true
+      },
       "sources": [
-        {"label": "SmartCompany roundup", "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"}
-      ]
+        {
+          "label": "SmartCompany roundup",
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "qantas-2025-07",
       "org": "Qantas",
-      "aliases": ["Qantas"],
+      "aliases": [
+        "Qantas"
+      ],
       "sector": "aviation",
       "date": "2025-07-02",
       "archive": true,
       "status": "Reference case. Contact-centre platform breach; extortion contact followed.",
       "affected": "Millions of customer records (company figure around 5.7M)",
       "summary": "Customer names, emails, phone numbers, dates of birth and frequent-flyer numbers. Card details, passwords and passport numbers were reported as not held in the affected system.",
-      "cause": ["third_party", "extortion"],
-      "data_accessed": ["contact", "dob", "loyalty"],
-      "data_not_accessed": ["payment_card", "credentials", "gov_id"],
+      "cause": [
+        "third_party",
+        "extortion"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "loyalty"
+      ],
+      "data_not_accessed": [
+        "payment_card",
+        "credentials",
+        "gov_id"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": true},
+      "flags": {
+        "listed": true
+      },
       "sources": [
-        {"label": "OAIC statement", "url": "https://www.oaic.gov.au/news/media-centre/statement-on-qantas-cyber-incident"}
-      ]
+        {
+          "label": "OAIC statement",
+          "url": "https://www.oaic.gov.au/news/media-centre/statement-on-qantas-cyber-incident"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "medisecure-2024-05",
       "org": "MediSecure",
-      "aliases": ["MediSecure"],
+      "aliases": [
+        "MediSecure"
+      ],
       "sector": "healthcare",
       "date": "2024-05-16",
       "archive": true,
       "status": "Reference case. Ransomware; the OAIC reports about 12.9 million people affected, the largest since the NDB scheme began.",
       "affected": "About 12.9 million Australians",
       "summary": "Electronic prescription provider. Personal and health information including prescription data.",
-      "cause": ["ransomware"],
-      "data_accessed": ["contact", "dob", "gov_id", "health"],
+      "cause": [
+        "ransomware"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "gov_id",
+        "health"
+      ],
       "data_not_accessed": [],
       "data_unconfirmed": [],
-      "flags": {"listed": false},
+      "flags": {
+        "listed": false
+      },
       "sources": [
-        {"label": "OAIC statement", "url": "https://www.oaic.gov.au/news/media-centre/statement-on-medisecure-breach"}
-      ]
+        {
+          "label": "OAIC statement",
+          "url": "https://www.oaic.gov.au/news/media-centre/statement-on-medisecure-breach"
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "optus-2022-09",
       "org": "Optus",
-      "aliases": ["Optus"],
+      "aliases": [
+        "Optus"
+      ],
       "sector": "telecom",
       "date": "2022-09-22",
       "archive": true,
       "status": "Reference case. Landmark identity-document breach; extortion demand made.",
       "affected": "About 9.8 million current and former customers",
       "summary": "Contact details, dates of birth and identity document numbers (driver licence, passport, Medicare). Optus said no payment details or passwords were compromised.",
-      "cause": ["vulnerability", "extortion"],
-      "data_accessed": ["contact", "dob", "gov_id"],
-      "data_not_accessed": ["payment_card", "credentials"],
+      "cause": [
+        "vulnerability",
+        "extortion"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "gov_id"
+      ],
+      "data_not_accessed": [
+        "payment_card",
+        "credentials"
+      ],
       "data_unconfirmed": [],
-      "flags": {"listed": false},
-      "sources": []
+      "flags": {
+        "listed": false
+      },
+      "sources": [],
+      "confidence": "confirmed"
     },
     {
       "id": "medibank-2022-10",
       "org": "Medibank",
-      "aliases": ["Medibank", "ahm"],
+      "aliases": [
+        "Medibank",
+        "ahm"
+      ],
       "sector": "health_insurance",
       "date": "2022-10-13",
       "archive": true,
       "status": "Reference case. Ransomware group published data after Medibank declined to pay.",
       "affected": "About 9.7 million people",
       "summary": "Personal details and health claims data, including diagnosis and procedure codes.",
-      "cause": ["ransomware", "extortion"],
-      "data_accessed": ["contact", "dob", "gov_id", "health"],
+      "cause": [
+        "ransomware",
+        "extortion"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "gov_id",
+        "health"
+      ],
       "data_not_accessed": [],
       "data_unconfirmed": [],
-      "flags": {"listed": true, "apra": true},
-      "sources": []
+      "flags": {
+        "listed": true,
+        "apra": true
+      },
+      "sources": [],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ofx-2026-10",
+      "org": "OFX",
+      "aliases": [
+        "OFX"
+      ],
+      "sector": "financial_services",
+      "date": "2026-10-02",
+      "status": "Confirmed by OFX. Client accounts and funds were not touched.",
+      "affected": "Not stated",
+      "summary": "Unauthorised access to some client data. Types of data not stated.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "contact"
+      ],
+      "flags": {
+        "listed": null,
+        "aml": true
+      },
+      "sources": [
+        {
+          "label": "Fortian Oct 2026 update",
+          "url": "https://fortian.com.au/blog/october-2026-cyber-update.html"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "napoleon-perdis-2026-10",
+      "org": "Napoleon Perdis",
+      "aliases": [
+        "Napoleon Perdis",
+        "Retail Express"
+      ],
+      "sector": "retail",
+      "date": "2026-10-17",
+      "status": "Reported 17 Oct. Attack on third-party provider Retail Express.",
+      "affected": "About 339,000 customer records",
+      "summary": "Names, contact details, dates of birth, addresses and purchase histories.",
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "behavioural"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": false
+      },
+      "sources": [
+        {
+          "label": "Fortian Oct 2026 update",
+          "url": "https://fortian.com.au/blog/october-2026-cyber-update.html"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "mandurah-ses-2026-10",
+      "org": "Mandurah SES (WA)",
+      "aliases": [
+        "Mandurah SES"
+      ],
+      "sector": "government",
+      "date": "2026-10-13",
+      "status": "WA government security centre detected unauthorised access to one server (records from before 2022). Data published by a group called The Gentlemen on 13 Oct.",
+      "affected": "Not stated",
+      "summary": "Records held on a state-government server.",
+      "cause": [
+        "unauthorised_access",
+        "extortion"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "contact"
+      ],
+      "flags": {
+        "listed": false,
+        "state_gov": true
+      },
+      "sources": [
+        {
+          "label": "Fortian Oct 2026 update",
+          "url": "https://fortian.com.au/blog/october-2026-cyber-update.html"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "bathurst-rsl-2026-10",
+      "org": "Bathurst RSL Club",
+      "aliases": [
+        "Bathurst RSL"
+      ],
+      "sector": "hospitality",
+      "date": "2026-10-26",
+      "status": "Club says the incident is contained and it is contacting people whose information was involved.",
+      "affected": "Not stated",
+      "summary": "Personal information of some individuals.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "contact"
+      ],
+      "flags": {
+        "listed": false
+      },
+      "sources": [
+        {
+          "label": "Fortian Oct 2026 update",
+          "url": "https://fortian.com.au/blog/october-2026-cyber-update.html"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "who-gives-a-crap-2026-10",
+      "org": "Who Gives A Crap",
+      "aliases": [
+        "Who Gives A Crap"
+      ],
+      "sector": "retail",
+      "date": "2026-10",
+      "status": "Third-party marketing software provider breached; integrations disabled. Exact day not stated.",
+      "affected": "Not disclosed",
+      "summary": "Names, addresses, emails, phone numbers and total spending amounts.",
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "contact",
+        "behavioural"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": false
+      },
+      "sources": [
+        {
+          "label": "SmartCompany: biggest breaches of 2026",
+          "url": "https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "bookeasy-2026-11",
+      "org": "Bookeasy (Queensland National Parks)",
+      "aliases": [
+        "Bookeasy",
+        "National Parks"
+      ],
+      "sector": "travel",
+      "date": "2026-11-11",
+      "status": "First reported 11 Nov.",
+      "affected": "Not stated",
+      "summary": "Personal and booking information exposed.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "contact",
+        "behavioural"
+      ],
+      "flags": {
+        "listed": false
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "coles-2026-11",
+      "org": "Coles",
+      "aliases": [
+        "Coles",
+        "Liquorland"
+      ],
+      "sector": "food_grocery",
+      "date": "2026-11-16",
+      "status": "Detected 16 Nov. Liquorland click-and-collect suspended. Coles found no evidence customer, team or supplier data was accessed.",
+      "affected": "None identified",
+      "summary": "A cyber incident with no evidence of data access.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": true
+      },
+      "sources": [
+        {
+          "label": "SmartCompany: biggest breaches of 2026",
+          "url": "https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/"
+        },
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "no_data_reported": true,
+      "confidence": "confirmed"
+    },
+    {
+      "id": "bell-financial-2026-11",
+      "org": "Bell Financial Group",
+      "aliases": [
+        "Bell Financial"
+      ],
+      "sector": "financial_services",
+      "date": "2026-11-20",
+      "status": "Company became aware of unauthorised access on 20 Nov.",
+      "affected": "Not stated",
+      "summary": "Names, trading account details and tax file numbers.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact",
+        "bank",
+        "gov_id"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": true,
+        "aml": true
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "peninsula-energy-2026-11",
+      "org": "Peninsula Energy",
+      "aliases": [
+        "Peninsula Energy"
+      ],
+      "sector": "mining",
+      "date": "2026-11-23",
+      "status": "Plant and wellfield control systems hit; operations suspended and shares halted.",
+      "affected": "No data reported",
+      "summary": "An operational-technology attack: industrial control systems, not customer data.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": true
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "no_data_reported": true,
+      "confidence": "confirmed"
+    },
+    {
+      "id": "jcu-singapore-2026-11",
+      "org": "James Cook University (Singapore campus)",
+      "aliases": [
+        "James Cook University",
+        "JCU"
+      ],
+      "sector": "education",
+      "date": "2026-12-10",
+      "status": "Incident on 24 Nov; disclosed 10 Dec.",
+      "affected": "Not stated",
+      "summary": "Current and former students' personal information, including passport details.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact",
+        "gov_id"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": false,
+        "overseas": true
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "flight-centre-2026-11",
+      "org": "Flight Centre",
+      "aliases": [
+        "Flight Centre",
+        "Travel Associates",
+        "Cruiseabout"
+      ],
+      "sector": "travel",
+      "date": "2026-11-26",
+      "status": "ASX statement; regulators informed. Flight bookings not affected. Third-party accommodation booking system.",
+      "affected": "About 500,000 names",
+      "summary": "Names and basic travel information; in some cases passport details, emails, phone numbers, birth dates, and health and mobility information.",
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "contact",
+        "dob",
+        "gov_id",
+        "health"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": true
+      },
+      "sources": [
+        {
+          "label": "SmartCompany: biggest breaches of 2026",
+          "url": "https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "lorna-jane-2026-11",
+      "org": "Lorna Jane",
+      "aliases": [
+        "Lorna Jane"
+      ],
+      "sector": "retail",
+      "date": "2026-11",
+      "status": "Third-party provider storing customer information. Exact day not stated.",
+      "affected": "Not disclosed",
+      "summary": "Names, some contact details and purchase histories. Bank details not accessed.",
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "contact",
+        "behavioural"
+      ],
+      "data_not_accessed": [
+        "bank"
+      ],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": false
+      },
+      "sources": [
+        {
+          "label": "SmartCompany: biggest breaches of 2026",
+          "url": "https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "endeavour-2026-12",
+      "org": "Endeavour Group (Dan Murphy's, BWS)",
+      "aliases": [
+        "Dan Murphy",
+        "Endeavour",
+        "BWS",
+        "My Dan's"
+      ],
+      "sector": "retail",
+      "date": "2026-12-03",
+      "status": "Unauthorised access to the Dan Murphy's loyalty platform. Authorities informed.",
+      "affected": "Reportedly under 20,000 (about 0.5% of My Dan's members)",
+      "summary": "Personal details. Payment details and passwords reported to remain secure.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact",
+        "loyalty"
+      ],
+      "data_not_accessed": [
+        "payment_card",
+        "credentials"
+      ],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": true
+      },
+      "sources": [
+        {
+          "label": "SmartCompany: biggest breaches of 2026",
+          "url": "https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "cabrini-2026-12",
+      "org": "Cabrini Health",
+      "aliases": [
+        "Cabrini"
+      ],
+      "sector": "healthcare",
+      "date": "2026-12-03",
+      "status": "Cabrini confirmed unauthorised access. It says no patient records or payment details were affected; a ransomware group (2027 Dataleaks) claims hospital records.",
+      "affected": "Not stated",
+      "summary": "Claims and company statements conflict on whether patient records were taken.",
+      "cause": [
+        "ransomware"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [
+        "payment_card"
+      ],
+      "data_unconfirmed": [
+        "health"
+      ],
+      "flags": {
+        "listed": false
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "confidence": "disputed"
+    },
+    {
+      "id": "mind-australia-2026-12",
+      "org": "Mind Australia",
+      "aliases": [
+        "Mind Australia"
+      ],
+      "sector": "healthcare",
+      "date": "2026-12-07",
+      "status": "Company confirmed an incident. The 120,000-record claim is by the attackers and unverified.",
+      "affected": "Claimed 120,000",
+      "summary": "Attackers claim Medicare, NDIS, payroll and billing records.",
+      "cause": [
+        "extortion"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "health",
+        "gov_id",
+        "bank",
+        "employee"
+      ],
+      "flags": {
+        "listed": false
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "confidence": "claimed"
+    },
+    {
+      "id": "petsure-2026-12",
+      "org": "Petsure Insurance",
+      "aliases": [
+        "Petsure"
+      ],
+      "sector": "financial_services",
+      "date": "2026-12-05",
+      "status": "Reported 5 Dec.",
+      "affected": "\"A small number of cases\"",
+      "summary": "Customer details.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": null
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "regional-australia-bank-2026-12",
+      "org": "Regional Australia Bank",
+      "aliases": [
+        "Regional Australia Bank"
+      ],
+      "sector": "banking",
+      "date": "2026-12-09",
+      "status": "Bank identified an incident.",
+      "affected": "Not stated",
+      "summary": "Contact, account and historical transaction details may have been accessed.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "contact",
+        "bank"
+      ],
+      "flags": {
+        "listed": false,
+        "apra": true,
+        "aml": true
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "virgin-australia-2026-12",
+      "org": "Virgin Australia",
+      "aliases": [
+        "Virgin Australia"
+      ],
+      "sector": "aviation",
+      "date": "2026-12-11",
+      "status": "Third-party system. Virgin says its own systems and customer data were not affected.",
+      "affected": "Not stated",
+      "summary": "Employee and contractor records: names, work titles, staff ID numbers, work locations and company emails.",
+      "cause": [
+        "third_party"
+      ],
+      "data_accessed": [
+        "employee",
+        "contact"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": true
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "qld-justice-2026-12",
+      "org": "Queensland Department of Justice",
+      "aliases": [
+        "Queensland Department of Justice",
+        "Queensland Justice"
+      ],
+      "sector": "government",
+      "date": "2026-12-11",
+      "status": "Phishing attack; online services disrupted; investigation continues.",
+      "affected": "About 11,200 documents",
+      "summary": "Documents including judgements from closed and children's courts.",
+      "cause": [
+        "social_engineering"
+      ],
+      "data_accessed": [
+        "legal"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "listed": false,
+        "state_gov": true
+      },
+      "sources": [
+        {
+          "label": "Wikipedia: 2026 Australian cyberattacks",
+          "url": "https://en.wikipedia.org/wiki/2026_Australian_cyberattacks"
+        }
+      ],
+      "confidence": "confirmed"
     }
-  ]
+  ],
+  "_scope": {
+    "period": "Q4 2026 (1 Oct to 31 Dec 2026)",
+    "date_rule": "date = when first publicly reported, or when the organisation says it became aware. Month-only dates are kept as YYYY-MM."
+  }
 }

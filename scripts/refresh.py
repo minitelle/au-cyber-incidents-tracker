@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 WINDOW_DAYS = 21
+WORLD_WINDOW_DAYS = 14
 MAX_ITEMS = 80
 UA = "Mozilla/5.0 (compatible; au-cyber-tracker/1.0)"
 
@@ -30,6 +31,24 @@ GOOGLE_QUERIES = [
     "ACSC cyber security incident Australia",
 ]
 GOOGLE = "https://news.google.com/rss/search?q={q}+when:{d}d&hl=en-AU&gl=AU&ceid=AU:en"
+WORLD_QUERIES = [
+    "cyberattack state of emergency government systems offline",
+    "ransomware attack company confirms data stolen",
+    "data breach confirms customers notified regulator",
+    "cyberattack government ministry confirms hackers",
+    "extortion group claims data leak company",
+]
+COUNTRIES = [
+    ("United States", r"\bU\.?S\.?\b|United States|American|Maryland|Texas|California|New York|Pennsylvania|Missouri|New Jersey|Kansas|Wisconsin|Washington"),
+    ("United Kingdom", r"\bUK\b|Britain|British|England|Scotland|Wales|London|NHS"),
+    ("Canada", r"Canad|Ottawa|Ontario|Quebec"),
+    ("Germany", r"German|Berlin"), ("France", r"France|French|Paris"), ("Switzerland", r"Switzerland|Swiss|Nestl"),
+    ("Italy", r"Ital"), ("Spain", r"Spain|Spanish"), ("Netherlands", r"Netherlands|Dutch"),
+    ("Japan", r"Japan|Tokyo"), ("South Korea", r"South Korea|Korea|Seoul|\bLG\b|Samsung"),
+    ("Taiwan", r"Taiwan|Foxconn"), ("China", r"China|Chinese|Beijing"), ("India", r"India|Indian|Mumbai|Delhi"),
+    ("Singapore", r"Singapore"), ("Thailand", r"Thai"), ("Indonesia", r"Indonesia"), ("New Zealand", r"New Zealand|\bNZ\b"),
+    ("Brazil", r"Brazil"), ("Mexico", r"Mexic"),
+]
 DIRECT_FEEDS = [
     ("iTnews", "https://www.itnews.com.au/RSS/rss.ashx", False),
     ("The Register", "https://www.theregister.com/security/headlines.atom", True),
@@ -148,28 +167,60 @@ def norm(t):
     return set(re.findall(r"[a-z0-9]{3,}", t.lower()))
 
 
-def main():
+def collect(queries, window_days, direct, need_au):
+    """Return (kept_items, ok_sources, failed_sources)."""
     now = datetime.now(timezone.utc)
-    cutoff = now - timedelta(days=WINDOW_DAYS)
-    ok, failed, raw_items = [], [], []
-
-    for q in GOOGLE_QUERIES:
-        url = GOOGLE.format(q=urllib.parse.quote_plus(q), d=WINDOW_DAYS)
+    cutoff = now - timedelta(days=window_days)
+    ok, failed, raw = [], [], []
+    for q in queries:
+        url = GOOGLE.format(q=urllib.parse.quote_plus(q), d=window_days)
         try:
             for title, link, dt, source, desc in parse_feed(fetch(url), "Google News"):
-                raw_items.append((split_google_title(title, source), link, dt, source, desc, "google"))
+                raw.append((split_google_title(title, source), link, dt, source, desc, "google"))
             ok.append("Google News: " + q)
-        except Exception as e:  # keep going: one dead feed must not stop the refresh
+        except Exception as e:  # one dead feed must not stop the refresh
             failed.append(f"Google News: {q} ({type(e).__name__})")
-
-    for name, url, needs_au in DIRECT_FEEDS:
+    for name, url, needs_au in direct:
         try:
             for title, link, dt, source, desc in parse_feed(fetch(url), name):
-                raw_items.append((title, link, dt, name, desc, "direct-au" if needs_au else "direct"))
+                raw.append((title, link, dt, name, desc, "direct-au" if needs_au else "direct"))
             ok.append(name)
         except Exception as e:
             failed.append(f"{name} ({type(e).__name__})")
+    kept = []
+    for title, link, dt, source, desc, kind in raw:
+        if not title or not link or not dt or dt < cutoff or not INCIDENT_RE.search(title):
+            continue
+        text = f"{title}. {desc}"
+        if need_au:
+            if kind == "direct-au" and not AU_RE.search(text):
+                continue
+            if kind in ("google", "direct") and not (AU_RE.search(text) or AU_OUTLETS.search(source or "")):
+                continue
+        kept.append({"title": title, "url": link, "source": source, "published": dt.isoformat()})
+    return kept, ok, failed
 
+
+def dedupe(items, cap):
+    items.sort(key=lambda x: x["published"], reverse=True)
+    out, seen = [], []
+    for it in items:
+        words = norm(it["title"])
+        if any(words and s and len(words & s) / len(words | s) > 0.6 for s in seen):
+            continue
+        seen.append(words)
+        out.append(it)
+        if len(out) >= cap:
+            break
+    return out
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    DATA.mkdir(exist_ok=True)
+
+    # ---- Australia ----
+    au, ok1, bad1 = collect(GOOGLE_QUERIES, WINDOW_DAYS, DIRECT_FEEDS, need_au=True)
     curated = load_curated()
     alias_map = []
     for inc in curated:
@@ -177,55 +228,37 @@ def main():
             continue
         for a in inc.get("aliases", []):
             alias_map.append((re.compile(r"\b" + re.escape(a) + r"\b", re.I), inc["id"]))
+    for it in au:
+        found, not_found = infer(it["title"])  # headline only: aggregator descriptions are noisy
+        it["data_inferred"], it["data_not_inferred"] = found, not_found
+        it["incident_id"] = next((iid for rx, iid in alias_map if rx.search(it["title"])), None)
+    au = dedupe(au, MAX_ITEMS)
+    (DATA / "news.json").write_text(json.dumps({"generated_at": now.isoformat(), "items": au}, indent=1))
 
-    kept = []
-    for title, link, dt, source, desc, kind in raw_items:
-        if not title or not link or not dt or dt < cutoff:
-            continue
-        text = f"{title}. {desc}"
-        if not INCIDENT_RE.search(title):
-            continue
-        if kind == "direct-au" and not AU_RE.search(text):
-            continue
-        if kind in ("google", "direct") and not (AU_RE.search(text) or AU_OUTLETS.search(source or "")):
-            continue
-        found, not_found = infer(title)  # headline only: descriptions from aggregators are noisy
-        linked = next((iid for rx, iid in alias_map if rx.search(title)), None)
-        kept.append({
-            "title": title,
-            "url": link,
-            "source": source,
-            "published": dt.isoformat(),
-            "data_inferred": found,
-            "data_not_inferred": not_found,
-            "incident_id": linked,
-        })
+    # ---- World (non-Australian focus) ----
+    wd, ok2, bad2 = collect(WORLD_QUERIES, WORLD_WINDOW_DAYS, [], need_au=False)
+    world = []
+    for it in wd:
+        if re.search(r"austral|\bNAB\b|woolworths|bunnings|qantas|optus", it["title"], re.I):
+            continue  # those belong on the Australia tab
+        country = next((c for c, rx in COUNTRIES if re.search(rx, it["title"])), None)
+        it["country"] = country
+        it["data_inferred"], it["data_not_inferred"] = infer(it["title"])
+        world.append(it)
+    world = dedupe(world, MAX_ITEMS)
+    (DATA / "news_world.json").write_text(json.dumps({"generated_at": now.isoformat(), "items": world}, indent=1))
 
-    # de-duplicate near-identical headlines, newest first
-    kept.sort(key=lambda x: x["published"], reverse=True)
-    out, seen = [], []
-    for it in kept:
-        words = norm(it["title"])
-        if any(words and s and len(words & s) / len(words | s) > 0.6 for s in seen):
-            continue
-        seen.append(words)
-        out.append(it)
-        if len(out) >= MAX_ITEMS:
-            break
-
-    DATA.mkdir(exist_ok=True)
-    (DATA / "news.json").write_text(json.dumps({"generated_at": now.isoformat(), "items": out}, indent=1))
+    ok, failed = ok1 + ok2, bad1 + bad2
     (DATA / "meta.json").write_text(json.dumps({
         "last_refreshed": now.isoformat(),
-        "headline_count": len(out),
-        "sources_ok": ok,
-        "sources_failed": failed,
-        "window_days": WINDOW_DAYS,
+        "headline_count": len(au), "world_headline_count": len(world),
+        "sources_ok": ok, "sources_failed": failed,
+        "window_days": WINDOW_DAYS, "world_window_days": WORLD_WINDOW_DAYS,
+        "scope": "Q4 2026 (1 Oct to 31 Dec 2026)",
     }, indent=1))
-    print(f"wrote {len(out)} headlines; ok={len(ok)} failed={len(failed)}")
+    print(f"wrote {len(au)} AU + {len(world)} world headlines; ok={len(ok)} failed={len(failed)}")
     for f in failed:
         print("  failed:", f, file=sys.stderr)
-    # fail the job only if nothing worked at all, so the last good site stays live
     return 0 if ok else 1
 
 

@@ -1,0 +1,387 @@
+{
+  "_scope": "Notable non-Australian incidents, Q4 2026 (1 Oct to 31 Dec). A curated selection from public reporting, NOT a complete count.",
+  "incidents": [
+    {
+      "id": "us-unemployment-2026-12",
+      "org": "US state unemployment systems (Maryland declares emergency)",
+      "country": "United States",
+      "geo": [
+        38.98,
+        -76.49
+      ],
+      "geo_precision": "state",
+      "jurisdictions": [
+        "US"
+      ],
+      "sector": "government",
+      "date": "2026-12-04",
+      "status": "Began 4 Dec. AP found unemployment sites offline in at least 9 states. Maryland's governor declared a state of emergency on 11 Dec; the Labor Department has an open criminal investigation, per reports. Links to AI tools are suspected but not officially confirmed.",
+      "affected": "At least 17 states reported hit (AP source)",
+      "summary": "Maryland's BEACON unemployment system was taken offline, so people cannot file new claims or certify weekly claims. The governor's release does not say whether any data was taken.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "contact",
+        "gov_id"
+      ],
+      "flags": {
+        "unemployment": true,
+        "state_emergency": true,
+        "critical": false
+      },
+      "sources": [
+        {
+          "label": "Maryland governor's press release",
+          "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"
+        },
+        {
+          "label": "AP via WFSB: at least 17 states",
+          "url": "https://www.wfsb.com/2026/12/10/ai-attacks-hit-least-17-states-unemployment-systems-source-says/?outputType=amp"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Unemployment claim systems normally hold identity details such as Social Security numbers, but no source says they were accessed. Outlets disagree on how many states were hit (17 per AP's source, more than 20 per Bloomberg)."
+    },
+    {
+      "id": "canada-gac-2026-11",
+      "org": "Government of Canada (Global Affairs Canada)",
+      "country": "Canada",
+      "geo": [
+        45.42,
+        -75.7
+      ],
+      "geo_precision": "city",
+      "jurisdictions": [
+        "CA"
+      ],
+      "sector": "government",
+      "date": "2026-11-25",
+      "status": "Breach found 25 Nov on the NEXCOL export-permit platform; restored 28 Nov. Government said on 30 Nov that suspected AI-enabled tools were involved. Cyber Centre says no new breaches as of 3 Dec.",
+      "affected": "About 4,600 people and organisations; 125,000 documents",
+      "summary": "Import/export permit and trade-certificate files held by Global Affairs Canada. Prime Minister Carney confirmed some data was compromised.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "contact"
+      ],
+      "flags": {
+        "critical": false
+      },
+      "sources": [
+        {
+          "label": "Al Jazeera: 125,000 files",
+          "url": "https://aljazeera.com/news/2026/12/2/canada-reveals-125000-global-affairs-files-were-breached-in-cyberattacks"
+        },
+        {
+          "label": "Canadian Centre for Cyber Security update",
+          "url": "https://cyber.gc.ca/en/news-events/update-canadas-cyber-security-environment"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "uk-dwp-2026-11",
+      "org": "UK Department for Work and Pensions",
+      "country": "United Kingdom",
+      "geo": [
+        51.5,
+        -0.13
+      ],
+      "geo_precision": "city",
+      "jurisdictions": [
+        "UK"
+      ],
+      "sector": "government",
+      "date": "2026-11-26",
+      "status": "Citizen-facing benefit and pension portals taken offline late on 26 Nov; department calls it a deliberate attempt at unauthorised access. Working with the NCSC.",
+      "affected": "Not stated (no verified figure)",
+      "summary": "Services taken offline. The department says it has found no evidence of customer data loss so far, and payments were not delayed.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "critical": false
+      },
+      "sources": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/"
+        },
+        {
+          "label": "Professional Pensions",
+          "url": "https://www.professionalpensions.com/news/4539739/dwp-continuing-probe-confirmed-cyber-attack"
+        }
+      ],
+      "confidence": "confirmed",
+      "no_data_reported": true,
+      "notes": "One source quotes the Work and Pensions Secretary saying the attack was enabled by AI tools; I found no second source for that."
+    },
+    {
+      "id": "th-pmo-2026-12",
+      "org": "Thailand Prime Minister's Office and Consular Affairs",
+      "country": "Thailand",
+      "geo": [
+        13.75,
+        100.5
+      ],
+      "geo_precision": "city",
+      "jurisdictions": [
+        "TH"
+      ],
+      "sector": "government",
+      "date": "2026-12-03",
+      "status": "Government confirmed an incident around 3 Dec after online leak claims. Investigation ordered; scope unclear.",
+      "affected": "Not stated",
+      "summary": "Prime Minister's Office information systems and Department of Consular Affairs data. Officials have not said whether files were taken.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "contact",
+        "gov_id"
+      ],
+      "flags": {
+        "critical": false
+      },
+      "sources": [
+        {
+          "label": "Thailand Business News",
+          "url": "https://www.thailand-business-news.com/tech/343840-thailand-confirms-cyberattack-targeting-prime-ministers-office-and-consular-data"
+        }
+      ],
+      "confidence": "partial"
+    },
+    {
+      "id": "lges-2026-12",
+      "org": "LG Energy Solution",
+      "country": "South Korea",
+      "geo": [
+        37.57,
+        126.98
+      ],
+      "geo_precision": "city",
+      "jurisdictions": [
+        "KR"
+      ],
+      "sector": "manufacturing",
+      "date": "2026-12-06",
+      "status": "Detected early 6 Dec. All 15 plants worldwide paused as a precaution; most or all were restarting in stages by 7-8 Dec.",
+      "affected": "No data figures; 15 plants halted",
+      "summary": "Network systems shut down and production halted across Korea, the US, Canada, Poland, China and Indonesia. The company has not said what data, if any, was exposed.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "critical": true,
+        "listed": true,
+        "exchange": "Korea Exchange (DART filing)"
+      },
+      "sources": [
+        {
+          "label": "Korea Times",
+          "url": "https://www.koreatimes.co.kr/business/companies/20261207/lg-energy-solution-suspends-global-production-after-cyberattack"
+        },
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/"
+        }
+      ],
+      "confidence": "confirmed",
+      "no_data_reported": true,
+      "notes": "Plants in Poland and Canada put EU and Canadian rules in play for those sites."
+    },
+    {
+      "id": "foxconn-2026-12",
+      "org": "Foxconn (Hon Hai Precision)",
+      "country": "Taiwan",
+      "geo": [
+        25.03,
+        121.56
+      ],
+      "geo_precision": "city",
+      "jurisdictions": [
+        "TW"
+      ],
+      "sector": "manufacturing",
+      "date": "2026-12-02",
+      "status": "Foxconn confirmed on 2 Dec that some servers were compromised and secured. Extortion group WhiteArmor claims 55 GB and demands $15M; it threatens to publish on 19 Dec.",
+      "affected": "Not confirmed",
+      "summary": "Foxconn says operations and finances are not materially affected. The type and volume of stolen data are attacker claims: supplier information, factory access records, bidding data and recruitment files.",
+      "cause": [
+        "extortion"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "employee",
+        "contact"
+      ],
+      "flags": {
+        "listed": true,
+        "exchange": "Taiwan Stock Exchange (material information filing)"
+      },
+      "sources": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million"
+        },
+        {
+          "label": "SecurityWeek",
+          "url": "https://securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "nestle-2026-12",
+      "org": "Nestlé",
+      "country": "Switzerland",
+      "geo": [
+        46.46,
+        6.84
+      ],
+      "geo_precision": "city",
+      "jurisdictions": [
+        "CH",
+        "EU"
+      ],
+      "sector": "consumer_goods",
+      "date": "2026-12-10",
+      "status": "Nestlé confirmed on 10 Dec that hackers accessed some employee, consumer and partner data. Two groups (Emperador, The CABAL) made competing claims; Nestlé has named neither.",
+      "affected": "Not disclosed. Claims: 360,000 files and 987,400 identity records",
+      "summary": "Employee, consumer and partner data. The scale in the claims has not been confirmed by Nestlé. An analysis by Have I Been Pwned of a much larger dataset (274 million emails) is credited to this breach by some outlets and to DoorDash by others, and I could not settle which is right.",
+      "cause": [
+        "extortion"
+      ],
+      "data_accessed": [
+        "employee",
+        "contact"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "bank"
+      ],
+      "flags": {
+        "eu": "establishment",
+        "global_audience": true,
+        "nis2": true
+      },
+      "sources": [
+        {
+          "label": "BleepingComputer: confirms",
+          "url": "https://bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data"
+        },
+        {
+          "label": "BleepingComputer: two groups claim",
+          "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "doordash-2026-12",
+      "org": "DoorDash",
+      "country": "United States",
+      "geo": [
+        37.77,
+        -122.42
+      ],
+      "geo_precision": "city",
+      "jurisdictions": [
+        "US"
+      ],
+      "sector": "retail",
+      "date": "2026-12-03",
+      "status": "Disclosed 3 Dec: a vulnerability was exploited by actors using AI tools. A group called The Cabal claimed it on 4 Dec. See also the Australian record.",
+      "affected": "Not disclosed",
+      "summary": "Names, emails, phone numbers and delivery addresses, per DoorDash. Payment cards, bank accounts, passwords and government ID were reported as not accessed.",
+      "cause": [
+        "vulnerability"
+      ],
+      "data_accessed": [
+        "contact",
+        "behavioural"
+      ],
+      "data_not_accessed": [
+        "payment_card",
+        "bank",
+        "credentials",
+        "gov_id"
+      ],
+      "data_unconfirmed": [],
+      "flags": {
+        "global_audience": true,
+        "eu": "audience",
+        "listed": true,
+        "exchange": "US-listed (SEC)",
+        "consumers_ca": true
+      },
+      "sources": [
+        {
+          "label": "Privacy Guides weekly roundup",
+          "url": "https://www.privacyguides.org/news/2026/12/11/data-breach-roundup-dec-4-10-2026/"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "osaic-2026-11",
+      "org": "Osaic Wealth",
+      "country": "United States",
+      "geo": [
+        39.8,
+        -98.6
+      ],
+      "geo_precision": "country",
+      "jurisdictions": [
+        "US"
+      ],
+      "sector": "financial",
+      "date": "2026-11-25",
+      "status": "Intruders had access 1-9 Nov. Notice letters are dated 25 Nov.",
+      "affected": "3,336,120 people (Texas AG portal)",
+      "summary": "Names, Social Security numbers, account numbers, phone numbers and emails. Some state filings add card details. Passwords and login credentials were not compromised.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "contact",
+        "gov_id",
+        "bank"
+      ],
+      "data_not_accessed": [
+        "credentials"
+      ],
+      "data_unconfirmed": [],
+      "flags": {
+        "financial": true
+      },
+      "sources": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people"
+        },
+        {
+          "label": "SecurityWeek",
+          "url": "https://securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "The exact location is not recorded, so the marker is placed at the centre of the US."
+    }
+  ]
+}
