@@ -17,7 +17,7 @@ Two tabs.
 - A table with one row per incident. Click a row to see what data was reported taken, what was reported *not* taken, and which Australian laws and rules that touches, possibly touches, or doesn't touch, with the reason for each.
 
 **World**
-- A globe you can drag, with a marker for each notable incident outside Australia, plus one numbered marker for Australia.
+- A one-line count of notable incidents by country.
 - A timeline and a table, same idea as above, but using the laws of the country involved (for example US state breach laws, the UK GDPR, Korea's PIPA, Canada's Privacy Act). Services with a global audience also get the EU GDPR, which reaches companies that serve people in the EU.
 
 The Woolworths record is a good example. Customer details were taken but no card data, so the Privacy Act is in play and PCI DSS isn't. (PCI DSS is the card industry's security standard. It's a contract between businesses and the card companies, not a law, and it only covers card data.)
@@ -41,4 +41,4 @@ To add one, copy an existing entry and change it. The legal rules live in `app.j
 
 ## Licence and credits
 
-MIT. See `LICENSE`. The design is my own plain CSS and uses no third-party design kit. The globe's land outlines come from Natural Earth (public domain), via the `world-atlas` package. Headings use Source Serif 4 (SIL Open Font License, copy in `fonts/OFL.txt`), hosted in this repo.
+MIT. See `LICENSE`. The design is my own plain CSS and uses no third-party design kit. Headings use Source Serif 4 (SIL Open Font License, copy in `fonts/OFL.txt`), hosted in this repo.

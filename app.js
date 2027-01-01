@@ -1,5 +1,5 @@
 /* Cyber incident tracker, Q4 2026. Two tabs: Australia and World.
-   Data types, legal-framework rules, timeline chart, globe. Plain JS, no libraries.
+   Data types, legal-framework rules, timeline chart. Plain JS, no libraries.
    Not legal advice. Every verdict shows its reason. */
 
 const SCOPE = { start: "2026-10-01", end: "2026-12-31" };
@@ -16,6 +16,7 @@ const DATA_TYPES = {
   health:       { label: "Health information",     hint: "" },
   employee:     { label: "Employee data",          hint: "Staff or contractor records" },
   legal:        { label: "Court / legal documents", hint: "" },
+  personal_other: { label: "Personal information (type not stated)", hint: "The source says personal information was taken but not what kind" },
 };
 const PERSONAL = Object.keys(DATA_TYPES);
 const SENSITIVE_FOR_HARM = ["health", "gov_id", "bank", "credentials", "payment_card"];
@@ -25,7 +26,7 @@ const SECTORS = {
   aged_care: "Aged care", retail: "Retail", hospitality: "Hospitality & leisure", data_infra: "Network & data infrastructure",
   consumer_goods: "Consumer goods", banking: "Banking", government: "Government", aviation: "Aviation",
   telecom: "Telecommunications", health_insurance: "Health insurance", financial_services: "Financial services",
-  mining: "Mining & resources", travel: "Travel", education: "Education", manufacturing: "Manufacturing", financial: "Financial services",
+  mining: "Mining & resources", employment_services: "Employment services", technology: "Technology", travel: "Travel", education: "Education", manufacturing: "Manufacturing", financial: "Financial services",
 };
 const SOCI_SECTORS = {
   food_grocery: "food and grocery", banking: "financial services and markets", financial_services: "financial services and markets",
@@ -175,7 +176,7 @@ const GLOBAL_FRAMEWORKS = [
     test(i) {
       if (sensitiveTaken(i).length) return ["yes", "Identifiers such as Social Security or account numbers trigger notification duties in every state."];
       if (personalTaken(i)) return ["maybe", "Names and contact details alone trigger fewer state laws. It depends on the state."];
-      if (i.data_unconfirmed.length) return ["maybe", "Applies once personal data is confirmed taken. For Maryland government bodies the relevant statute is State Government Article, Title 10, Subtitle 13; for businesses, the Maryland Personal Information Protection Act."];
+      if (i.data_unconfirmed.length) return ["maybe", "Applies once personal data is confirmed taken. State government bodies follow their own state statute (for Maryland, State Government Article, Title 10, Subtitle 13; for Maryland businesses, the Personal Information Protection Act)."];
       return ["no", "No personal data reported taken."];
     } },
   { id: "us_hipaa", j: "US", short: "HIPAA", kind: "Federal law",
@@ -316,7 +317,7 @@ const S = {
   au: [], world: [], newsAU: [], newsWorld: [],
   q: "", sector: "", dtype: "", fw: "", scope: "q4",
   wq: "", wcountry: "", wfw: "",
-  tab: "au", globe: null,
+  tab: "au",
 };
 
 /* ---------- expanded record (shared) ---------- */
@@ -375,7 +376,7 @@ function buildGrid(box, list, headers, cells, evalFn) {
     const dr = el("tr", "detail"); dr.hidden = true;
     const td = el("td"); td.colSpan = headers.length; td.appendChild(renderRecord(i, ev)); dr.appendChild(td);
     const toggle = () => { dr.hidden = !dr.hidden; tr.setAttribute("aria-expanded", String(!dr.hidden)); };
-    tr.addEventListener("click", e => { if (!e.target.closest("a")) { toggle(); if (S.tab === "world" && !dr.hidden && S.globe) S.globe.focus(i.id); } });
+    tr.addEventListener("click", e => { if (!e.target.closest("a")) { toggle(); } });
     tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     tb.append(tr, dr);
   });
@@ -467,7 +468,7 @@ function renderTimeline() {
   const monthN = m => q4.filter(i => i.date && i.date.startsWith(m)).length;
   box.innerHTML = svg + `
     <p class="caption">Tracked incidents per week, weeks starting Monday. Red marks the peak week. Brown means the attacker claims it or the organisation disputes it. Grey weeks haven't happened yet.</p>
-    <p class="small">By month: October ${monthN("2026-10")}, November ${monthN("2026-11")}, December so far ${monthN("2026-12")}.${undated ? ` ${undated} more have only a month, not a day, so they are not in the bars.` : ""}</p>
+    <p class="small">By month: October ${monthN("2026-10")}, November ${monthN("2026-11")}, December ${monthN("2026-12")}.${undated ? ` ${undated} more have only a month, not a day, so they are not in the bars.` : ""}</p>
     <p class="small muted">Treat this as a sample, not a count. December is covered more thoroughly than October, and other trackers count more: one had 54 incidents since 1 October as of 12 December, and <a href="https://www.world-today-news.com/australia-records-25-cyber-attacks-in-november-highest-monthly-total-in-ten-years/" target="_blank" rel="noopener noreferrer">another counted 25 in November alone</a>. Methods differ.</p>`;
 }
 
@@ -509,6 +510,12 @@ function renderWorldTimeline() {
   svg += "</svg>";
   box.innerHTML = svg + `<p class="caption">Each dot is one incident from the table below, placed by the date it was first reported. The list is hand-picked, so it shows timing, not volume.</p>`;
 }
+function renderWorldCountries() {
+  const n = {};
+  S.world.forEach(i => { n[i.country] = (n[i.country] || 0) + 1; });
+  const parts = Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c, k]) => esc(c) + " " + k);
+  $("#wcountries").innerHTML = parts.length ? parts.join(" \u00b7 ") : "";
+}
 function renderLeadWorld() {
   const gov = S.world.filter(i => i.sector === "government" && exact(i.date)).sort((a, b) => a.date.localeCompare(b.date));
   const box = $("#lead-world");
@@ -520,99 +527,6 @@ function renderLeadWorld() {
     <p class="dek">${esc(list)} each reported attacks on public services in that window. The rest are companies: ${S.world.filter(i => i.sector !== "government").map(i => esc(i.short || i.org)).join(", ")}.</p>`;
 }
 
-/* ---------- Globe: dotted orthographic globe on <canvas> ---------- */
-function createGlobe(canvas, landPolys) {
-  const ctx = canvas.getContext("2d");
-  const rad = Math.PI / 180;
-  let size = 480, dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let lam = 120, phi = 10, target = null, selected = null, lastTouch = 0, drag = null, moved = false;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let markers = [];
-  const colors = {};
-  const readColors = () => { const cs = getComputedStyle(document.documentElement); ["--surface", "--line", "--muted", "--yes", "--maybe", "--accent", "--ink", "--bg"].forEach(k => colors[k] = cs.getPropertyValue(k).trim()); };
-  readColors();
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); });
-
-  // land dots: sample a grid, keep points that fall on land
-  const bbox = landPolys.map(p => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; p[0].forEach(([x, y]) => { a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); }); return [a, b, c, d]; });
-  const inRing = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
-  const onLand = (x, y) => { for (let k = 0; k < landPolys.length; k++) { const b = bbox[k]; if (x < b[0] || x > b[1] || y < b[2] || y > b[3]) continue; const p = landPolys[k]; if (inRing(x, y, p[0])) { let hole = false; for (let h = 1; h < p.length; h++) if (inRing(x, y, p[h])) { hole = true; break; } if (!hole) return true; } } return false; };
-  const dots = [];
-  for (let la = -86; la <= 86; la += 1.6) { const step = 1.6 / Math.max(Math.cos(la * rad), 0.12); for (let lo = -180; lo < 180; lo += step) if (onLand(lo, la)) dots.push([lo, la]); }
-
-  function proj(lon, lat) {
-    const p = lat * rad, l = (lon - lam) * rad, p0 = phi * rad;
-    const cosc = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
-    const x = Math.cos(p) * Math.sin(l), y = Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l);
-    return { x: size / 2 + (size / 2 - 6) * x, y: size / 2 - (size / 2 - 6) * y, v: cosc > 0.02, c: cosc };
-  }
-  function resize() { size = Math.max(280, Math.min(canvas.parentElement.clientWidth, 560)); canvas.width = size * dpr; canvas.height = size * dpr; canvas.style.width = size + "px"; canvas.style.height = size + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  function draw() {
-    ctx.clearRect(0, 0, size, size);
-    const R = size / 2 - 6;
-    ctx.beginPath(); ctx.arc(size / 2, size / 2, R, 0, 7); ctx.fillStyle = colors["--bg"]; ctx.fill(); ctx.strokeStyle = colors["--line"]; ctx.lineWidth = 1; ctx.stroke();
-    ctx.strokeStyle = colors["--line"]; ctx.lineWidth = 0.6;
-    for (let la = -60; la <= 60; la += 30) { ctx.beginPath(); let pen = false; for (let lo = -180; lo <= 180; lo += 4) { const q = proj(lo, la); if (q.v) { pen ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); pen = true; } else pen = false; } ctx.stroke(); }
-    for (let lo = -180; lo < 180; lo += 30) { ctx.beginPath(); let pen = false; for (let la = -80; la <= 80; la += 4) { const q = proj(lo, la); if (q.v) { pen ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); pen = true; } else pen = false; } ctx.stroke(); }
-    ctx.fillStyle = colors["--ink"];
-    for (const [lo, la] of dots) { const q = proj(lo, la); if (!q.v) continue; ctx.globalAlpha = 0.18 + 0.5 * q.c; ctx.fillRect(q.x - 1, q.y - 1, 2, 2); }
-    ctx.globalAlpha = 1;
-    // markers: solid dot = confirmed, ring = partly confirmed or claimed
-    const vis = [];
-    markers.forEach(m => {
-      const q = proj(m.lon, m.lat); m._q = q; if (!q.v) return;
-      const r = m.au ? 6 + Math.sqrt(m.count) * 1.5 : 5;
-      const col = m.weak ? colors["--maybe"] : (m.au ? colors["--accent"] : colors["--yes"]);
-      ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 7);
-      ctx.fillStyle = m.weak ? colors["--bg"] : col; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = col; ctx.stroke();
-      if (selected === m.id) { ctx.beginPath(); ctx.arc(q.x, q.y, r + 5, 0, 7); ctx.strokeStyle = colors["--ink"]; ctx.lineWidth = 1.5; ctx.stroke(); }
-      vis.push({ m, q, r });
-    });
-    // labels: always on, nudged to a free spot so they do not overlap
-    ctx.textBaseline = "middle";
-    const placed = [];
-    vis.sort((a, b) => (selected === b.m.id) - (selected === a.m.id));
-    vis.forEach(({ m, q, r }) => {
-      const text = m.au ? "Australia · " + m.count : m.label, sel = selected === m.id;
-      ctx.font = (sel ? "700 " : "600 ") + "12px system-ui,sans-serif";
-      const w = ctx.measureText(text).width, h = 14, g = r + 5;
-      const spots = [[q.x + g, q.y - h / 2, "left"], [q.x - g - w, q.y - h / 2, "left"], [q.x - w / 2, q.y + g, "left"], [q.x - w / 2, q.y - g - h, "left"]];
-      for (const [x, y] of spots) {
-        if (x < 2 || x + w > size - 2 || y < 2 || y + h > size - 2) continue;
-        if (!sel && placed.some(p => x < p[0] + p[2] && x + w > p[0] && y < p[1] + p[3] && y + h > p[1])) continue;
-        placed.push([x, y, w, h]);
-        ctx.textAlign = "left"; ctx.lineWidth = 3; ctx.strokeStyle = colors["--bg"]; ctx.strokeText(text, x, y + h / 2);
-        ctx.fillStyle = colors["--ink"]; ctx.fillText(text, x, y + h / 2);
-        break;
-      }
-    });
-  }
-  let prev = performance.now();
-  function frame(t) {
-    const dt = Math.min(50, t - prev); prev = t;
-    if (target) { const k = Math.min(1, dt / 220); let dl = ((target.lon - lam + 540) % 360) - 180; lam += dl * k; phi += (target.lat - phi) * k; if (Math.abs(dl) < 0.3 && Math.abs(target.lat - phi) < 0.3) target = null; }
-    else if (!reduce && !drag && Date.now() - lastTouch > 5000 && !selected) lam += dt * 0.006;
-    draw(); requestAnimationFrame(frame);
-  }
-  canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; moved = false; canvas.setPointerCapture(e.pointerId); target = null; });
-  canvas.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; lam -= dx * 0.4; phi = Math.max(-80, Math.min(80, phi + dy * 0.4)); drag = { x: e.clientX, y: e.clientY }; lastTouch = Date.now(); });
-  canvas.addEventListener("pointerup", e => {
-    drag = null; lastTouch = Date.now();
-    if (moved) return;
-    const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    let hit = null, best = 1e9;
-    markers.forEach(m => { if (!m._q || !m._q.v) return; const d = Math.hypot(m._q.x - x, m._q.y - y); const rr = (m.au ? 6 + Math.sqrt(m.count) * 1.5 : 5) + 7; if (d < rr && d < best) { best = d; hit = m; } });
-    if (hit) { if (hit.au) switchTab("au"); else { api.focus(hit.id); openRow(hit.id); } }
-  });
-  window.addEventListener("resize", resize);
-  resize(); requestAnimationFrame(frame);
-  const api = {
-    setMarkers(m) { markers = m; },
-    focus(id) { const m = markers.find(x => x.id === id); if (!m) return; selected = id; target = { lon: m.lon, lat: Math.max(-60, Math.min(60, m.lat)) }; lastTouch = Date.now(); },
-    clear() { selected = null; },
-  };
-  return api;
-}
 function openRow(id) {
   const tr = document.getElementById(id);
   if (tr && tr.classList.contains("rec")) { if (tr.getAttribute("aria-expanded") === "false") tr.click(); tr.scrollIntoView({ behavior: "smooth", block: "center" }); }
@@ -658,13 +572,6 @@ function renderFrameworkLists() {
   $("#frameworks-au").innerHTML = AU_FRAMEWORKS.map(f => `<li><strong>${esc(f.short)}</strong>: ${esc(f.name)}<br><span class="kind">${esc(f.kind)}</span> · <a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">official source</a></li>`).join("");
   $("#frameworks-world").innerHTML = GLOBAL_FRAMEWORKS.map(f => `<li><strong>${esc(f.short)}</strong>: ${esc(f.name)}<br><span class="kind">${esc(f.kind)}</span> · <a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">official source</a></li>`).join("");
 }
-function globeMarkers() {
-  const m = S.world.map(i => ({ id: i.id, lat: i.geo[0], lon: i.geo[1], label: i.short || i.org, weak: i.confidence !== "confirmed" }));
-  const q4 = S.au.filter(i => !i.archive);
-  m.push({ id: "au-cluster", lat: -25.3, lon: 134, label: "Australia", au: true, count: q4.length });
-  return m;
-}
-
 async function load() {
   const get = async (p, fb) => { try { const r = await fetch(p + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; return await r.json(); } catch { return fb; } };
   const [inc, glob, news, newsW, meta] = await Promise.all([
@@ -678,8 +585,7 @@ async function load() {
     $("#refreshed").textContent = "Headlines refreshed " + ago(meta.last_refreshed) + " (" + new Date(meta.last_refreshed).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" }) + " Sydney)" + (bad ? " · " + bad + " feed(s) unavailable" : "");
   } else $("#refreshed").textContent = "Refresh status unavailable";
   fillFilters(); renderTimeline(); renderAU(); renderNews($("#news"), S.newsAU, true);
-  renderLeadWorld(); renderWorldTimeline(); renderWorld(); renderNews($("#wnews"), S.newsWorld, false); renderFrameworkLists();
-  if (S.globe) S.globe.setMarkers(globeMarkers());
+  renderLeadWorld(); renderWorldCountries(); renderWorldTimeline(); renderWorld(); renderNews($("#wnews"), S.newsWorld, false); renderFrameworkLists();
   routeHash();
 }
 
@@ -696,10 +602,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   window.addEventListener("hashchange", routeHash);
   switchTab(location.hash === "#world" ? "world" : "au", false);
   await load();
-  try {
-    const land = await (await fetch("data/land.json")).json();
-    S.globe = createGlobe($("#globe"), land);
-    S.globe.setMarkers(globeMarkers());
-  } catch (e) { $("#globe-wrap").innerHTML = '<p class="muted pad">The globe could not load. The table below has the same information.</p>'; }
   setInterval(load, 15 * 60 * 1000);
 });
