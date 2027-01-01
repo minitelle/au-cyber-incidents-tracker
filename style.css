@@ -168,3 +168,20 @@ th,td{padding-top:12px;padding-bottom:12px}
 #timeline,#world-timeline,#countries{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;max-width:680px}
 #timeline h2,#countries h2{margin-top:0}
 #timeline,#countries{margin-top:32px}
+
+/* One colour per Australian framework (Okabe-Ito and Paul Tol palettes). The name stays on every tag. */
+#incidents .pill.yes.fw-privacy{background:#0072B2;border-color:#0072B2;color:#fff}
+#incidents .pill.yes.fw-ndb{background:#E69F00;border-color:#E69F00;color:#000}
+#incidents .pill.yes.fw-state_public{background:#009E73;border-color:#009E73;color:#000}
+#incidents .pill.yes.fw-sensitive{background:#CC79A7;border-color:#CC79A7;color:#000}
+#incidents .pill.yes.fw-pci{background:#56B4E9;border-color:#56B4E9;color:#000}
+#incidents .pill.yes.fw-health_records{background:#D55E00;border-color:#D55E00;color:#000}
+#incidents .pill.yes.fw-gov_id{background:#F0E442;border-color:#F0E442;color:#000}
+#incidents .pill.yes.fw-employee{background:#332288;border-color:#332288;color:#fff}
+#incidents .pill.yes.fw-soci{background:#882255;border-color:#882255;color:#fff}
+#incidents .pill.yes.fw-ransom{background:#117733;border-color:#117733;color:#fff}
+#incidents .pill.yes.fw-apra{background:#88CCEE;border-color:#88CCEE;color:#000}
+#incidents .pill.yes.fw-asx{background:#DDCC77;border-color:#DDCC77;color:#000}
+#incidents .pill.yes.fw-aml{background:#AA4499;border-color:#AA4499;color:#fff}
+#incidents .pill.yes.fw-cdr{background:#44AA99;border-color:#44AA99;color:#000}
+#incidents .pill.yes.fw-overseas{background:#BBBBBB;border-color:#BBBBBB;color:#000}
