@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q4 2026 cyber incident log: Australia and the world</title>
-<meta name="description" content="Tracker of cyber incidents in Q4 2026 (1 Oct to 31 Dec), in Australia and worldwide, mapped to the legal frameworks each one does and doesn't touch.">
+<title>Cyber incident log: Australia and the world</title>
+<meta name="description" content="Tracker of cyber incidents since 1 October 2026, in Australia and worldwide, mapped to the legal frameworks each one does and doesn't touch.">
 <link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("font")==="lexend")document.documentElement.classList.add("lexend")}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>Q4 2026 cyber incident log</h1>
-    <p class="tag-line">What was taken, and which laws that touches.</p>
-    <p class="scope">1 October to 31 December 2026. Public sources only.</p>
+    <h1>Cyber incident log</h1>
     <p class="refreshed" id="refreshed">Loading…</p>
+    <button type="button" class="fontbtn" id="fontbtn" aria-pressed="false">Easier-reading font</button>
     <div class="tabs" role="tablist" aria-label="Region">
       <button class="tabbtn" role="tab" data-tab="au" id="tab-au" aria-controls="panel-au" aria-selected="true">Australia</button>
       <button class="tabbtn" role="tab" data-tab="world" id="tab-world" aria-controls="panel-world" aria-selected="false">World</button>
@@ -24,7 +24,11 @@
 <main class="wrap">
   <!-- AUSTRALIA -->
   <div id="panel-au" role="tabpanel" aria-labelledby="tab-au">
-    <section class="lead" id="lead-au"></section>
+    <section class="about">
+      <h2>What this is and why</h2>
+      <p>Cyber incidents reported in Australia since October 2026: what was taken, and which laws apply. It comes from public reports, so it isn't every incident.</p>
+      <p>I'm looking for patterns, and wondering whether Australia is a testing ground for larger attacks elsewhere. I think it makes a good one: limited privacy laws, and no real guardrails imposed on how organisations manage security.</p>
+    </section>
 
     <section>
       <div id="timeline"></div>
@@ -38,7 +42,8 @@
         <select id="f-sector" aria-label="Sector"></select>
         <select id="f-dtype" aria-label="Data type"></select>
         <select id="f-fw" aria-label="Framework engaged"></select>
-        <select id="f-scope" aria-label="Scope"><option value="q4">Q4 2026 only</option><option value="all">Also show 4 older reference cases (2022-2025)</option></select>
+        <select id="f-quarter" aria-label="Quarter"></select>
+        <select id="f-scope" aria-label="Scope"><option value="recent">Since October 2026</option><option value="all">Also show 4 older reference cases (2022-2025)</option></select>
       </div>
       <div id="incidents"></div>
     </section>
@@ -57,19 +62,20 @@
 
   <!-- WORLD -->
   <div id="panel-world" role="tabpanel" aria-labelledby="tab-world" hidden>
-    <section class="lead" id="lead-world"></section>
-
-    <p class="small" id="wcountries"></p>
-
-    <section>
-      <div id="wtimeline"></div>
+    <section class="about">
+      <h2>What this is and why</h2>
+      <p>Notable cyber incidents outside Australia over the same period, and the local laws that apply. These are hand-picked, so it isn't every incident.</p>
+      <p>I'm looking for patterns, and wondering whether Australia is a testing ground for larger attacks elsewhere. I think it makes a good one: limited privacy laws, and no real guardrails imposed on how organisations manage security.</p>
     </section>
+
+    <section id="wcountries"></section>
 
     <section>
       <h2>World incidents <span class="count" id="wcount"></span></h2>
       <p class="muted small">Each record uses the laws of the country involved. Global services also get the EU GDPR. This is a hand-picked list.</p>
       <div class="filters">
         <input id="wq" type="search" placeholder="Search incident or country" aria-label="Search">
+        <select id="w-quarter" aria-label="Quarter"></select>
         <select id="w-country" aria-label="Country"></select>
         <select id="w-fw" aria-label="Framework engaged"></select>
       </div>
@@ -90,8 +96,13 @@
 
 <footer class="wrap foot">
   <p>This is a personal tracker built from public reporting. It is not legal advice, and early reports are often wrong. The legal columns come from simple rules you can read in <code>app.js</code>. PCI DSS is a contract standard set by the card industry, not a law.</p>
-  <p>Sources: company and government statements, SmartCompany, iTnews, Wikipedia, BleepingComputer, SecurityWeek, Al Jazeera, Korea Times, OAIC, Google News. Map outlines: Natural Earth (public domain). Heading font: Source Serif 4 (SIL Open Font Licence). Not affiliated with any organisation listed.</p>
+  <p>Sources: company and government statements, SmartCompany, iTnews, Wikipedia, BleepingComputer, SecurityWeek, Al Jazeera, Korea Times, OAIC, Google News. Heading font: Source Serif 4 (SIL Open Font Licence). Not affiliated with any organisation listed.</p>
 </footer>
 <script src="app.js"></script>
+<script>
+(function(){var b=document.getElementById("fontbtn"),r=document.documentElement;
+b.setAttribute("aria-pressed",r.classList.contains("lexend"));
+b.addEventListener("click",function(){var on=r.classList.toggle("lexend");b.setAttribute("aria-pressed",on);try{localStorage.setItem("font",on?"lexend":"default")}catch(e){}});})();
+</script>
 </body>
 </html>

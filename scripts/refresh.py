@@ -254,7 +254,7 @@ def main():
         "headline_count": len(au), "world_headline_count": len(world),
         "sources_ok": ok, "sources_failed": failed,
         "window_days": WINDOW_DAYS, "world_window_days": WORLD_WINDOW_DAYS,
-        "scope": "Q4 2026 (1 Oct to 31 Dec 2026)",
+        "scope": "Rolling, from 1 Oct 2026",
     }, indent=1))
     print(f"wrote {len(au)} AU + {len(world)} world headlines; ok={len(ok)} failed={len(failed)}")
     for f in failed:

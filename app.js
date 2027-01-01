@@ -1,8 +1,12 @@
-/* Cyber incident tracker, Q4 2026. Two tabs: Australia and World.
+/* Cyber incident tracker, rolling from 1 Oct 2026. Two tabs: Australia and World.
    Data types, legal-framework rules, timeline chart. Plain JS, no libraries.
    Not legal advice. Every verdict shows its reason. */
 
-const SCOPE = { start: "2026-10-01", end: "2026-12-31" };
+const SCOPE = { start: "2026-10-01" };
+/* Today's date in Sydney as YYYY-MM-DD. The end of the range is always today. */
+const todaySydney = () => new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });
+const quarterOf = d => d.slice(0, 4) + " Q" + Math.ceil(+d.slice(5, 7) / 3);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const DATA_TYPES = {
   contact:      { label: "Contact details",        hint: "Name, address, email, phone" },
@@ -310,12 +314,12 @@ const ago = iso => {
   return Math.round(h / 24) + "d ago";
 };
 const safeUrl = u => (/^https?:\/\//i.test(u) ? u : "#");
-const inScope = d => !!d && d.slice(0, 7) >= SCOPE.start.slice(0, 7) && d <= SCOPE.end + "~";
+const inScope = d => !!d && d.slice(0, 7) >= SCOPE.start.slice(0, 7) && d.slice(0, 10) <= todaySydney().slice(0, d.length >= 10 ? 10 : 7);
 const chips = (list, cls) => list.map(k => `<span class="chip ${cls}" title="${esc(DATA_TYPES[k].hint)}">${esc(DATA_TYPES[k].label)}</span>`).join("");
 
 const S = {
   au: [], world: [], newsAU: [], newsWorld: [],
-  q: "", sector: "", dtype: "", fw: "", scope: "q4",
+  q: "", sector: "", dtype: "", fw: "", scope: "recent", quarter: "", wquarter: "",
   wq: "", wcountry: "", wfw: "",
   tab: "au",
 };
@@ -395,7 +399,8 @@ function auMatches(i) {
   if (S.sector && i.sector !== S.sector) return false;
   if (S.dtype && !(i.data_accessed.includes(S.dtype) || i.data_unconfirmed.includes(S.dtype))) return false;
   if (S.fw) { const e = evaluateAU(i).find(x => x.f.id === S.fw); if (!e || (e.state !== "yes" && e.state !== "maybe")) return false; }
-  if (S.scope === "q4" && i.archive) return false;
+  if (S.scope === "recent" && i.archive) return false;
+  if (S.quarter && !(i.date && quarterOf(i.date) === S.quarter)) return false;
   return true;
 }
 function renderAU() {
@@ -413,63 +418,36 @@ function renderAU() {
       <td>${touchedPills(ev)}</td>`, evaluateAU);
 }
 
-/* Weekly timeline (SVG). Weeks start Monday; first bar is the week containing 1 Oct. */
+/* Horizontal bar chart: one colour, count printed at the end of every bar. */
+function barChart(rows, label) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return `<div class="bars" role="img" aria-label="${esc(label)}">` + rows.map(([name, n]) =>
+    `<div class="barrow"><span class="barlbl">${esc(name)}</span><span class="bartrack"><span class="barfill" style="width:calc((100% - 2.4em) * ${(n / max).toFixed(3)})"></span><span class="barnum">${n}</span></span></div>`).join("") + "</div>";
+}
+
+/* Incidents per week: the latest 13 weeks, or the weeks of the chosen quarter. Weeks start Monday. */
 function renderTimeline() {
   const box = $("#timeline");
-  const start = Date.UTC(2026, 8, 28), WEEK = 7 * 864e5, N = 14;
-  const buckets = Array.from({ length: N }, () => ({ ok: [], weak: [] }));
-  let undated = 0, total = 0;
-  S.au.filter(i => !i.archive).forEach(i => {
-    if (!inScope(i.date)) return;
-    total++;
+  const WEEK = 7 * 864e5, DAY = 864e5;
+  const mondayOf = ms => { const dow = (new Date(ms).getUTCDay() + 6) % 7; return ms - dow * DAY; };
+  const today = Date.parse(todaySydney() + "T00:00:00Z");
+  let first, last;
+  if (S.quarter) {
+    const y = +S.quarter.slice(0, 4), q = +S.quarter.slice(-1);
+    first = mondayOf(Date.UTC(y, (q - 1) * 3, 1));
+    last = Math.min(mondayOf(Date.UTC(y, q * 3, 0)), mondayOf(today));
+  } else { last = mondayOf(today); first = last - 12 * WEEK; }
+  const N = Math.max(1, Math.round((last - first) / WEEK) + 1);
+  const counts = Array(N).fill(0);
+  let undated = 0;
+  S.au.filter(i => !i.archive && inScope(i.date) && (!S.quarter || quarterOf(i.date) === S.quarter)).forEach(i => {
     if (!exact(i.date)) { undated++; return; }
-    const idx = Math.floor((Date.parse(i.date + "T00:00:00Z") - start) / WEEK);
-    if (idx < 0 || idx >= N) return;
-    (i.confidence === "confirmed" ? buckets[idx].ok : buckets[idx].weak).push(i.org);
+    const idx = Math.floor((mondayOf(Date.parse(i.date + "T00:00:00Z")) - first) / WEEK);
+    if (idx >= 0 && idx < N) counts[idx]++;
   });
-  const totals = buckets.map(b => b.ok.length + b.weak.length);
-  const peakIdx = totals.indexOf(Math.max(...totals));
-  const max = Math.max(4, ...totals);
-  const W = 920, H = 270, L = 34, R = 10, T = 30, B = 46, pw = (W - L - R) / N, ph = H - T - B;
-  const y = v => T + ph - (v / max) * ph;
-  const now = Date.now();
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tracked Australian incidents per week, Q4 2026" class="tl">`;
-  for (let g = 0; g <= max; g += max > 10 ? 5 : 2) svg += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" class="grid-l"/><text x="${L - 6}" y="${y(g) + 4}" class="ax" text-anchor="end">${g}</text>`;
-  buckets.forEach((b, k) => {
-    const x = L + k * pw, wkStart = start + k * WEEK, future = wkStart > now;
-    const d = new Date(wkStart);
-    const lbl = d.getUTCDate() + " " + d.toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" });
-    const hOk = (b.ok.length / max) * ph, hWeak = (b.weak.length / max) * ph;
-    const tip = `Week of ${lbl}: ${b.ok.length + b.weak.length} tracked` + ((b.ok.length + b.weak.length) ? "\n" + [...b.ok, ...b.weak.map(o => o + " (claimed/disputed)")].join("\n") : "");
-    if (future) svg += `<rect x="${x + 2}" y="${T}" width="${pw - 4}" height="${ph}" class="future"/>`;
-    svg += `<g><title>${esc(tip)}</title><rect x="${x + 3}" y="${T + ph - hOk}" width="${pw - 6}" height="${hOk}" class="bar${k === peakIdx ? " peak" : ""}"/><rect x="${x + 3}" y="${T + ph - hOk - hWeak}" width="${pw - 6}" height="${hWeak}" class="bar weak"/>`;
-    const tot = b.ok.length + b.weak.length;
-    if (tot) svg += `<text x="${x + pw / 2}" y="${T + ph - hOk - hWeak - 5}" class="val" text-anchor="middle">${tot}</text>`;
-    svg += `<rect x="${x}" y="${T}" width="${pw}" height="${ph + 20}" fill="transparent"/></g>`;
-    svg += `<text x="${x + pw / 2}" y="${H - B + 14}" class="ax" text-anchor="middle">${lbl}</text>`;
-  });
-  [["Nov", Date.UTC(2026, 10, 1)], ["Dec", Date.UTC(2026, 11, 1)]].forEach(([n, t]) => {
-    const x = L + ((t - start) / WEEK) * pw;
-    svg += `<line x1="${x}" x2="${x}" y1="${T - 6}" y2="${T + ph}" class="month"/>`;
-  });
-  [["October", Date.UTC(2026, 9, 1)], ["November", Date.UTC(2026, 10, 1)], ["December", Date.UTC(2026, 11, 1)]].forEach(([n, t]) => {
-    const x = L + ((t - start) / WEEK) * pw;
-    svg += `<text x="${x + 6}" y="${T - 12}" class="mname">${n}</text>`;
-  });
-  svg += `<text x="${L}" y="${H - 6}" class="ax">Week beginning (Monday). Shaded weeks have not happened yet.</text></svg>`;
-  const pk = new Date(start + peakIdx * WEEK), pkN = totals[peakIdx];
-  const before = totals.slice(0, Math.max(0, peakIdx - 1)).sort((x, y) => x - y);
-  const med = before.length ? before[Math.floor(before.length / 2)] : null;
-  const dstr = pk.getUTCDate() + " " + pk.toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" });
-  const q4 = S.au.filter(i => !i.archive);
-  const n = id => q4.filter(i => evaluateAU(i).find(x => x.f.id === id).state === "yes").length;
-  $("#lead-au").innerHTML = `<h2 class="headline">${pkN} incidents were reported in the week of ${dstr}.${med !== null ? ` The typical week before that had ${med}.` : ""}</h2>
-    <p class="dek">${q4.length} Australian incidents tracked since 1 October. ${n("privacy")} involve personal information, ${n("pci")} payment-card data, ${n("sensitive")} health data and ${n("gov_id")} government IDs.</p>`;
-  const monthN = m => q4.filter(i => i.date && i.date.startsWith(m)).length;
-  box.innerHTML = svg + `
-    <p class="caption">Tracked incidents per week, weeks starting Monday. Red marks the peak week. Brown means the attacker claims it or the organisation disputes it. Grey weeks haven't happened yet.</p>
-    <p class="small">By month: October ${monthN("2026-10")}, November ${monthN("2026-11")}, December ${monthN("2026-12")}.${undated ? ` ${undated} more have only a month, not a day, so they are not in the bars.` : ""}</p>
-    <p class="small muted">Treat this as a sample, not a count. December is covered more thoroughly than October, and other trackers count more: one had 54 incidents since 1 October as of 12 December, and <a href="https://www.world-today-news.com/australia-records-25-cyber-attacks-in-november-highest-monthly-total-in-ten-years/" target="_blank" rel="noopener noreferrer">another counted 25 in November alone</a>. Methods differ.</p>`;
+  const rows = counts.map((n, k) => { const d = new Date(first + k * WEEK); return ["Week of " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()], n]; });
+  box.innerHTML = `<h2>Incidents per week</h2>` + barChart(rows, "Tracked Australian incidents per week") +
+    `<p class="small muted">${S.quarter ? esc(S.quarter) : "Latest 13 weeks"}. A sample, not a count.${undated ? ` ${undated} more have only a month, so they are not shown.` : ""}</p>`;
 }
 
 /* ---------- World tab ---------- */
@@ -477,6 +455,7 @@ function worldMatches(i) {
   const q = S.wq.trim().toLowerCase();
   if (q && !(i.org + " " + i.summary + " " + i.country).toLowerCase().includes(q)) return false;
   if (S.wcountry && i.country !== S.wcountry) return false;
+  if (S.wquarter && !(i.date && quarterOf(i.date) === S.wquarter)) return false;
   if (S.wfw) { const e = evaluateWorld(i).find(x => x.f.id === S.wfw); if (!e || (e.state !== "yes" && e.state !== "maybe")) return false; }
   return true;
 }
@@ -493,45 +472,17 @@ function renderWorld() {
       <td><div class="scale" title="${esc(i.summary)}">${esc(i.summary)}</div></td>
       <td>${touchedPills(ev)}</td>`, evaluateWorld);
 }
-function renderWorldTimeline() {
-  const box = $("#wtimeline");
-  const t0 = Date.UTC(2026, 9, 1), t1 = Date.UTC(2026, 11, 31), W = 920, H = 120, L = 14, R = 14, span = t1 - t0;
-  const xs = t => L + ((t - t0) / span) * (W - L - R);
-  let svg = `<svg viewBox="0 0 ${W} ${H}" class="tl" role="img" aria-label="Notable global incidents by date, Q4 2026"><line x1="${L}" x2="${W - R}" y1="70" y2="70" class="axis-l"/>`;
-  [["1 Oct", Date.UTC(2026, 9, 1)], ["1 Nov", Date.UTC(2026, 10, 1)], ["1 Dec", Date.UTC(2026, 11, 1)], ["31 Dec", t1]].forEach(([n, t]) => svg += `<line x1="${xs(t)}" x2="${xs(t)}" y1="64" y2="76" class="month"/><text x="${xs(t)}" y="96" class="ax" text-anchor="middle">${n}</text>`);
-  const dated = S.world.filter(i => exact(i.date)).sort((a, b) => a.date.localeCompare(b.date));
-  let lastX = -99, row = 0;
-  dated.forEach(i => {
-    const x = xs(Date.parse(i.date + "T00:00:00Z"));
-    row = (x - lastX < 22) ? (row + 1) % 3 : 0; lastX = x;
-    const cy = 56 - row * 16;
-    svg += `<g><title>${esc(fmtDate(i.date) + ": " + i.org)}</title><circle cx="${x}" cy="${cy}" r="6" class="dot${i.confidence === "confirmed" ? "" : " weak"}"/><line x1="${x}" x2="${x}" y1="${cy + 6}" y2="70" class="stem"/></g>`;
-  });
-  svg += "</svg>";
-  box.innerHTML = svg + `<p class="caption">Each dot is one incident from the table below, placed by the date it was first reported. The list is hand-picked, so it shows timing, not volume.</p>`;
-}
 function renderWorldCountries() {
   const n = {};
-  S.world.forEach(i => { n[i.country] = (n[i.country] || 0) + 1; });
-  const parts = Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c, k]) => esc(c) + " " + k);
-  $("#wcountries").innerHTML = parts.length ? parts.join(" \u00b7 ") : "";
-}
-function renderLeadWorld() {
-  const gov = S.world.filter(i => i.sector === "government" && exact(i.date)).sort((a, b) => a.date.localeCompare(b.date));
-  const box = $("#lead-world");
-  if (!gov.length) { box.innerHTML = ""; return; }
-  const countries = [...new Set(gov.map(i => i.country))];
-  const list = countries.length > 1 ? countries.slice(0, -1).join(", ") + " and " + countries[countries.length - 1] : countries[0];
-  const f = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-AU", { day: "numeric", month: "short", timeZone: "UTC" });
-  box.innerHTML = `<h2 class="headline">${gov.length} of the ${S.world.length} notable incidents outside Australia hit government systems, all first reported between ${f(gov[0].date)} and ${f(gov[gov.length - 1].date)}.</h2>
-    <p class="dek">${esc(list)} each reported attacks on public services in that window. The rest are companies: ${S.world.filter(i => i.sector !== "government").map(i => esc(i.short || i.org)).join(", ")}.</p>`;
+  S.world.filter(i => !S.wquarter || (i.date && quarterOf(i.date) === S.wquarter)).forEach(i => { n[i.country] = (n[i.country] || 0) + 1; });
+  const rows = Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  $("#wcountries").innerHTML = `<h2>Incidents per country</h2>` + barChart(rows, "Notable incidents per country outside Australia") + `<p class="small muted">A hand-picked list, not a count.</p>`;
 }
 
 function openRow(id) {
   const tr = document.getElementById(id);
   if (tr && tr.classList.contains("rec")) { if (tr.getAttribute("aria-expanded") === "false") tr.click(); tr.scrollIntoView({ behavior: "smooth", block: "center" }); }
 }
-
 /* ---------- headlines ---------- */
 function renderNews(box, items, withCards) {
   box.innerHTML = "";
@@ -564,6 +515,9 @@ function fillFilters() {
   $("#f-sector").innerHTML = '<option value="">All sectors</option>' + sectors.map(s => `<option value="${esc(s)}">${esc(SECTORS[s] || s)}</option>`).join("");
   $("#f-dtype").innerHTML = '<option value="">Any data type</option>' + Object.entries(DATA_TYPES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join("");
   $("#f-fw").innerHTML = '<option value="">Any framework</option>' + AU_FRAMEWORKS.map(f => `<option value="${f.id}">${esc(f.short)}</option>`).join("");
+  const quarters = list => [...new Set(list.filter(i => i.date && !i.archive).map(i => quarterOf(i.date)))].sort().reverse();
+  $("#f-quarter").innerHTML = '<option value="">All quarters</option>' + quarters(S.au).map(q => `<option>${esc(q)}</option>`).join("");
+  $("#w-quarter").innerHTML = '<option value="">All quarters</option>' + quarters(S.world).map(q => `<option>${esc(q)}</option>`).join("");
   const countries = [...new Set(S.world.map(i => i.country))].sort();
   $("#w-country").innerHTML = '<option value="">All countries</option>' + countries.map(c => `<option>${esc(c)}</option>`).join("");
   $("#w-fw").innerHTML = '<option value="">Any framework</option>' + GLOBAL_FRAMEWORKS.map(f => `<option value="${f.id}">${esc(f.short)}</option>`).join("");
@@ -585,7 +539,7 @@ async function load() {
     $("#refreshed").textContent = "Headlines refreshed " + ago(meta.last_refreshed) + " (" + new Date(meta.last_refreshed).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" }) + " Sydney)" + (bad ? " · " + bad + " feed(s) unavailable" : "");
   } else $("#refreshed").textContent = "Refresh status unavailable";
   fillFilters(); renderTimeline(); renderAU(); renderNews($("#news"), S.newsAU, true);
-  renderLeadWorld(); renderWorldCountries(); renderWorldTimeline(); renderWorld(); renderNews($("#wnews"), S.newsWorld, false); renderFrameworkLists();
+  renderWorldCountries(); renderWorld(); renderNews($("#wnews"), S.newsWorld, false); renderFrameworkLists();
   routeHash();
 }
 
@@ -596,6 +550,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#f-dtype").addEventListener("change", e => { S.dtype = e.target.value; renderAU(); });
   $("#f-fw").addEventListener("change", e => { S.fw = e.target.value; renderAU(); });
   $("#f-scope").addEventListener("change", e => { S.scope = e.target.value; renderAU(); });
+  $("#f-quarter").addEventListener("change", e => { S.quarter = e.target.value; renderAU(); renderTimeline(); });
+  $("#w-quarter").addEventListener("change", e => { S.wquarter = e.target.value; renderWorld(); renderWorldCountries(); });
   $("#wq").addEventListener("input", e => { S.wq = e.target.value; renderWorld(); });
   $("#w-country").addEventListener("change", e => { S.wcountry = e.target.value; renderWorld(); });
   $("#w-fw").addEventListener("change", e => { S.wfw = e.target.value; renderWorld(); });

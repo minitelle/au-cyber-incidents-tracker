@@ -1648,7 +1648,7 @@
     }
   ],
   "_scope": {
-    "period": "Q4 2026 (1 Oct to 31 Dec 2026)",
+    "period": "Rolling, from 1 Oct 2026",
     "date_rule": "date = when first publicly reported, or when the organisation says it became aware. Month-only dates are kept as YYYY-MM."
   }
 }

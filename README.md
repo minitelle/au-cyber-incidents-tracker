@@ -1,4 +1,4 @@
-# Cyber incidents tracker, Q4 2026
+# Cyber incidents tracker
 
 **Live page: https://minitelle.github.io/au-cyber-incidents-tracker/**
 
@@ -6,14 +6,14 @@ I wanted to know how many cyber attacks and data breaches have been reported in 
 
 ## Time period
 
-**Q4 2026: 1 October to 31 December 2026.** The page updates as the quarter goes on. The date on each record is when the incident was first reported publicly, or when the organisation says it became aware. If a source only gave a month, I kept just the month.
+**From 1 October 2026, rolling.** There is no end date: the range always runs up to today (Sydney time), and you can filter by quarter. The date on each record is when the incident was first reported publicly, or when the organisation says it became aware. If a source only gave a month, I kept just the month.
 
 ## What's on the page
 
 Two tabs.
 
 **Australia**
-- A weekly timeline of tracked incidents, so you can see the spike from late November into December.
+- A weekly chart of tracked incidents for the latest 13 weeks (or the weeks of a chosen quarter).
 - A table with one row per incident. Click a row to see what data was reported taken, what was reported *not* taken, and which Australian laws and rules that touches, possibly touches, or doesn't touch, with the reason for each.
 
 **World**
