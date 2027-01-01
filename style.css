@@ -167,3 +167,4 @@ table{background:var(--surface);border-radius:var(--r)}
 th,td{padding-top:12px;padding-bottom:12px}
 #timeline,#world-timeline,#countries{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;max-width:680px}
 #timeline h2,#countries h2{margin-top:0}
+#timeline,#countries{margin-top:32px}
