@@ -2,6 +2,122 @@
   "_scope": "Notable non-Australian incidents, Q4 2026 (1 Oct to 31 Dec). A curated selection from public reporting, NOT a complete count.",
   "incidents": [
     {
+      "id": "google-gemini-2026-12",
+      "org": "Google (Gemini 4 model code)",
+      "country": "United States",
+      "geo": [
+        37.42,
+        -122.08
+      ],
+      "geo_precision": "city",
+      "jurisdictions": [
+        "US"
+      ],
+      "sector": "technology",
+      "date": "2026-12-29",
+      "status": "Google disclosed on Tue 29 Dec that an intruder was in a cloud testing environment on Thu 24 and Fri 25 Dec. It is working with law enforcement to identify the attacker.",
+      "affected": "Not applicable: code, not user records",
+      "summary": "The intruder took code from two Gemini 4 models, Hydrogen and Carbon, by exploiting a vulnerability \"involving an employee credential\". Google has not said which components were taken or whether model weights were included. Alphabet's SEC filing said there were no signs of model tampering, insider involvement, or unauthorised access to customer, user or training data.",
+      "cause": [
+        "vulnerability"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "no_data_reported": true,
+      "flags": {
+        "listed": true,
+        "exchange": "US-listed (SEC)"
+      },
+      "sources": [
+        {
+          "label": "Reuters via Free Malaysia Today",
+          "url": "https://www.freemalaysiatoday.com/category/business/2026/12/30/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach"
+        }
+      ],
+      "confidence": "confirmed",
+      "short": "Google"
+    },
+    {
+      "id": "us-wyoming-2026-12",
+      "org": "State of Wyoming (governor declares emergency)",
+      "country": "United States",
+      "geo": [
+        41.14,
+        -104.82
+      ],
+      "geo_precision": "state",
+      "jurisdictions": [
+        "US"
+      ],
+      "sector": "government",
+      "date": "2026-12-28",
+      "status": "Governor Mark Gordon declared a state of emergency on 28 Dec (Executive Order 2026-0013). Five National Guard cyber personnel were activated and CISA staff are helping. Attribution is \"too early\", per the adjutant general.",
+      "affected": "Not stated; \"a handful\" of state agencies",
+      "summary": "Attacks on state systems on 8 Dec (payroll vendor CGI), 9 Dec, 20 Dec and 25 Dec took some servers and state websites offline. Critical systems including payroll and retirement are said to be working. Gordon said some personal information was stolen but the state has not said whose, how much or what kind. The state's technology director said one was \"very sophisticated\" and AI-assisted.",
+      "cause": [
+        "vulnerability",
+        "unauthorised_access"
+      ],
+      "data_accessed": [
+        "personal_other"
+      ],
+      "data_not_accessed": [],
+      "data_unconfirmed": [],
+      "flags": {
+        "critical": false
+      },
+      "notes": "Affected people are to be notified individually. Sources differ slightly on whether the 20 Dec attack hit web servers or the payroll system.",
+      "sources": [
+        {
+          "label": "Cowboy State Daily",
+          "url": "https://cowboystatedaily.com/2026/12/28/personal-data-breached-in-wyo-cyber-attacks-national-guard-activates/"
+        },
+        {
+          "label": "ABC News",
+          "url": "https://abcnews.com/Politics/wyoming-governor-declares-state-emergency-deploys-national-guard/story?id=139237884"
+        }
+      ],
+      "confidence": "confirmed",
+      "short": "Wyoming"
+    },
+    {
+      "id": "fr-property-registry-2026-12",
+      "org": "French property registry (economy ministry)",
+      "country": "France",
+      "geo": [
+        48.86,
+        2.35
+      ],
+      "geo_precision": "city",
+      "jurisdictions": [
+        "EU"
+      ],
+      "sector": "government",
+      "date": "2026-12-28",
+      "status": "The economy ministry disclosed on Mon 28 Dec that data was stolen on the night of 23 Dec. It cut access to the property registry website the next day and warned owners to watch for fraud attempts.",
+      "affected": "Not confirmed. The intruder claims 81 million records",
+      "summary": "The ministry says the stolen data appeared to include information on properties and their owners, and has not said how many people are affected. Monitoring site FrenchBreaches reported a technical document in which the intruder claims 81 million records, including login details tied to 35 million people and nearly 3.5 million companies. Those figures are unverified.",
+      "cause": [
+        "unauthorised_access"
+      ],
+      "data_accessed": [],
+      "data_not_accessed": [],
+      "data_unconfirmed": [
+        "personal_other"
+      ],
+      "flags": {},
+      "notes": "The source does not say how the attack happened or what the claimed login details are.",
+      "sources": [
+        {
+          "label": "AFP via Arab News",
+          "url": "https://www.arabnews.com/world/data-of-millions-of-france-property-owners-stolen-in-cyberattack-specialized-site-3018220"
+        }
+      ],
+      "confidence": "partial",
+      "short": "France property registry"
+    },
+    {
       "id": "us-unemployment-2026-12",
       "org": "US state unemployment systems (Maryland declares emergency)",
       "country": "United States",
