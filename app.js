@@ -319,7 +319,7 @@ const chips = (list, cls) => list.map(k => `<span class="chip ${cls}" title="${e
 
 const S = {
   au: [], world: [], newsAU: [], newsWorld: [],
-  q: "", sector: "", dtype: "", fw: "", scope: "recent", quarter: "", wquarter: "",
+  q: "", sector: "", dtype: "", fw: "", scope: "recent", wquarter: "",
   wq: "", wcountry: "", wfw: "",
   tab: "au",
 };
@@ -388,7 +388,7 @@ function buildGrid(box, list, headers, cells, evalFn) {
 }
 const touchedPills = ev => {
   const yes = ev.filter(e => e.state === "yes"), maybe = ev.filter(e => e.state === "maybe");
-  return yes.map(e => `<span class="pill yes">${esc(e.f.short)}</span>`).join("") + (maybe.length ? `<span class="pill maybe">+${maybe.length} possible</span>` : "");
+  return yes.map(e => `<span class="pill yes fw-${e.f.id}">${esc(e.f.short)}</span>`).join("") + (maybe.length ? `<span class="pill maybe">+${maybe.length} possible</span>` : "");
 };
 const takenCell = i => i.data_accessed.length ? chips(i.data_accessed, "bad") : (i.data_unconfirmed.length ? '<span class="muted">Not confirmed</span>' : '<span class="muted">None reported</span>');
 
@@ -400,7 +400,6 @@ function auMatches(i) {
   if (S.dtype && !(i.data_accessed.includes(S.dtype) || i.data_unconfirmed.includes(S.dtype))) return false;
   if (S.fw) { const e = evaluateAU(i).find(x => x.f.id === S.fw); if (!e || (e.state !== "yes" && e.state !== "maybe")) return false; }
   if (S.scope === "recent" && i.archive) return false;
-  if (S.quarter && !(i.date && quarterOf(i.date) === S.quarter)) return false;
   return true;
 }
 function renderAU() {
@@ -425,29 +424,24 @@ function barChart(rows, label) {
     `<div class="barrow"><span class="barlbl">${esc(name)}</span><span class="bartrack"><span class="barfill" style="width:calc((100% - 2.4em) * ${(n / max).toFixed(3)})"></span><span class="barnum">${n}</span></span></div>`).join("") + "</div>";
 }
 
-/* Incidents per week: the latest 13 weeks, or the weeks of the chosen quarter. Weeks start Monday. */
+/* Incidents per week: the latest 13 weeks. Weeks start Monday. */
 function renderTimeline() {
   const box = $("#timeline");
   const WEEK = 7 * 864e5, DAY = 864e5;
   const mondayOf = ms => { const dow = (new Date(ms).getUTCDay() + 6) % 7; return ms - dow * DAY; };
   const today = Date.parse(todaySydney() + "T00:00:00Z");
-  let first, last;
-  if (S.quarter) {
-    const y = +S.quarter.slice(0, 4), q = +S.quarter.slice(-1);
-    first = mondayOf(Date.UTC(y, (q - 1) * 3, 1));
-    last = Math.min(mondayOf(Date.UTC(y, q * 3, 0)), mondayOf(today));
-  } else { last = mondayOf(today); first = last - 12 * WEEK; }
+  const last = mondayOf(today), first = last - 12 * WEEK;
   const N = Math.max(1, Math.round((last - first) / WEEK) + 1);
   const counts = Array(N).fill(0);
   let undated = 0;
-  S.au.filter(i => !i.archive && inScope(i.date) && (!S.quarter || quarterOf(i.date) === S.quarter)).forEach(i => {
+  S.au.filter(i => !i.archive && inScope(i.date)).forEach(i => {
     if (!exact(i.date)) { undated++; return; }
     const idx = Math.floor((mondayOf(Date.parse(i.date + "T00:00:00Z")) - first) / WEEK);
     if (idx >= 0 && idx < N) counts[idx]++;
   });
   const rows = counts.map((n, k) => { const d = new Date(first + k * WEEK); return ["Week of " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()], n]; });
   box.innerHTML = `<h2>Incidents per week</h2>` + barChart(rows, "Tracked Australian incidents per week") +
-    `<p class="small muted">${S.quarter ? esc(S.quarter) : "Latest 13 weeks"}. A sample, not a count.${undated ? ` ${undated} more have only a month, so they are not shown.` : ""}</p>`;
+    `<p class="small muted">Latest 13 weeks. A sample, not a count.${undated ? ` ${undated} more have only a month, so they are not shown.` : ""}</p>`;
 }
 
 /* ---------- World tab ---------- */
@@ -516,7 +510,6 @@ function fillFilters() {
   $("#f-dtype").innerHTML = '<option value="">Any data type</option>' + Object.entries(DATA_TYPES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join("");
   $("#f-fw").innerHTML = '<option value="">Any framework</option>' + AU_FRAMEWORKS.map(f => `<option value="${f.id}">${esc(f.short)}</option>`).join("");
   const quarters = list => [...new Set(list.filter(i => i.date && !i.archive).map(i => quarterOf(i.date)))].sort().reverse();
-  $("#f-quarter").innerHTML = '<option value="">All quarters</option>' + quarters(S.au).map(q => `<option>${esc(q)}</option>`).join("");
   $("#w-quarter").innerHTML = '<option value="">All quarters</option>' + quarters(S.world).map(q => `<option>${esc(q)}</option>`).join("");
   const countries = [...new Set(S.world.map(i => i.country))].sort();
   $("#w-country").innerHTML = '<option value="">All countries</option>' + countries.map(c => `<option>${esc(c)}</option>`).join("");
@@ -550,7 +543,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#f-dtype").addEventListener("change", e => { S.dtype = e.target.value; renderAU(); });
   $("#f-fw").addEventListener("change", e => { S.fw = e.target.value; renderAU(); });
   $("#f-scope").addEventListener("change", e => { S.scope = e.target.value; renderAU(); });
-  $("#f-quarter").addEventListener("change", e => { S.quarter = e.target.value; renderAU(); renderTimeline(); });
   $("#w-quarter").addEventListener("change", e => { S.wquarter = e.target.value; renderWorld(); renderWorldCountries(); });
   $("#wq").addEventListener("input", e => { S.wq = e.target.value; renderWorld(); });
   $("#w-country").addEventListener("change", e => { S.wcountry = e.target.value; renderWorld(); });
