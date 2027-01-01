@@ -153,3 +153,17 @@ html.lexend{--serif:"Lexend",system-ui,sans-serif}
 html.lexend body,html.lexend body *{font-family:"Lexend",system-ui,sans-serif}
 .fontbtn{margin:8px 0 0;padding:4px 10px;border:1px solid var(--line);border-radius:var(--r);background:none;color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer}
 .fontbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* herdr-calm theme: colours from minitelle/herdr-calm, more air, softer lines */
+:root{--bg:#F6F1E7;--surface:#FCF9F2;--ink:#383C46;--muted:#5A606E;--line:#DDD5C3;--hover:#EDE6D6;--accent:#2A7872;--r:8px}
+@media (prefers-color-scheme:dark){:root{--bg:#252A34;--surface:#2C323E;--ink:#E3DED3;--muted:#B4B9C4;--line:#3A4152;--hover:#323847;--accent:#86C1B9}}
+body{font-size:15px;line-height:1.6}
+h1{margin-top:12px}
+h2{margin-top:52px;margin-bottom:12px}
+.tabbtn[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.about p{max-width:64ch}
+.filters input,.filters select{padding:8px 10px;background:var(--surface)}
+table{background:var(--surface);border-radius:var(--r)}
+th,td{padding-top:12px;padding-bottom:12px}
+#timeline,#world-timeline,#countries{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;max-width:680px}
+#timeline h2,#countries h2{margin-top:0}
