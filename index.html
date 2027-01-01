@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q4 2026 cyber incident log: Australia and the world</title>
-<meta name="description" content="Tracker of cyber incidents in Q4 2026 (1 Oct to 31 Dec), in Australia and worldwide, mapped to the legal frameworks each one does and doesn't touch.">
+<title>Cyber incident log: Australia and the world</title>
+<meta name="description" content="Tracker of cyber incidents since 1 October 2026, in Australia and worldwide, mapped to the legal frameworks each one does and doesn't touch.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>Q4 2026 cyber incident log</h1>
-    <p class="scope">1 October to 31 December 2026. Public sources only.</p>
+    <h1>Cyber incident log</h1>
+    <p class="scope">Since 1 October 2026, up to today. Public sources only.</p>
     <p class="refreshed" id="refreshed">Loading…</p>
     <div class="tabs" role="tablist" aria-label="Region">
       <button class="tabbtn" role="tab" data-tab="au" id="tab-au" aria-controls="panel-au" aria-selected="true">Australia</button>
@@ -25,7 +25,7 @@
   <div id="panel-au" role="tabpanel" aria-labelledby="tab-au">
     <section class="about">
       <h2>What this is and why</h2>
-      <p>Cyber incidents reported in Australia from October to December 2026: what was taken, and which laws apply. It comes from public reports, so it isn't every incident.</p>
+      <p>Cyber incidents reported in Australia since October 2026: what was taken, and which laws apply. It comes from public reports, so it isn't every incident.</p>
       <p>I'm looking for patterns, and wondering whether Australia is a testing ground for larger attacks elsewhere. I think it makes a good one: limited privacy laws, and no real guardrails imposed on how organisations manage security.</p>
     </section>
 
@@ -41,7 +41,8 @@
         <select id="f-sector" aria-label="Sector"></select>
         <select id="f-dtype" aria-label="Data type"></select>
         <select id="f-fw" aria-label="Framework engaged"></select>
-        <select id="f-scope" aria-label="Scope"><option value="q4">Q4 2026 only</option><option value="all">Also show 4 older reference cases (2022-2025)</option></select>
+        <select id="f-quarter" aria-label="Quarter"></select>
+        <select id="f-scope" aria-label="Scope"><option value="recent">Since October 2026</option><option value="all">Also show 4 older reference cases (2022-2025)</option></select>
       </div>
       <div id="incidents"></div>
     </section>
@@ -62,7 +63,7 @@
   <div id="panel-world" role="tabpanel" aria-labelledby="tab-world" hidden>
     <section class="about">
       <h2>What this is and why</h2>
-      <p>Notable cyber incidents outside Australia over the same three months, and the local laws that apply. These are hand-picked, so it isn't every incident.</p>
+      <p>Notable cyber incidents outside Australia over the same period, and the local laws that apply. These are hand-picked, so it isn't every incident.</p>
       <p>I'm looking for patterns, and wondering whether Australia is a testing ground for larger attacks elsewhere. I think it makes a good one: limited privacy laws, and no real guardrails imposed on how organisations manage security.</p>
     </section>
 
@@ -73,6 +74,7 @@
       <p class="muted small">Each record uses the laws of the country involved. Global services also get the EU GDPR. This is a hand-picked list.</p>
       <div class="filters">
         <input id="wq" type="search" placeholder="Search incident or country" aria-label="Search">
+        <select id="w-quarter" aria-label="Quarter"></select>
         <select id="w-country" aria-label="Country"></select>
         <select id="w-fw" aria-label="Framework engaged"></select>
       </div>

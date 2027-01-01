@@ -1,8 +1,12 @@
-/* Cyber incident tracker, Q4 2026. Two tabs: Australia and World.
+/* Cyber incident tracker, rolling from 1 Oct 2026. Two tabs: Australia and World.
    Data types, legal-framework rules, timeline chart. Plain JS, no libraries.
    Not legal advice. Every verdict shows its reason. */
 
-const SCOPE = { start: "2026-10-01", end: "2026-12-31" };
+const SCOPE = { start: "2026-10-01" };
+/* Today's date in Sydney as YYYY-MM-DD. The end of the range is always today. */
+const todaySydney = () => new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });
+const quarterOf = d => d.slice(0, 4) + " Q" + Math.ceil(+d.slice(5, 7) / 3);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const DATA_TYPES = {
   contact:      { label: "Contact details",        hint: "Name, address, email, phone" },
@@ -310,12 +314,12 @@ const ago = iso => {
   return Math.round(h / 24) + "d ago";
 };
 const safeUrl = u => (/^https?:\/\//i.test(u) ? u : "#");
-const inScope = d => !!d && d.slice(0, 7) >= SCOPE.start.slice(0, 7) && d <= SCOPE.end + "~";
+const inScope = d => !!d && d.slice(0, 7) >= SCOPE.start.slice(0, 7) && d.slice(0, 10) <= todaySydney().slice(0, d.length >= 10 ? 10 : 7);
 const chips = (list, cls) => list.map(k => `<span class="chip ${cls}" title="${esc(DATA_TYPES[k].hint)}">${esc(DATA_TYPES[k].label)}</span>`).join("");
 
 const S = {
   au: [], world: [], newsAU: [], newsWorld: [],
-  q: "", sector: "", dtype: "", fw: "", scope: "q4",
+  q: "", sector: "", dtype: "", fw: "", scope: "recent", quarter: "", wquarter: "",
   wq: "", wcountry: "", wfw: "",
   tab: "au",
 };
@@ -395,7 +399,8 @@ function auMatches(i) {
   if (S.sector && i.sector !== S.sector) return false;
   if (S.dtype && !(i.data_accessed.includes(S.dtype) || i.data_unconfirmed.includes(S.dtype))) return false;
   if (S.fw) { const e = evaluateAU(i).find(x => x.f.id === S.fw); if (!e || (e.state !== "yes" && e.state !== "maybe")) return false; }
-  if (S.scope === "q4" && i.archive) return false;
+  if (S.scope === "recent" && i.archive) return false;
+  if (S.quarter && !(i.date && quarterOf(i.date) === S.quarter)) return false;
   return true;
 }
 function renderAU() {
@@ -420,21 +425,29 @@ function barChart(rows, label) {
     `<div class="barrow"><span class="barlbl">${esc(name)}</span><span class="bartrack"><span class="barfill" style="width:calc((100% - 2.4em) * ${(n / max).toFixed(3)})"></span><span class="barnum">${n}</span></span></div>`).join("") + "</div>";
 }
 
-/* Incidents per week (weeks start Monday; first week contains 1 Oct). */
+/* Incidents per week: the latest 13 weeks, or the weeks of the chosen quarter. Weeks start Monday. */
 function renderTimeline() {
   const box = $("#timeline");
-  const start = Date.UTC(2026, 8, 28), WEEK = 7 * 864e5, N = 14;
+  const WEEK = 7 * 864e5, DAY = 864e5;
+  const mondayOf = ms => { const dow = (new Date(ms).getUTCDay() + 6) % 7; return ms - dow * DAY; };
+  const today = Date.parse(todaySydney() + "T00:00:00Z");
+  let first, last;
+  if (S.quarter) {
+    const y = +S.quarter.slice(0, 4), q = +S.quarter.slice(-1);
+    first = mondayOf(Date.UTC(y, (q - 1) * 3, 1));
+    last = Math.min(mondayOf(Date.UTC(y, q * 3, 0)), mondayOf(today));
+  } else { last = mondayOf(today); first = last - 12 * WEEK; }
+  const N = Math.max(1, Math.round((last - first) / WEEK) + 1);
   const counts = Array(N).fill(0);
   let undated = 0;
-  S.au.filter(i => !i.archive).forEach(i => {
-    if (!inScope(i.date)) return;
+  S.au.filter(i => !i.archive && inScope(i.date) && (!S.quarter || quarterOf(i.date) === S.quarter)).forEach(i => {
     if (!exact(i.date)) { undated++; return; }
-    const idx = Math.floor((Date.parse(i.date + "T00:00:00Z") - start) / WEEK);
+    const idx = Math.floor((mondayOf(Date.parse(i.date + "T00:00:00Z")) - first) / WEEK);
     if (idx >= 0 && idx < N) counts[idx]++;
   });
-  const rows = counts.map((n, k) => { const d = new Date(start + k * WEEK); return ["Week of " + d.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()], n]; });
-  box.innerHTML = `<h2>Incidents per week</h2>` + barChart(rows, "Tracked Australian incidents per week, Q4 2026") +
-    `<p class="small muted">A sample, not a count.${undated ? ` ${undated} more have only a month, so they are not shown.` : ""}</p>`;
+  const rows = counts.map((n, k) => { const d = new Date(first + k * WEEK); return ["Week of " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()], n]; });
+  box.innerHTML = `<h2>Incidents per week</h2>` + barChart(rows, "Tracked Australian incidents per week") +
+    `<p class="small muted">${S.quarter ? esc(S.quarter) : "Latest 13 weeks"}. A sample, not a count.${undated ? ` ${undated} more have only a month, so they are not shown.` : ""}</p>`;
 }
 
 /* ---------- World tab ---------- */
@@ -442,6 +455,7 @@ function worldMatches(i) {
   const q = S.wq.trim().toLowerCase();
   if (q && !(i.org + " " + i.summary + " " + i.country).toLowerCase().includes(q)) return false;
   if (S.wcountry && i.country !== S.wcountry) return false;
+  if (S.wquarter && !(i.date && quarterOf(i.date) === S.wquarter)) return false;
   if (S.wfw) { const e = evaluateWorld(i).find(x => x.f.id === S.wfw); if (!e || (e.state !== "yes" && e.state !== "maybe")) return false; }
   return true;
 }
@@ -460,7 +474,7 @@ function renderWorld() {
 }
 function renderWorldCountries() {
   const n = {};
-  S.world.forEach(i => { n[i.country] = (n[i.country] || 0) + 1; });
+  S.world.filter(i => !S.wquarter || (i.date && quarterOf(i.date) === S.wquarter)).forEach(i => { n[i.country] = (n[i.country] || 0) + 1; });
   const rows = Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   $("#wcountries").innerHTML = `<h2>Incidents per country</h2>` + barChart(rows, "Notable incidents per country outside Australia") + `<p class="small muted">A hand-picked list, not a count.</p>`;
 }
@@ -501,6 +515,9 @@ function fillFilters() {
   $("#f-sector").innerHTML = '<option value="">All sectors</option>' + sectors.map(s => `<option value="${esc(s)}">${esc(SECTORS[s] || s)}</option>`).join("");
   $("#f-dtype").innerHTML = '<option value="">Any data type</option>' + Object.entries(DATA_TYPES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join("");
   $("#f-fw").innerHTML = '<option value="">Any framework</option>' + AU_FRAMEWORKS.map(f => `<option value="${f.id}">${esc(f.short)}</option>`).join("");
+  const quarters = list => [...new Set(list.filter(i => i.date && !i.archive).map(i => quarterOf(i.date)))].sort().reverse();
+  $("#f-quarter").innerHTML = '<option value="">All quarters</option>' + quarters(S.au).map(q => `<option>${esc(q)}</option>`).join("");
+  $("#w-quarter").innerHTML = '<option value="">All quarters</option>' + quarters(S.world).map(q => `<option>${esc(q)}</option>`).join("");
   const countries = [...new Set(S.world.map(i => i.country))].sort();
   $("#w-country").innerHTML = '<option value="">All countries</option>' + countries.map(c => `<option>${esc(c)}</option>`).join("");
   $("#w-fw").innerHTML = '<option value="">Any framework</option>' + GLOBAL_FRAMEWORKS.map(f => `<option value="${f.id}">${esc(f.short)}</option>`).join("");
@@ -533,6 +550,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#f-dtype").addEventListener("change", e => { S.dtype = e.target.value; renderAU(); });
   $("#f-fw").addEventListener("change", e => { S.fw = e.target.value; renderAU(); });
   $("#f-scope").addEventListener("change", e => { S.scope = e.target.value; renderAU(); });
+  $("#f-quarter").addEventListener("change", e => { S.quarter = e.target.value; renderAU(); renderTimeline(); });
+  $("#w-quarter").addEventListener("change", e => { S.wquarter = e.target.value; renderWorld(); renderWorldCountries(); });
   $("#wq").addEventListener("input", e => { S.wq = e.target.value; renderWorld(); });
   $("#w-country").addEventListener("change", e => { S.wcountry = e.target.value; renderWorld(); });
   $("#w-fw").addEventListener("change", e => { S.wfw = e.target.value; renderWorld(); });
