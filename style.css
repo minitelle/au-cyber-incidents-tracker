@@ -2,12 +2,12 @@
 @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 /* Original design: compact database-grid look. Plain CSS, system fonts, no third-party assets. MIT licensed (see LICENSE). */
 :root{
-  --bg:#fbfaf7;--surface:#fff;--ink:#1b1a17;--muted:#6b675f;--line:#e4dfd5;--hover:#f5f2ea;--accent:#1f4e79;
+  --bg:#fbfaf7;--surface:#fff;--ink:#1b1a17;--muted:#6b675f;--line:#e4dfd5;--hover:#f5f2ea;--accent:#0072B2;
   --yes:#b3261e;--yes-bg:#fbe9e7;--maybe:#8a5300;--maybe-bg:#fbf0d9;--no:#6b675f;--no-bg:#efece4;--unk:#6b675f;--unk-bg:#efece4;
   --r:3px;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#161512;--surface:#1d1c18;--ink:#ece8df;--muted:#a09b90;--line:#35322b;--hover:#25231e;--accent:#8fb8e0;
+  :root{--bg:#161512;--surface:#1d1c18;--ink:#ece8df;--muted:#a09b90;--line:#35322b;--hover:#25231e;--accent:#56B4E9;
     --yes:#ff9d94;--yes-bg:#3d1c19;--maybe:#f0c26b;--maybe-bg:#3a2d0e;--no:#a09b90;--no-bg:#2a2823;--unk:#a09b90;--unk-bg:#2a2823}
 }
 *{box-sizing:border-box}
@@ -101,22 +101,6 @@ code{background:var(--unk-bg);padding:1px 5px;border-radius:3px}
 .tabbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 [hidden]{display:none!important}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
-.tl{width:100%;height:auto;display:block}
-.tl .grid-l{stroke:var(--line);stroke-width:1}
-.tl .ax{fill:var(--muted);font-size:11px}
-.tl .val{fill:var(--ink);font-size:12px;font-weight:600}
-.tl .bar{fill:var(--accent)}
-.tl .bar.weak{fill:var(--maybe);opacity:.75}
-.tl .future{fill:var(--bg)}
-.tl .month{stroke:var(--muted);stroke-dasharray:3 3;stroke-width:1}
-.tl .mname{fill:var(--ink);font-size:12px;font-weight:600}
-.tl .axis-l{stroke:var(--muted);stroke-width:1.5}
-.tl .dot{fill:var(--yes)}
-.tl .dot.weak{fill:var(--surface);stroke:var(--maybe);stroke-width:2.5}
-.tl .stem{stroke:var(--line);stroke-width:1}
-.legend{display:flex;gap:18px;font-size:.78rem;color:var(--muted);margin:2px 0 8px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:var(--accent)}
-.sw.weak{background:var(--maybe)}
 .tag.warn{background:var(--maybe-bg);color:var(--maybe);border-color:transparent}
 @media (prefers-reduced-motion:reduce){.caret{transition:none}}
 
@@ -142,10 +126,24 @@ body{font-variant-numeric:tabular-nums}
 details.nothit{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
 details.nothit summary{cursor:pointer}
 details.nothit ul{list-style:none;margin:8px 0 0;padding:0}
-.tl .bar{fill:var(--ink);opacity:.85}
-.tl .bar.peak{fill:var(--yes);opacity:1}
-.tl .bar.weak{fill:var(--maybe);opacity:.75}
-.tl .dot{fill:var(--yes)}
-.sw{background:var(--ink)}
 .card{border-radius:var(--r)}
 .foot p{max-width:80ch}
+
+/* v5: plain charts, no colour-only meaning. Accent is Okabe-Ito blue (#0072B2 light, #56B4E9 dark). */
+.about{margin:24px 0 0;max-width:68ch}
+.about h2{margin-top:0}
+.about p{margin:6px 0}
+.bars{margin:10px 0 6px;max-width:640px}
+.barrow{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px;margin:4px 0;font-size:.88rem}
+.barlbl{text-align:right;color:var(--ink)}
+.bartrack{display:flex;align-items:center;height:18px;gap:0}
+.barfill{display:block;height:100%;background:var(--accent);min-width:2px}
+.barnum{font-weight:600;padding-left:.5em}
+/* touched = filled, possible = dashed outline with the word, not touched = thin outline, unknown = dotted */
+.pill.yes,.chip.bad{background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.pill.maybe,.chip.unk{background:transparent;color:var(--ink);border:1px dashed var(--ink)}
+.pill.no,.chip.ok{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.pill.unknown{background:transparent;color:var(--muted);border:1px dotted var(--muted)}
+.col.yes h4,.col.maybe h4,.col.no h4,.col.unknown h4{color:var(--ink)}
+.tag.warn{background:transparent;color:var(--ink);border:1px dashed var(--ink)}
+@media (max-width:480px){.barrow{grid-template-columns:112px 1fr;font-size:.82rem}}

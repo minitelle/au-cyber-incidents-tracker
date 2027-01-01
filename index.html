@@ -11,7 +11,6 @@
 <header class="top">
   <div class="wrap">
     <h1>Q4 2026 cyber incident log</h1>
-    <p class="tag-line">What was taken, and which laws that touches.</p>
     <p class="scope">1 October to 31 December 2026. Public sources only.</p>
     <p class="refreshed" id="refreshed">Loading…</p>
     <div class="tabs" role="tablist" aria-label="Region">
@@ -24,7 +23,11 @@
 <main class="wrap">
   <!-- AUSTRALIA -->
   <div id="panel-au" role="tabpanel" aria-labelledby="tab-au">
-    <section class="lead" id="lead-au"></section>
+    <section class="about">
+      <h2>What this is and why</h2>
+      <p>A list of cyber incidents reported in Australia from 1 October to 31 December 2026, with what data was reported taken and which Australian laws that touches. It is a sample from public sources, not a full count.</p>
+      <p>Because I'm interested in trying to find patterns and was wondering if Australia was just a testing ground for larger attacks elsewhere.</p>
+    </section>
 
     <section>
       <div id="timeline"></div>
@@ -57,13 +60,13 @@
 
   <!-- WORLD -->
   <div id="panel-world" role="tabpanel" aria-labelledby="tab-world" hidden>
-    <section class="lead" id="lead-world"></section>
-
-    <p class="small" id="wcountries"></p>
-
-    <section>
-      <div id="wtimeline"></div>
+    <section class="about">
+      <h2>What this is and why</h2>
+      <p>A hand-picked list of notable cyber incidents outside Australia from 1 October to 31 December 2026, each checked against the laws of the country involved. It is a sample from public sources, not a full count.</p>
+      <p>Because I'm interested in trying to find patterns and was wondering if Australia was just a testing ground for larger attacks elsewhere.</p>
     </section>
+
+    <section id="wcountries"></section>
 
     <section>
       <h2>World incidents <span class="count" id="wcount"></span></h2>
@@ -90,7 +93,7 @@
 
 <footer class="wrap foot">
   <p>This is a personal tracker built from public reporting. It is not legal advice, and early reports are often wrong. The legal columns come from simple rules you can read in <code>app.js</code>. PCI DSS is a contract standard set by the card industry, not a law.</p>
-  <p>Sources: company and government statements, SmartCompany, iTnews, Wikipedia, BleepingComputer, SecurityWeek, Al Jazeera, Korea Times, OAIC, Google News. Map outlines: Natural Earth (public domain). Heading font: Source Serif 4 (SIL Open Font Licence). Not affiliated with any organisation listed.</p>
+  <p>Sources: company and government statements, SmartCompany, iTnews, Wikipedia, BleepingComputer, SecurityWeek, Al Jazeera, Korea Times, OAIC, Google News. Heading font: Source Serif 4 (SIL Open Font Licence). Not affiliated with any organisation listed.</p>
 </footer>
 <script src="app.js"></script>
 </body>
