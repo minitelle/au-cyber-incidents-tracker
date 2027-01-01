@@ -6,11 +6,14 @@
 <title>Cyber incident log: Australia and the world</title>
 <meta name="description" content="Tracker of cyber incidents since 1 October 2026, in Australia and worldwide, mapped to the legal frameworks each one does and doesn't touch.">
 <link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("font")==="lexend")document.documentElement.classList.add("lexend")}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <h1 class="sr">Cyber incident log</h1>
+    <h1>Cyber incident log</h1>
+    <p class="refreshed" id="refreshed">Loading…</p>
+    <button type="button" class="fontbtn" id="fontbtn" aria-pressed="false">Easier-reading font</button>
     <div class="tabs" role="tablist" aria-label="Region">
       <button class="tabbtn" role="tab" data-tab="au" id="tab-au" aria-controls="panel-au" aria-selected="true">Australia</button>
       <button class="tabbtn" role="tab" data-tab="world" id="tab-world" aria-controls="panel-world" aria-selected="false">World</button>
@@ -91,11 +94,15 @@
   </div>
 </main>
 
-<p class="wrap refreshed" id="refreshed">Loading…</p>
 <footer class="wrap foot">
   <p>This is a personal tracker built from public reporting. It is not legal advice, and early reports are often wrong. The legal columns come from simple rules you can read in <code>app.js</code>. PCI DSS is a contract standard set by the card industry, not a law.</p>
   <p>Sources: company and government statements, SmartCompany, iTnews, Wikipedia, BleepingComputer, SecurityWeek, Al Jazeera, Korea Times, OAIC, Google News. Heading font: Source Serif 4 (SIL Open Font Licence). Not affiliated with any organisation listed.</p>
 </footer>
 <script src="app.js"></script>
+<script>
+(function(){var b=document.getElementById("fontbtn"),r=document.documentElement;
+b.setAttribute("aria-pressed",r.classList.contains("lexend"));
+b.addEventListener("click",function(){var on=r.classList.toggle("lexend");b.setAttribute("aria-pressed",on);try{localStorage.setItem("font",on?"lexend":"default")}catch(e){}});})();
+</script>
 </body>
 </html>
