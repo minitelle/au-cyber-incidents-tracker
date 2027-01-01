@@ -185,3 +185,24 @@ th,td{padding-top:12px;padding-bottom:12px}
 #incidents .pill.yes.fw-aml{background:#AA4499;border-color:#AA4499;color:#fff}
 #incidents .pill.yes.fw-cdr{background:#44AA99;border-color:#44AA99;color:#000}
 #incidents .pill.yes.fw-overseas{background:#BBBBBB;border-color:#BBBBBB;color:#000}
+
+/* One colour per World framework. The name stays on every tag. */
+#wincidents .pill.yes.fw-eu_gdpr{background:#0072B2;border-color:#0072B2;color:#fff}
+#wincidents .pill.yes.fw-us_state{background:#E69F00;border-color:#E69F00;color:#000}
+#wincidents .pill.yes.fw-us_sec{background:#009E73;border-color:#009E73;color:#000}
+#wincidents .pill.yes.fw-us_ccpa{background:#CC79A7;border-color:#CC79A7;color:#000}
+#wincidents .pill.yes.fw-ch_fadp{background:#56B4E9;border-color:#56B4E9;color:#000}
+#wincidents .pill.yes.fw-us_emergency{background:#D55E00;border-color:#D55E00;color:#000}
+#wincidents .pill.yes.fw-kr_disc{background:#F0E442;border-color:#F0E442;color:#000}
+#wincidents .pill.yes.fw-tw_twse{background:#332288;border-color:#332288;color:#fff}
+#wincidents .pill.yes.fw-us_hipaa{background:#882255;border-color:#882255;color:#fff}
+#wincidents .pill.yes.fw-us_glba{background:#117733;border-color:#117733;color:#fff}
+#wincidents .pill.yes.fw-us_uc{background:#88CCEE;border-color:#88CCEE;color:#000}
+#wincidents .pill.yes.fw-eu_nis2{background:#DDCC77;border-color:#DDCC77;color:#000}
+#wincidents .pill.yes.fw-uk_gdpr{background:#AA4499;border-color:#AA4499;color:#fff}
+#wincidents .pill.yes.fw-uk_nis{background:#44AA99;border-color:#44AA99;color:#000}
+#wincidents .pill.yes.fw-kr_pipa{background:#BBBBBB;border-color:#BBBBBB;color:#000}
+#wincidents .pill.yes.fw-tw_pdpa{background:#CC6677;border-color:#CC6677;color:#000}
+#wincidents .pill.yes.fw-th_pdpa{background:#999933;border-color:#999933;color:#000}
+#wincidents .pill.yes.fw-ca_privacy{background:#661100;border-color:#661100;color:#fff}
+#wincidents .pill.yes.fw-ca_pipeda{background:#6699CC;border-color:#6699CC;color:#000}
