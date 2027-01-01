@@ -10,9 +10,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>Cyber incident log</h1>
-    <p class="scope">Since 1 October 2026, up to today. Public sources only.</p>
-    <p class="refreshed" id="refreshed">Loading…</p>
+    <h1 class="sr">Cyber incident log</h1>
     <div class="tabs" role="tablist" aria-label="Region">
       <button class="tabbtn" role="tab" data-tab="au" id="tab-au" aria-controls="panel-au" aria-selected="true">Australia</button>
       <button class="tabbtn" role="tab" data-tab="world" id="tab-world" aria-controls="panel-world" aria-selected="false">World</button>
@@ -93,6 +91,7 @@
   </div>
 </main>
 
+<p class="wrap refreshed" id="refreshed">Loading…</p>
 <footer class="wrap foot">
   <p>This is a personal tracker built from public reporting. It is not legal advice, and early reports are often wrong. The legal columns come from simple rules you can read in <code>app.js</code>. PCI DSS is a contract standard set by the card industry, not a law.</p>
   <p>Sources: company and government statements, SmartCompany, iTnews, Wikipedia, BleepingComputer, SecurityWeek, Al Jazeera, Korea Times, OAIC, Google News. Heading font: Source Serif 4 (SIL Open Font Licence). Not affiliated with any organisation listed.</p>
